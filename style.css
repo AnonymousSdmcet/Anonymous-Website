@@ -3249,6 +3249,23 @@ body.nuke-alert::after {
   100% { clip-path: inset(5% 0 80% 0); }
 }
 
+/* Matrix Mode (Purple/Lavender) */
+body.matrix-mode::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(147, 51, 234, 0.6), rgba(192, 132, 252, 0.6));
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+body.matrix-mode .nav-pill-btn,
+body.matrix-mode .hud-room-btn {
+  border-color: rgba(192, 132, 252, 0.5);
+  box-shadow: 0 0 15px rgba(147, 51, 234, 0.2);
+}
+
 @media (max-width: 768px) {
   #glass-terminal-panel {
     width: calc(100% - 4rem);

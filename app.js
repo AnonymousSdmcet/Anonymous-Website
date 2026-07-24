@@ -2629,12 +2629,12 @@ document.addEventListener('DOMContentLoaded', () => {
           }
           break;
         case 'matrix':
-          await printLine('Waking up, Neo...', 'sys-msg');
-          document.body.style.filter = 'hue-rotate(90deg) contrast(150%)';
-          setTimeout(async () => {
-            document.body.style.filter = '';
-            await printLine('Matrix simulation ended.', 'sys-msg');
-          }, 4000);
+          document.body.classList.toggle('matrix-mode');
+          if (document.body.classList.contains('matrix-mode')) {
+            await printLine('Matrix simulation initiated. System recolored.', 'sys-msg');
+          } else {
+            await printLine('Matrix simulation ended. System colors restored.', 'sys-msg');
+          }
           break;
         case 'nuke':
         case 'destruct':
