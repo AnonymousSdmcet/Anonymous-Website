@@ -2211,3 +2211,147 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }());
+
+// ==========================================================================
+// GLASSMORPHISM TERMINAL LOGIC
+// ==========================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const toggleBtn = document.getElementById('terminal-toggle-btn');
+  const panel = document.getElementById('glass-terminal-panel');
+  const input = document.getElementById('terminal-input');
+  const output = document.getElementById('terminal-output');
+
+  if (!toggleBtn || !panel || !input || !output) return;
+
+  // Toggle terminal
+  toggleBtn.addEventListener('click', () => {
+    panel.classList.toggle('hidden');
+    if (!panel.classList.contains('hidden')) {
+      setTimeout(() => input.focus(), 100);
+      if (typeof playClickSound === 'function') playClickSound();
+    }
+  });
+
+  // Close when clicking the red dot
+  const closeDot = panel.querySelector('.dot.close');
+  if (closeDot) {
+    closeDot.addEventListener('click', () => {
+      panel.classList.add('hidden');
+      if (typeof playClickSound === 'function') playClickSound();
+    });
+  }
+
+  // Print function
+  const printLine = (text, className = '') => {
+    const div = document.createElement('div');
+    div.className = className;
+    div.textContent = text;
+    output.appendChild(div);
+    output.scrollTop = output.scrollHeight;
+  };
+
+  // Command Parser
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      const rawVal = input.value.trim();
+      input.value = '';
+      if (!rawVal) return;
+
+      const args = rawVal.toLowerCase().split(/\s+/);
+      const cmd = args[0];
+
+      // Echo command
+      printLine(`> ${rawVal}`, 'cmd-echo');
+      if (typeof playClickSound === 'function') playClickSound();
+
+      switch (cmd) {
+        case 'help':
+          printLine('AVAILABLE COMMANDS:', 'sys-msg');
+          printLine('  help      - Show this menu');
+          printLine('  clear     - Clear terminal');
+          printLine('  ops       - Go to Operations');
+          printLine('  vault     - Go to Vault');
+          printLine('  command   - Go to Command Center');
+          printLine('  intel     - Go to Intelligence');
+          printLine('  agents    - Go to Agents');
+          printLine('  audio     - Toggle system audio');
+          printLine('  matrix    - Initiate digital rain sequence');
+          printLine('  nuke      - Initiate self-destruct protocol');
+          break;
+        case 'clear':
+          output.innerHTML = '';
+          break;
+        case 'ops':
+        case 'operations':
+          printLine('Navigating to Operations...', 'sys-msg');
+          setTimeout(() => window.location.href = 'operations.html', 500);
+          break;
+        case 'vault':
+          printLine('Accessing Secure Vault...', 'sys-msg');
+          setTimeout(() => window.location.href = 'vault.html', 500);
+          break;
+        case 'command':
+        case 'hq':
+          printLine('Routing to Command Center...', 'sys-msg');
+          setTimeout(() => window.location.href = 'command.html', 500);
+          break;
+        case 'intel':
+        case 'intelligence':
+          printLine('Fetching Intelligence feeds...', 'sys-msg');
+          setTimeout(() => window.location.href = 'intelligence.html', 500);
+          break;
+        case 'agents':
+          printLine('Loading Agent Roster...', 'sys-msg');
+          setTimeout(() => window.location.href = 'agents.html', 500);
+          break;
+        case 'audio':
+          const audioBtn = document.getElementById('audio-toggle');
+          if (audioBtn) {
+            audioBtn.click();
+            printLine('System audio toggled.', 'sys-msg');
+          } else {
+            printLine('Audio control not found.', 'err-msg');
+          }
+          break;
+        case 'matrix':
+          printLine('Waking up, Neo...', 'sys-msg');
+          document.body.style.filter = 'hue-rotate(90deg) contrast(150%)';
+          setTimeout(() => {
+            document.body.style.filter = '';
+            printLine('Matrix simulation ended.', 'sys-msg');
+          }, 4000);
+          break;
+        case 'nuke':
+        case 'destruct':
+          printLine('CRITICAL: SELF DESTRUCT INITIATED', 'err-msg');
+          document.body.classList.add('nuke-alert');
+          if (window.archiveAudioCtx) {
+            try {
+              const osc = archiveAudioCtx.createOscillator();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(100, archiveAudioCtx.currentTime);
+              osc.frequency.exponentialRampToValueAtTime(800, archiveAudioCtx.currentTime + 2);
+              osc.connect(archiveAudioCtx.destination);
+              osc.start();
+              osc.stop(archiveAudioCtx.currentTime + 3);
+            } catch(e) {}
+          }
+          setTimeout(() => {
+            document.body.classList.remove('nuke-alert');
+            printLine('Self-destruct aborted. Have a nice day.', 'sys-msg');
+          }, 3000);
+          break;
+        case 'sudo':
+          printLine('nice try.', 'err-msg');
+          break;
+        case 'ls':
+        case 'dir':
+          printLine('index.html  style.css  app.js  secret.txt', 'sys-msg');
+          break;
+        default:
+          printLine(`Command not found: ${cmd}`, 'err-msg');
+          printLine(`Type 'help' for available commands.`, 'sys-msg');
+      }
+    }
+  });
+});
