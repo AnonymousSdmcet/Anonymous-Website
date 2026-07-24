@@ -1286,6 +1286,9 @@ function startLoopingBuzzerAndAmbientFX(type) {
   initArchiveAudio();
   if (!archiveAudioCtx || !state.soundEnabled) return;
 
+  // Crucial fix: stop any currently playing buzzer/fx to prevent orphaned oscillator loops!
+  stopLoopingBuzzerAndAmbientFX();
+
   const now = archiveAudioCtx.currentTime;
 
   // 1. High-intensity Industrial Emergency Siren Buzzer (FM Tremolo + Square Gated Pulse)
@@ -1735,6 +1738,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         visualArea.addEventListener('mouseenter', () => {
+          if (hoverTimer) clearTimeout(hoverTimer);
           setTensionState(true);
           document.body.classList.add('cursor-tension');
           playExhibitSound(exhibitType);
@@ -1756,6 +1760,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         visualArea.addEventListener('touchstart', (e) => {
+          if (hoverTimer) clearTimeout(hoverTimer);
           if (e.touches && e.touches[0]) {
             effectMouseX = e.touches[0].clientX;
             effectMouseY = e.touches[0].clientY;
