@@ -1905,12 +1905,16 @@ body::before {
   gap: 4rem;
   align-items: center;
   position: relative;
-  opacity: 0.45;
-  transform: translateY(30px) scale(0.97);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    background: radial-gradient(ellipse at center, rgba(4, 6, 12, 0.92) 0%, rgba(0, 0, 0, 0.4) 75%);
+  opacity: 0;
+  transform: translateY(60px) scale(0.92) rotateX(-5deg);
+  filter: blur(8px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.8s;
   padding: 2.5rem 2rem;
   border-radius: 12px;
+  perspective: 1000px;
 }
 
 /* Alternate Left-Right Layout */
@@ -1929,7 +1933,9 @@ body::before {
 
 .spatial-exhibit.is-active {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0) scale(1) rotateX(0deg);
+  filter: blur(0px);
+  background: radial-gradient(ellipse at center, rgba(4, 6, 12, 0.92) 0%, rgba(0, 0, 0, 0.4) 75%);
 }
 
 /* Visual Exhibit Canvas Area */

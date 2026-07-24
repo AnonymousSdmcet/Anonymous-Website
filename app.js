@@ -1681,17 +1681,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ScrollTrigger.create({
       trigger: exhibitEl,
-      start: 'top 70%',
-      end: 'bottom 30%',
+      start: 'top 75%',
+      end: 'bottom 25%',
       onToggle: (self) => {
         if (self.isActive) {
-          exhibits.forEach(e => e.classList.remove('is-active'));
           exhibitEl.classList.add('is-active');
 
           if (yearVal && year) {
             yearVal.textContent = year;
           }
           playExhibitSound(exhibitType);
+        } else {
+          exhibitEl.classList.remove('is-active');
         }
       }
     });
@@ -2139,19 +2140,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── Staggered spring lift: fire sequentially when footer comes into view ──
   const liftObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      
-      liftEls.forEach(el => {
-        const delay = parseInt(el.dataset.liftDelay || 0, 10);
-        setTimeout(() => {
-          el.classList.add('is-visible');
-          // Brief subtle glow pulse on arrival for fun cyber feel
-          el.classList.add('lift-pulse');
-          setTimeout(() => el.classList.remove('lift-pulse'), 600);
-        }, delay);
-      });
-      
-      liftObserver.disconnect();
+      if (entry.isIntersecting) {
+        liftEls.forEach(el => {
+          const delay = parseInt(el.dataset.liftDelay || 0, 10);
+          setTimeout(() => {
+            el.classList.add('is-visible');
+            // Brief subtle glow pulse on arrival for fun cyber feel
+            el.classList.add('lift-pulse');
+            setTimeout(() => el.classList.remove('lift-pulse'), 600);
+          }, delay);
+        });
+      } else {
+        // Reset classes so the animation repeats on scroll
+        liftEls.forEach(el => {
+          el.classList.remove('is-visible', 'lift-pulse');
+        });
+      }
     });
   }, { threshold: 0.05 });
 
