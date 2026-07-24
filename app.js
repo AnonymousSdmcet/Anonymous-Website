@@ -2287,6 +2287,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let startX, startY, initialLeft, initialTop;
 
   header.addEventListener('mousedown', (e) => {
+    if (e.target.closest('.terminal-dots')) return; // Don't drag if clicking dots
     isDragging = true;
     const rect = panel.getBoundingClientRect();
     // Switch to absolute positioning for smooth dragging
