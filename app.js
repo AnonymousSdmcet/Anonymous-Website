@@ -2517,13 +2517,62 @@ document.addEventListener('DOMContentLoaded', () => {
         case 'ping':
           const target = cleanArgs[0] || 'localhost';
           await printLine(`Pinging ${target} with 32 bytes of data:`, 'sys-msg');
-          for (let i = 0; i < 3; i++) {
+          
+          const pingUrl = async (url) => {
+            const start = performance.now();
+            try {
+              let fetchUrl = url;
+              if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                fetchUrl = 'https://' + url;
+              }
+              await fetch(`${fetchUrl}?_cb=${Date.now()}`, { mode: 'no-cors', cache: 'no-store' });
+              return Math.floor(performance.now() - start);
+            } catch (e) {
+              return -1;
+            }
+          };
+
+          let sent = 0;
+          let received = 0;
+          let minTime = Infinity;
+          let maxTime = 0;
+          let totalTime = 0;
+
+          for (let i = 0; i < 4; i++) {
+            sent++;
             await new Promise(r => setTimeout(r, 600));
-            const ms = Math.floor(Math.random() * 50) + 10;
-            await printLine(`Reply from ${target}: bytes=32 time=${ms}ms TTL=54`, 'sys-msg');
+            
+            if (target === 'localhost' || target === '127.0.0.1') {
+               const ms = Math.floor(Math.random() * 5) + 1;
+               received++;
+               minTime = Math.min(minTime, ms);
+               maxTime = Math.max(maxTime, ms);
+               totalTime += ms;
+               await printLine(`Reply from ${target}: bytes=32 time=${ms}ms TTL=64`, 'sys-msg');
+               continue;
+            }
+
+            const ms = await pingUrl(target);
+            if (ms !== -1) {
+              received++;
+              minTime = Math.min(minTime, ms);
+              maxTime = Math.max(maxTime, ms);
+              totalTime += ms;
+              await printLine(`Reply from ${target}: bytes=32 time=${ms}ms TTL=54`, 'sys-msg');
+            } else {
+              await printLine(`Request timed out.`, 'err-msg');
+            }
           }
+          
           await printLine(`Ping statistics for ${target}:`, 'sys-msg');
-          await printLine(`    Packets: Sent = 3, Received = 3, Lost = 0 (0% loss)`, 'sys-msg');
+          const lost = sent - received;
+          const lossPercent = Math.round((lost / sent) * 100);
+          await printLine(`    Packets: Sent = ${sent}, Received = ${received}, Lost = ${lost} (${lossPercent}% loss)`, 'sys-msg');
+          if (received > 0) {
+            const avgTime = Math.round(totalTime / received);
+            await printLine(`Approximate round trip times in milli-seconds:`, 'sys-msg');
+            await printLine(`    Minimum = ${minTime}ms, Maximum = ${maxTime}ms, Average = ${avgTime}ms`, 'sys-msg');
+          }
           break;
         case 'decrypt':
           await printLine('Initializing brute-force decryption sequence...', 'sys-msg');
