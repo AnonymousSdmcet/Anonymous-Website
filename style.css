@@ -2991,8 +2991,8 @@ body.infect-solarwinds #exhibit-solarwinds {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  width: 64px;
-  height: 48px;
+  width: 48px;
+  height: 36px;
   border-radius: 6px;
   background: transparent;
   border: none;
