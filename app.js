@@ -2401,6 +2401,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Toggle terminal via keyboard shortcut (Ctrl + `)
+  window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.key === '`') {
+      e.preventDefault(); // Prevent browser defaults
+      toggleBtn.click();
+    }
+  });
+
   // Close when clicking the red dot
   const closeDot = panel.querySelector('.dot.close');
   if (closeDot) {
