@@ -51,6 +51,7 @@
     <div class="nav-center-brand">
       <img src="logo.png" alt="ANONYMOUS Logo" class="nav-logo-clean">
       <span class="brand-title-text">ANONYMOUS</span>
+      <span id="badge-boot2kali" class="nav-badge hidden">BOOT2KALI</span>
     </div>
 
     <!-- Right Action Pill Cluster (JOIN US & SOUND BAR) -->
@@ -438,26 +439,22 @@
   <!-- Glassmorphism Terminal UI -->
   <button id="terminal-toggle-btn" aria-label="Open Terminal">
     <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Background -->
-      <rect width="64" height="48" rx="6" fill="#3b3b3b" />
+      <!-- Outer Glass / Dark Panel Base -->
+      <rect width="64" height="48" rx="8" fill="#0d0e15" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1.5" />
       
-      <!-- Top Bar (Clipped to border radius) -->
-      <clipPath id="btn-clip">
-        <rect width="64" height="48" rx="6" />
-      </clipPath>
-      <g clip-path="url(#btn-clip)">
-        <rect x="0" y="0" width="22" height="10" fill="#c4c4c4" />
-        <rect x="21" y="0" width="22" height="10" fill="#9e9e9e" />
-        <rect x="42" y="0" width="22" height="10" fill="#6a6a6a" />
-      </g>
-
-      <!-- Bottom arm of > (Darker Gray) -->
-      <path d="M 14 38 L 26 27" stroke="#9e9e9e" stroke-width="7" stroke-linecap="round" />
-      <!-- Top arm of > (Lighter Gray, Overlapping) -->
-      <path d="M 14 18 L 26 27" stroke="#c4c4c4" stroke-width="7" stroke-linecap="round" />
+      <!-- Top Window Header Line -->
+      <line x1="0" y1="14" x2="64" y2="14" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
       
-      <!-- The _ cursor -->
-      <rect x="34" y="34" width="20" height="7" rx="3.5" fill="#c4c4c4" />
+      <!-- Window Control Dots (Sleek Gray Palette) -->
+      <circle cx="10" cy="7.5" r="2.2" fill="#475569" />
+      <circle cx="17" cy="7.5" r="2.2" fill="#64748b" />
+      <circle cx="24" cy="7.5" r="2.2" fill="#94a3b8" />
+      
+      <!-- Precise Sharp Terminal Chevron ( > ) -->
+      <path d="M 15 21 L 24 28 L 15 35" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      
+      <!-- Terminal Block Cursor ( _ ) -->
+      <rect x="29" y="33.5" width="15" height="2.8" rx="1" fill="#cbd5e1" />
     </svg>
   </button>
 

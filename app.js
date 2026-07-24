@@ -2238,6 +2238,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!toggleBtn || !panel || !input || !output || !header) return;
 
+  // Load Badge State
+  const badgeEl = document.getElementById('badge-boot2kali');
+  if (badgeEl && localStorage.getItem('badge_boot2kali') === 'true') {
+    badgeEl.classList.remove('hidden');
+  }
+
   // State
   const cmdHistory = [];
   let historyIndex = -1;
@@ -2246,7 +2252,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const availableCommands = [
     'help', 'clear', 'whoami', 'date', 'time', 'ping', 'echo', 'decrypt', 
     'nav', 'ops', 'vault', 'command', 'intel', 'agents', 'audio', 
-    'matrix', 'nuke', 'glitch', 'hack', 'reboot', 'anonymous'
+    'matrix', 'nuke', 'glitch', 'hack', 'reboot', 'anonymous', 'curl'
   ];
 
   // Initialize Audio
@@ -2347,7 +2353,7 @@ document.addEventListener('DOMContentLoaded', () => {
     printLine(text, className, false);
   };
 
-  // Meme Window Logic
+  // Meme Window Logic (Auto-closes on completion, working window controls)
   const openMemeWindow = () => {
     let memeWin = document.getElementById('meme-window');
     if (!memeWin) {
@@ -2359,38 +2365,73 @@ document.addEventListener('DOMContentLoaded', () => {
       memeWin.style.transform = 'translate(-50%, -50%)';
       memeWin.style.width = '560px';
       memeWin.style.height = '360px';
-      memeWin.style.zIndex = '99999';
+      memeWin.style.zIndex = '9999';
       memeWin.style.background = 'rgba(15, 15, 18, 0.7)';
       memeWin.style.backdropFilter = 'blur(16px)';
-      memeWin.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+      memeWin.style.border = '1px solid rgba(239, 68, 68, 0.3)';
       memeWin.style.borderRadius = '10px';
       memeWin.style.display = 'flex';
       memeWin.style.flexDirection = 'column';
       memeWin.style.overflow = 'hidden';
       memeWin.style.boxShadow = '0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1)';
 
+      const iframeId = 'meme-iframe-' + Date.now();
+
       memeWin.innerHTML = `
-        <div class="terminal-header" style="cursor: move; padding: 12px 16px; background: rgba(0,0,0,0.4); border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between;">
+        <div class="terminal-header" style="cursor: move; padding: 12px 16px; background: rgba(0,0,0,0.6); border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between; pointer-events: auto;">
           <div class="terminal-dots" style="display: flex; gap: 6px;">
             <span class="dot close" id="close-meme" style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56; cursor: pointer;"></span>
-            <span class="dot min" style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></span>
-            <span class="dot max" style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></span>
+            <span class="dot min" id="min-meme" style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e; cursor: pointer;"></span>
+            <span class="dot max" id="max-meme" style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f; cursor: pointer;"></span>
           </div>
-          <div class="terminal-title" style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); letter-spacing: 1px;">SECURITY_BREACH.exe</div>
+          <div class="terminal-title" style="font-family: var(--font-mono); font-size: 0.7rem; color: #ef4444; letter-spacing: 1px;">SECURITY_BREACH.exe</div>
           <div style="width: 48px;"></div>
         </div>
         <div class="meme-content" style="flex: 1; width: 100%; height: 100%; position: relative;">
-          <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; pointer-events: none;" src="https://www.youtube.com/embed/o5hR2AhYpdQ?autoplay=1&controls=0&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe id="${iframeId}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; pointer-events: none;" src="https://www.youtube.com/embed/o5hR2AhYpdQ?enablejsapi=1&autoplay=1&controls=0&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
       `;
       document.body.appendChild(memeWin);
-      
-      const closeBtn = memeWin.querySelector('#close-meme');
-      closeBtn.addEventListener('click', () => {
-        memeWin.remove();
-      });
 
-      // Simple drag logic
+      const removeMeme = () => {
+        const win = document.getElementById('meme-window');
+        if (win) win.remove();
+      };
+
+      // Dot controls
+      const closeBtn = memeWin.querySelector('#close-meme');
+      const minBtn = memeWin.querySelector('#min-meme');
+      const maxBtn = memeWin.querySelector('#max-meme');
+      const content = memeWin.querySelector('.meme-content');
+
+      if (closeBtn) closeBtn.addEventListener('click', removeMeme);
+
+      if (minBtn) {
+        minBtn.addEventListener('click', () => {
+          if (content.style.display === 'none') {
+            content.style.display = 'block';
+            memeWin.style.height = '360px';
+          } else {
+            content.style.display = 'none';
+            memeWin.style.height = '40px';
+          }
+        });
+      }
+
+      if (maxBtn) {
+        maxBtn.addEventListener('click', () => {
+          if (memeWin.style.width === '90vw') {
+            memeWin.style.width = '560px';
+            memeWin.style.height = '360px';
+          } else {
+            memeWin.style.width = '90vw';
+            memeWin.style.height = '90vh';
+            content.style.display = 'block';
+          }
+        });
+      }
+
+      // Dragging logic for window header
       const header = memeWin.querySelector('.terminal-header');
       let isDraggingMeme = false;
       let startX, startY, initialLeft, initialTop;
@@ -2414,6 +2455,173 @@ document.addEventListener('DOMContentLoaded', () => {
       document.addEventListener('mouseup', () => {
         isDraggingMeme = false;
       });
+
+      // Fallback timer (6.5s) to guarantee window closes even if API events delay
+      let autoCloseTimer = setTimeout(removeMeme, 6500);
+
+      // YouTube API listener for exact end event
+      const initYTListener = () => {
+        if (window.YT && window.YT.Player) {
+          new window.YT.Player(iframeId, {
+            events: {
+              'onStateChange': (event) => {
+                if (event.data === 0) { // YT.PlayerState.ENDED
+                  clearTimeout(autoCloseTimer);
+                  removeMeme();
+                }
+              }
+            }
+          });
+        }
+      };
+
+      if (!window.YT || !window.YT.Player) {
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        const prevOnReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (prevOnReady) prevOnReady();
+          initYTListener();
+        };
+      } else {
+        initYTListener();
+      }
+    }
+  };
+
+  // Rickroll Media Player Popup Window (Auto-closes on video end)
+  const openRickrollWindow = () => {
+    let rickWin = document.getElementById('rickroll-window');
+    if (!rickWin) {
+      rickWin = document.createElement('div');
+      rickWin.id = 'rickroll-window';
+      rickWin.style.position = 'fixed';
+      rickWin.style.top = '50%';
+      rickWin.style.left = '50%';
+      rickWin.style.transform = 'translate(-50%, -50%)';
+      rickWin.style.width = '560px';
+      rickWin.style.height = '360px';
+      rickWin.style.zIndex = '9999';
+      rickWin.style.background = 'rgba(15, 15, 18, 0.75)';
+      rickWin.style.backdropFilter = 'blur(16px)';
+      rickWin.style.border = '1px solid rgba(59, 130, 246, 0.4)';
+      rickWin.style.borderRadius = '10px';
+      rickWin.style.display = 'flex';
+      rickWin.style.flexDirection = 'column';
+      rickWin.style.overflow = 'hidden';
+      rickWin.style.boxShadow = '0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1)';
+
+      const iframeId = 'rick-iframe-' + Date.now();
+
+      rickWin.innerHTML = `
+        <div class="terminal-header" style="cursor: move; padding: 12px 16px; background: rgba(0,0,0,0.6); border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between; pointer-events: auto;">
+          <div class="terminal-dots" style="display: flex; gap: 6px;">
+            <span class="dot close" id="close-rick" style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56; cursor: pointer;"></span>
+            <span class="dot min" id="min-rick" style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e; cursor: pointer;"></span>
+            <span class="dot max" id="max-rick" style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f; cursor: pointer;"></span>
+          </div>
+          <div class="terminal-title" style="font-family: var(--font-mono); font-size: 0.7rem; color: #60a5fa; letter-spacing: 1px;">RICK_ROLLED.mp4</div>
+          <div style="width: 48px;"></div>
+        </div>
+        <div class="meme-content" style="flex: 1; width: 100%; height: 100%; position: relative;">
+          <iframe id="${iframeId}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; pointer-events: none;" src="https://www.youtube.com/embed/Aq5WXmQQooo?enablejsapi=1&autoplay=1&controls=0&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      `;
+      document.body.appendChild(rickWin);
+
+      const removeRick = () => {
+        const win = document.getElementById('rickroll-window');
+        if (win) win.remove();
+      };
+
+      // Window Dot Controls
+      const closeBtn = rickWin.querySelector('#close-rick');
+      const minBtn = rickWin.querySelector('#min-rick');
+      const maxBtn = rickWin.querySelector('#max-rick');
+      const content = rickWin.querySelector('.meme-content');
+
+      if (closeBtn) closeBtn.addEventListener('click', removeRick);
+
+      if (minBtn) {
+        minBtn.addEventListener('click', () => {
+          if (content.style.display === 'none') {
+            content.style.display = 'block';
+            rickWin.style.height = '360px';
+          } else {
+            content.style.display = 'none';
+            rickWin.style.height = '40px';
+          }
+        });
+      }
+
+      if (maxBtn) {
+        maxBtn.addEventListener('click', () => {
+          if (rickWin.style.width === '90vw') {
+            rickWin.style.width = '560px';
+            rickWin.style.height = '360px';
+          } else {
+            rickWin.style.width = '90vw';
+            rickWin.style.height = '90vh';
+            content.style.display = 'block';
+          }
+        });
+      }
+
+      // Dragging logic for window header
+      const header = rickWin.querySelector('.terminal-header');
+      let isDragging = false;
+      let startX, startY, initialLeft, initialTop;
+      header.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.terminal-dots')) return;
+        isDragging = true;
+        const rect = rickWin.getBoundingClientRect();
+        rickWin.style.left = rect.left + 'px';
+        rickWin.style.top = rect.top + 'px';
+        rickWin.style.transform = 'none';
+        initialLeft = rect.left;
+        initialTop = rect.top;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+      document.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        rickWin.style.left = `${initialLeft + (e.clientX - startX)}px`;
+        rickWin.style.top = `${initialTop + (e.clientY - startY)}px`;
+      });
+      document.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      // YouTube API listener for exact end detection
+      const initYTListener = () => {
+        if (window.YT && window.YT.Player) {
+          new window.YT.Player(iframeId, {
+            events: {
+              'onStateChange': (event) => {
+                if (event.data === 0) { // YT.PlayerState.ENDED
+                  removeRick();
+                }
+              }
+            }
+          });
+        }
+      };
+
+      if (!window.YT || !window.YT.Player) {
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+        const prevOnReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (prevOnReady) prevOnReady();
+          initYTListener();
+        };
+      } else {
+        initYTListener();
+      }
     }
   };
 
@@ -2616,7 +2824,6 @@ document.addEventListener('DOMContentLoaded', () => {
           await printLine('  echo      - Print text to stdout', 'sys-msg', true, 5);
           await printLine('  decrypt   - Run brute-force decryption tool', 'sys-msg', true, 5);
           await printLine('  hack      - Execute remote exploit sequence', 'sys-msg', true, 5);
-          await printLine('  anonymous - [REDACTED]', 'sys-msg', true, 5);
           await printLine('  nav       - Navigation [ops|vault|command|intel|agents]', 'sys-msg', true, 5);
           await printLine('  audio     - Toggle system audio', 'sys-msg', true, 5);
           await printLine('  matrix    - Initiate digital rain sequence', 'sys-msg', true, 5);
@@ -2637,9 +2844,13 @@ document.addEventListener('DOMContentLoaded', () => {
           await runBootSequence();
           break;
         case 'whoami':
+          const hasBadge = localStorage.getItem('badge_boot2kali') === 'true';
           await printLine('USER: GUEST_AGENT_007', 'sys-msg');
-          await printLine('CLEARANCE: LEVEL 1 (RESTRICTED)', 'err-msg');
+          await printLine(hasBadge ? 'CLEARANCE: LEVEL 2 (VERIFIED ATTENDEE)' : 'CLEARANCE: LEVEL 1 (RESTRICTED)', hasBadge ? 'sys-msg' : 'err-msg');
           await printLine('LOCATION: UNKNOWN (PROXY ROUTED)', 'sys-msg');
+          if (hasBadge) {
+            await printLine('ACTIVE BADGES: [BOOT2KALI_ATTENDEE]', 'sys-msg');
+          }
           break;
         case 'date':
         case 'time':
@@ -2734,6 +2945,69 @@ document.addEventListener('DOMContentLoaded', () => {
           await printLine('CRITICAL ERROR: UNAUTHORIZED ACCESS DETECTED.', 'err-msg');
           await new Promise(r => setTimeout(r, 500));
           openMemeWindow();
+          break;
+        case 'sudo':
+          await printLine('[sudo] password for guest:', 'sys-msg');
+          await new Promise(r => setTimeout(r, 1200));
+          await printLine('guest is not in the sudoers file. This incident will be reported to Santa.', 'err-msg');
+          break;
+        case 'fbi':
+        case 'police':
+          await printLine('[!] SIREN ALERT: FBI OPEN UP!', 'err-msg');
+          const policeOverlay = document.createElement('div');
+          policeOverlay.style.position = 'fixed';
+          policeOverlay.style.top = '0'; policeOverlay.style.left = '0';
+          policeOverlay.style.width = '100vw'; policeOverlay.style.height = '100vh';
+          policeOverlay.style.zIndex = '9999999';
+          policeOverlay.style.pointerEvents = 'none';
+          document.body.appendChild(policeOverlay);
+          let flashCount = 0;
+          const flashInt = setInterval(() => {
+            policeOverlay.style.background = flashCount % 2 === 0 ? 'rgba(239, 68, 68, 0.4)' : 'rgba(59, 130, 246, 0.4)';
+            flashCount++;
+            if (flashCount > 12) {
+              clearInterval(flashInt);
+              policeOverlay.remove();
+            }
+          }, 150);
+          break;
+        case 'hesoyam':
+          await printLine('[CHEATS ACTIVATED]', 'sys-msg');
+          await printLine('  + $250,000', 'sys-msg');
+          await printLine('  + 100% HEALTH', 'sys-msg');
+          await printLine('  + 100% ARMOR', 'sys-msg');
+          await printLine('(Note: Unfortunately, your actual bank account remains at $0.00)', 'err-msg');
+          break;
+        case 'curl':
+          const curlStr = rawVal.toLowerCase();
+          if (curlStr.includes('ascii.live') || curlStr.includes('rick')) {
+            await printLine('Connecting to video stream...', 'sys-msg');
+            openRickrollWindow();
+          } else {
+            const urlTarget = cleanArgs[0] || 'http://example.com';
+            await printLine(`Fetching ${urlTarget}...`, 'sys-msg');
+            await new Promise(r => setTimeout(r, 600));
+            await printLine(`HTTP/1.1 200 OK`, 'sys-msg');
+            await printLine(`Content-Type: text/html`, 'sys-msg');
+            await printLine(`<!DOCTYPE html><html><body><h1>200 OK</h1></body></html>`, 'cmd-echo');
+          }
+          break;
+        case 'rickroll':
+          openRickrollWindow();
+          break;
+        case 'boot2kali':
+          const attendeeBadge = document.getElementById('badge-boot2kali');
+          if (attendeeBadge) {
+            if (localStorage.getItem('badge_boot2kali') === 'true') {
+              await printLine('BOOT2KALI BADGE ALREADY UNLOCKED!', 'sys-msg');
+            } else {
+              localStorage.setItem('badge_boot2kali', 'true');
+              attendeeBadge.classList.remove('hidden');
+              await printLine('ACCESS GRANTED: BOOT2KALI WORKSHOP BADGE UNLOCKED!', 'sys-msg');
+              await printLine('Clearance escalated to VERIFIED ATTENDEE.', 'sys-msg');
+              playTypeSound(false);
+            }
+          }
           break;
         case 'hack':
           const hackTarget = cleanArgs[0] || '192.168.1.1';
