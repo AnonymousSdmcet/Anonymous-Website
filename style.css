@@ -3006,7 +3006,7 @@ body.infect-solarwinds #exhibit-solarwinds {
   background: transparent;
   border: none;
   cursor: pointer;
-  z-index: 1000;
+  z-index: 1501;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3048,7 +3048,7 @@ body.infect-solarwinds #exhibit-solarwinds {
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
-  z-index: 999;
+  z-index: 1500;
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
@@ -3099,6 +3099,7 @@ body.infect-solarwinds #exhibit-solarwinds {
   width: 12px;
   height: 12px;
   border-radius: 50%;
+  cursor: pointer;
 }
 
 .dot.close { background: #ef4444; }

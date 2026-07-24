@@ -2546,9 +2546,15 @@ document.addEventListener('DOMContentLoaded', () => {
           await printLine('  glitch    - Induce systemic UI glitch', 'sys-msg', true, 5);
           await printLine('  nuke      - Initiate self-destruct protocol', 'sys-msg', true, 5);
           await printLine('  reboot    - Reboot terminal OS', 'sys-msg', true, 5);
+          await printLine('  exit      - Terminate secure session', 'sys-msg', true, 5);
           break;
         case 'clear':
           output.innerHTML = '';
+          break;
+        case 'exit':
+        case 'close':
+        case 'quit':
+          document.getElementById('terminal-toggle-btn').click();
           break;
         case 'reboot':
           await runBootSequence();
