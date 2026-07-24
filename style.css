@@ -2991,21 +2991,30 @@ body.infect-solarwinds #exhibit-solarwinds {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  width: 60px;
-  height: 44px;
+  width: auto;
+  height: 48px;
+  padding: 0 20px;
   border-radius: 8px;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(15, 23, 42, 0.85);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.6);
   color: #60a5fa;
   cursor: pointer;
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
   transition: all 0.3s ease;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.25);
+}
+
+.terminal-toggle-text {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2px;
 }
 
 #terminal-toggle-btn:hover {
@@ -3029,10 +3038,10 @@ body.infect-solarwinds #exhibit-solarwinds {
   width: 400px;
   height: 500px;
   max-height: 80vh;
-  background: rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   z-index: 999;
   display: flex;

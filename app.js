@@ -2241,6 +2241,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Focus input when clicking anywhere inside the terminal body
+  const terminalBody = document.getElementById('terminal-body');
+  if (terminalBody) {
+    terminalBody.addEventListener('click', () => {
+      input.focus();
+    });
+  }
+
   // Print function
   const printLine = (text, className = '') => {
     const div = document.createElement('div');
