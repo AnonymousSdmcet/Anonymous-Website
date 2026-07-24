@@ -2377,13 +2377,18 @@ document.addEventListener('DOMContentLoaded', () => {
     input.focus();
   };
 
-  // Toggle terminal
+  // Toggle terminal via button click
   toggleBtn.addEventListener('click', () => {
     initTerminalAudio();
     panel.classList.toggle('hidden');
     if (!panel.classList.contains('hidden')) {
-      // Reset position if it was dragged out of bounds or just opened
-      if (!panel.style.left) {
+      // Hide the toggle button when terminal opens
+      toggleBtn.classList.remove('visible');
+      toggleBtn.style.opacity = '0';
+      toggleBtn.style.pointerEvents = 'none';
+
+      // Reset position if it was dragged out of bounds or just opened and NOT maximized
+      if (!panel.classList.contains('terminal-maximized') && !panel.style.left) {
         panel.style.transform = 'translateY(-50%) translateX(0)';
       }
       setTimeout(() => input.focus(), 100);
@@ -2393,11 +2398,18 @@ document.addEventListener('DOMContentLoaded', () => {
         runBootSequence();
       }
     } else {
+      // Show the toggle button when terminal closes
+      toggleBtn.style.opacity = '';
+      toggleBtn.style.pointerEvents = '';
+      toggleBtn.classList.add('visible');
+
       // Reset transform when hiding so it animates back correctly
       panel.style.transform = 'translateY(-50%) translateX(150%)';
       panel.style.left = '';
       panel.style.top = '';
       panel.style.right = '2rem';
+      panel.classList.remove('terminal-maximized');
+      input.blur();
     }
   });
 
@@ -2409,16 +2421,37 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Close when clicking the red dot
+  // Window Controls (macOS style dots)
   const closeDot = panel.querySelector('.dot.close');
+  const minDot = panel.querySelector('.dot.min');
+  const maxDot = panel.querySelector('.dot.max');
+
   if (closeDot) {
     closeDot.addEventListener('click', () => {
-      panel.classList.add('hidden');
-      panel.style.transform = 'translateY(-50%) translateX(150%)';
-      panel.style.left = '';
-      panel.style.top = '';
-      panel.style.right = '2rem';
+      // Simulate clicking the toggle button to run the proper close logic
+      if (!panel.classList.contains('hidden')) toggleBtn.click();
+    });
+  }
+
+  if (minDot) {
+    minDot.addEventListener('click', () => {
+      // Minimize is same as closing in this context
+      if (!panel.classList.contains('hidden')) toggleBtn.click();
+    });
+  }
+
+  if (maxDot) {
+    maxDot.addEventListener('click', () => {
       if (typeof playClickSound === 'function') playClickSound();
+      panel.classList.toggle('terminal-maximized');
+      if (!panel.classList.contains('terminal-maximized')) {
+        // Restore default state
+        panel.style.transform = 'translateY(-50%) translateX(0)';
+        panel.style.left = '';
+        panel.style.top = '';
+        panel.style.right = '2rem';
+      }
+      input.focus();
     });
   }
 
