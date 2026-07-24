@@ -2429,8 +2429,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (closeDot) {
     closeDot.addEventListener('click', () => {
-      // Simulate clicking the toggle button to run the proper close logic
-      if (!panel.classList.contains('hidden')) toggleBtn.click();
+      // The RED dot actually terminates the terminal session.
+      // Clear output, reset boot state, then close.
+      if (!panel.classList.contains('hidden')) {
+        output.innerHTML = '';
+        hasBooted = false;
+        toggleBtn.click();
+      }
     });
   }
 

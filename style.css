@@ -3100,11 +3100,31 @@ body.infect-solarwinds #exhibit-solarwinds {
   height: 12px;
   border-radius: 50%;
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(0, 0, 0, 0.65);
+  opacity: 0.8;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.terminal-dots:hover .dot {
+  opacity: 1;
+}
+
+.terminal-dots .dot:active {
+  transform: scale(0.9);
 }
 
 .dot.close { background: #ef4444; }
 .dot.min { background: #f59e0b; }
 .dot.max { background: #10b981; }
+
+.terminal-dots:hover .dot.close::before { content: "×"; line-height: 1; margin-top: -1px; }
+.terminal-dots:hover .dot.min::before { content: "−"; line-height: 1; margin-top: -1px; }
+.terminal-dots:hover .dot.max::before { content: "+"; line-height: 1; }
 
 .terminal-title {
   font-family: var(--font-mono);
