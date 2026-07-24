@@ -625,6 +625,10 @@ function triggerRevealSequence() {
     // Reveal navbar smoothly when main title is displayed
     const mainNav = document.getElementById('main-nav');
     if (mainNav) mainNav.classList.remove('hidden');
+    
+    // Reveal terminal button
+    const terminalBtn = document.getElementById('terminal-toggle-btn');
+    if (terminalBtn) terminalBtn.classList.add('visible');
 
     // Switch state to fully Interactive exploration
     state.phase = 5;
