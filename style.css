@@ -2991,14 +2991,11 @@ body.infect-solarwinds #exhibit-solarwinds {
   position: fixed;
   bottom: 2rem;
   right: 2rem;
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
-  background: rgba(20, 20, 20, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #f8f8f2;
+  width: 64px;
+  height: 48px;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
   cursor: pointer;
   z-index: 1000;
   display: flex;
@@ -3009,6 +3006,7 @@ body.infect-solarwinds #exhibit-solarwinds {
   opacity: 0;
   pointer-events: none;
   transform: translateY(20px);
+  padding: 0;
 }
 
 #terminal-toggle-btn.visible {
@@ -3018,16 +3016,13 @@ body.infect-solarwinds #exhibit-solarwinds {
 }
 
 #terminal-toggle-btn:hover {
-  background: rgba(40, 40, 40, 0.8);
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #ffffff;
   transform: translateY(-3px) scale(1.05);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
 }
 
 #terminal-toggle-btn svg {
-  width: 24px;
-  height: 24px;
+  width: 100%;
+  height: 100%;
 }
 
 #glass-terminal-panel {
