@@ -3092,6 +3092,22 @@ body.infect-solarwinds #exhibit-solarwinds {
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: #e2e8f0;
+  position: relative;
+}
+
+/* CRT Scanlines */
+.terminal-body::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 2;
+  background-size: 100% 2px, 3px 100%;
+  pointer-events: none;
 }
 
 .terminal-output {
@@ -3102,38 +3118,44 @@ body.infect-solarwinds #exhibit-solarwinds {
   flex-direction: column;
   gap: 6px;
   scrollbar-width: thin;
-  scrollbar-color: rgba(59, 130, 246, 0.4) transparent;
+  scrollbar-color: rgba(16, 185, 129, 0.5) transparent;
+  z-index: 3;
 }
 
 .terminal-output::-webkit-scrollbar {
   width: 4px;
 }
 .terminal-output::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.4);
+  background: rgba(16, 185, 129, 0.5);
   border-radius: 4px;
 }
 
 .terminal-output .sys-msg {
   color: #10b981;
+  text-shadow: 0 0 5px rgba(16, 185, 129, 0.4);
 }
 
 .terminal-output .err-msg {
   color: #ef4444;
+  text-shadow: 0 0 5px rgba(239, 68, 68, 0.4);
 }
 
 .terminal-output .cmd-echo {
   color: #60a5fa;
+  text-shadow: 0 0 5px rgba(96, 165, 250, 0.4);
 }
 
 .terminal-input-row {
   display: flex;
   align-items: center;
   margin-top: auto;
+  z-index: 3;
 }
 
 .prompt-symbol {
   color: #10b981;
   margin-right: 8px;
+  text-shadow: 0 0 5px rgba(16, 185, 129, 0.4);
 }
 
 #terminal-input {
@@ -3144,6 +3166,8 @@ body.infect-solarwinds #exhibit-solarwinds {
   color: #e2e8f0;
   font-family: var(--font-mono);
   font-size: 0.85rem;
+  caret-color: #10b981;
+  text-shadow: 0 0 4px rgba(226, 232, 240, 0.3);
 }
 
 /* Nuke Animation Class */

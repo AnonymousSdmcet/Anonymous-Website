@@ -2223,6 +2223,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!toggleBtn || !panel || !input || !output) return;
 
+  // History State
+  const cmdHistory = [];
+  let historyIndex = -1;
+
   // Toggle terminal
   toggleBtn.addEventListener('click', () => {
     panel.classList.toggle('hidden');
@@ -2249,89 +2253,204 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Print function
-  const printLine = (text, className = '') => {
-    const div = document.createElement('div');
-    div.className = className;
-    div.textContent = text;
-    output.appendChild(div);
-    output.scrollTop = output.scrollHeight;
+  // Animated Print function (Typewriter effect)
+  const printLine = (text, className = '', animate = true) => {
+    return new Promise((resolve) => {
+      const div = document.createElement('div');
+      div.className = className;
+      output.appendChild(div);
+      
+      if (!animate) {
+        div.textContent = text;
+        output.scrollTop = output.scrollHeight;
+        resolve();
+        return;
+      }
+
+      let i = 0;
+      const interval = setInterval(() => {
+        div.textContent += text.charAt(i);
+        output.scrollTop = output.scrollHeight;
+        i++;
+        if (i >= text.length) {
+          clearInterval(interval);
+          resolve();
+        }
+      }, 15); // Adjust typing speed here
+    });
   };
 
-  // Command Parser
-  input.addEventListener('keydown', (e) => {
+  // Immediate print (no typing animation)
+  const printInstant = (text, className = '') => {
+    printLine(text, className, false);
+  };
+
+  // Command Parser & Key handler
+  input.addEventListener('keydown', async (e) => {
+    // History traversal
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (cmdHistory.length > 0) {
+        historyIndex = Math.min(historyIndex + 1, cmdHistory.length - 1);
+        input.value = cmdHistory[cmdHistory.length - 1 - historyIndex];
+      }
+      return;
+    }
+    
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (historyIndex > 0) {
+        historyIndex -= 1;
+        input.value = cmdHistory[cmdHistory.length - 1 - historyIndex];
+      } else if (historyIndex === 0) {
+        historyIndex = -1;
+        input.value = '';
+      }
+      return;
+    }
+
     if (e.key === 'Enter') {
       const rawVal = input.value.trim();
       input.value = '';
-      if (!rawVal) return;
+      historyIndex = -1; // Reset history index on new command
 
-      const args = rawVal.toLowerCase().split(/\s+/);
-      const cmd = args[0];
+      if (!rawVal) return;
+      
+      // Save to history
+      cmdHistory.push(rawVal);
+      // Cap history length
+      if (cmdHistory.length > 50) cmdHistory.shift();
+
+      const args = rawVal.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
+      const cmd = args.shift().toLowerCase();
+      // Remove quotes from args
+      const cleanArgs = args.map(a => a.replace(/^"|"$/g, ''));
 
       // Echo command
-      printLine(`> ${rawVal}`, 'cmd-echo');
+      printInstant(`> ${rawVal}`, 'cmd-echo');
       if (typeof playClickSound === 'function') playClickSound();
+
+      // Disable input while executing complex commands
+      input.disabled = true;
 
       switch (cmd) {
         case 'help':
-          printLine('AVAILABLE COMMANDS:', 'sys-msg');
-          printLine('  help      - Show this menu');
-          printLine('  clear     - Clear terminal');
-          printLine('  ops       - Go to Operations');
-          printLine('  vault     - Go to Vault');
-          printLine('  command   - Go to Command Center');
-          printLine('  intel     - Go to Intelligence');
-          printLine('  agents    - Go to Agents');
-          printLine('  audio     - Toggle system audio');
-          printLine('  matrix    - Initiate digital rain sequence');
-          printLine('  nuke      - Initiate self-destruct protocol');
+          printInstant('AVAILABLE COMMANDS:', 'sys-msg');
+          await printLine('  help      - Show this menu');
+          await printLine('  clear     - Clear terminal');
+          await printLine('  whoami    - Display current user clearance');
+          await printLine('  date      - Display system time');
+          await printLine('  ping      - Test network latency');
+          await printLine('  echo      - Print text to stdout');
+          await printLine('  decrypt   - Run brute-force decryption tool');
+          await printLine('  nav       - Navigation [ops|vault|command|intel|agents]');
+          await printLine('  audio     - Toggle system audio');
+          await printLine('  matrix    - Initiate digital rain sequence');
+          await printLine('  nuke      - Initiate self-destruct protocol');
           break;
         case 'clear':
           output.innerHTML = '';
           break;
+        case 'whoami':
+          await printLine('USER: GUEST_AGENT_007', 'sys-msg');
+          await printLine('CLEARANCE: LEVEL 1 (RESTRICTED)', 'err-msg');
+          await printLine('LOCATION: UNKNOWN (PROXY ROUTED)', 'sys-msg');
+          break;
+        case 'date':
+        case 'time':
+          await printLine(`SYS_TIME: ${new Date().toISOString()}`, 'sys-msg');
+          break;
+        case 'echo':
+          await printLine(cleanArgs.join(' '), 'sys-msg');
+          break;
+        case 'ping':
+          const target = cleanArgs[0] || 'localhost';
+          await printLine(`Pinging ${target} with 32 bytes of data:`, 'sys-msg');
+          for (let i = 0; i < 3; i++) {
+            await new Promise(r => setTimeout(r, 600));
+            const ms = Math.floor(Math.random() * 50) + 10;
+            await printLine(`Reply from ${target}: bytes=32 time=${ms}ms TTL=54`, 'sys-msg');
+          }
+          await printLine(`Ping statistics for ${target}:`, 'sys-msg');
+          await printLine(`    Packets: Sent = 3, Received = 3, Lost = 0 (0% loss)`, 'sys-msg');
+          break;
+        case 'decrypt':
+          await printLine('Initializing brute-force decryption sequence...', 'sys-msg');
+          await new Promise(r => setTimeout(r, 800));
+          
+          const hashLength = 32;
+          const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+          const hashDiv = document.createElement('div');
+          hashDiv.className = 'err-msg';
+          output.appendChild(hashDiv);
+          
+          for(let k = 0; k < 20; k++) {
+            let scramble = '';
+            for(let j = 0; j < hashLength; j++) scramble += chars[Math.floor(Math.random() * chars.length)];
+            hashDiv.textContent = `[${scramble}]`;
+            output.scrollTop = output.scrollHeight;
+            await new Promise(r => setTimeout(r, 50));
+          }
+          hashDiv.textContent = `[DECRYPTED: THE_CAKE_IS_A_LIE]`;
+          hashDiv.className = 'sys-msg';
+          await printLine('Decryption successful.', 'sys-msg');
+          break;
+        case 'nav':
+        case 'goto':
+          const dest = cleanArgs[0];
+          if(!dest) {
+            await printLine('Usage: nav [ops|vault|command|intel|agents]', 'err-msg');
+          } else {
+            input.disabled = false;
+            // Recursively process the destination as a command
+            input.value = dest;
+            input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+            return;
+          }
+          break;
         case 'ops':
         case 'operations':
-          printLine('Navigating to Operations...', 'sys-msg');
+          await printLine('Navigating to Operations...', 'sys-msg');
           setTimeout(() => window.location.href = 'operations.html', 500);
           break;
         case 'vault':
-          printLine('Accessing Secure Vault...', 'sys-msg');
+          await printLine('Accessing Secure Vault...', 'sys-msg');
           setTimeout(() => window.location.href = 'vault.html', 500);
           break;
         case 'command':
         case 'hq':
-          printLine('Routing to Command Center...', 'sys-msg');
+          await printLine('Routing to Command Center...', 'sys-msg');
           setTimeout(() => window.location.href = 'command.html', 500);
           break;
         case 'intel':
         case 'intelligence':
-          printLine('Fetching Intelligence feeds...', 'sys-msg');
+          await printLine('Fetching Intelligence feeds...', 'sys-msg');
           setTimeout(() => window.location.href = 'intelligence.html', 500);
           break;
         case 'agents':
-          printLine('Loading Agent Roster...', 'sys-msg');
+          await printLine('Loading Agent Roster...', 'sys-msg');
           setTimeout(() => window.location.href = 'agents.html', 500);
           break;
         case 'audio':
           const audioBtn = document.getElementById('audio-toggle');
           if (audioBtn) {
             audioBtn.click();
-            printLine('System audio toggled.', 'sys-msg');
+            await printLine('System audio toggled.', 'sys-msg');
           } else {
-            printLine('Audio control not found.', 'err-msg');
+            await printLine('Audio control not found.', 'err-msg');
           }
           break;
         case 'matrix':
-          printLine('Waking up, Neo...', 'sys-msg');
+          await printLine('Waking up, Neo...', 'sys-msg');
           document.body.style.filter = 'hue-rotate(90deg) contrast(150%)';
-          setTimeout(() => {
+          setTimeout(async () => {
             document.body.style.filter = '';
-            printLine('Matrix simulation ended.', 'sys-msg');
+            await printLine('Matrix simulation ended.', 'sys-msg');
           }, 4000);
           break;
         case 'nuke':
         case 'destruct':
-          printLine('CRITICAL: SELF DESTRUCT INITIATED', 'err-msg');
+          await printLine('CRITICAL: SELF DESTRUCT INITIATED', 'err-msg');
           document.body.classList.add('nuke-alert');
           if (window.archiveAudioCtx) {
             try {
@@ -2344,22 +2463,25 @@ document.addEventListener('DOMContentLoaded', () => {
               osc.stop(archiveAudioCtx.currentTime + 3);
             } catch(e) {}
           }
-          setTimeout(() => {
+          setTimeout(async () => {
             document.body.classList.remove('nuke-alert');
-            printLine('Self-destruct aborted. Have a nice day.', 'sys-msg');
+            await printLine('Self-destruct aborted. Have a nice day.', 'sys-msg');
           }, 3000);
           break;
         case 'sudo':
-          printLine('nice try.', 'err-msg');
+          await printLine('nice try.', 'err-msg');
           break;
         case 'ls':
         case 'dir':
-          printLine('index.html  style.css  app.js  secret.txt', 'sys-msg');
+          await printLine('index.html  style.css  app.js  secret.txt', 'sys-msg');
           break;
         default:
-          printLine(`Command not found: ${cmd}`, 'err-msg');
-          printLine(`Type 'help' for available commands.`, 'sys-msg');
+          await printLine(`Command not found: ${cmd}`, 'err-msg');
+          await printLine(`Type 'help' for available commands.`, 'sys-msg');
       }
+      
+      input.disabled = false;
+      input.focus();
     }
   });
 });
