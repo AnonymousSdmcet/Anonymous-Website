@@ -2220,41 +2220,88 @@ document.addEventListener('DOMContentLoaded', () => {
   const panel = document.getElementById('glass-terminal-panel');
   const input = document.getElementById('terminal-input');
   const output = document.getElementById('terminal-output');
+  const header = panel ? panel.querySelector('.terminal-header') : null;
 
-  if (!toggleBtn || !panel || !input || !output) return;
+  if (!toggleBtn || !panel || !input || !output || !header) return;
 
-  // History State
+  // State
   const cmdHistory = [];
   let historyIndex = -1;
+  let hasBooted = false;
+  let audioCtx = null;
+  const availableCommands = [
+    'help', 'clear', 'whoami', 'date', 'time', 'ping', 'echo', 'decrypt', 
+    'nav', 'ops', 'vault', 'command', 'intel', 'agents', 'audio', 
+    'matrix', 'nuke', 'glitch', 'hack', 'reboot'
+  ];
 
-  // Toggle terminal
-  toggleBtn.addEventListener('click', () => {
-    panel.classList.toggle('hidden');
-    if (!panel.classList.contains('hidden')) {
-      setTimeout(() => input.focus(), 100);
-      if (typeof playClickSound === 'function') playClickSound();
+  // Initialize Audio
+  const initTerminalAudio = () => {
+    if (!audioCtx) {
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch (e) {}
     }
+  };
+
+  const playTypeSound = (isBlip = false) => {
+    if (!audioCtx) return;
+    try {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      
+      if (isBlip) {
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(800 + Math.random() * 400, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.03);
+      } else {
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(120 + Math.random() * 50, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.02);
+      }
+    } catch(e) {}
+  };
+
+  // Draggable Panel Logic
+  let isDragging = false;
+  let startX, startY, initialLeft, initialTop;
+
+  header.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    const rect = panel.getBoundingClientRect();
+    // Switch to absolute positioning for smooth dragging
+    if (panel.style.transform) {
+      panel.style.left = rect.left + 'px';
+      panel.style.top = rect.top + 'px';
+      panel.style.right = 'auto';
+      panel.style.transform = 'none';
+    }
+    initialLeft = rect.left;
+    initialTop = rect.top;
+    startX = e.clientX;
+    startY = e.clientY;
   });
 
-  // Close when clicking the red dot
-  const closeDot = panel.querySelector('.dot.close');
-  if (closeDot) {
-    closeDot.addEventListener('click', () => {
-      panel.classList.add('hidden');
-      if (typeof playClickSound === 'function') playClickSound();
-    });
-  }
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    panel.style.left = `${initialLeft + dx}px`;
+    panel.style.top = `${initialTop + dy}px`;
+  });
 
-  // Focus input when clicking anywhere inside the terminal body
-  const terminalBody = document.getElementById('terminal-body');
-  if (terminalBody) {
-    terminalBody.addEventListener('click', () => {
-      input.focus();
-    });
-  }
+  document.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
 
   // Animated Print function (Typewriter effect)
-  const printLine = (text, className = '', animate = true) => {
+  const printLine = (text, className = '', animate = true, speed = 15) => {
     return new Promise((resolve) => {
       const div = document.createElement('div');
       div.className = className;
@@ -2271,22 +2318,118 @@ document.addEventListener('DOMContentLoaded', () => {
       const interval = setInterval(() => {
         div.textContent += text.charAt(i);
         output.scrollTop = output.scrollHeight;
+        if (i % 2 === 0) playTypeSound(true); // Play blip every other char
         i++;
         if (i >= text.length) {
           clearInterval(interval);
           resolve();
         }
-      }, 15); // Adjust typing speed here
+      }, speed);
     });
   };
 
-  // Immediate print (no typing animation)
   const printInstant = (text, className = '') => {
     printLine(text, className, false);
   };
 
+  // Boot Sequence
+  const runBootSequence = async () => {
+    hasBooted = true;
+    input.disabled = true;
+    output.innerHTML = '';
+    initTerminalAudio();
+    
+    const bootSteps = [
+      "BIOS Date 04/18/26 14:32:11 Ver 2.01",
+      "CPU: Quantum Processor @ 4.2GHz",
+      "Memory Test: 64000000K OK",
+      "Mounting root filesystem... [OK]",
+      "Loading kernel extensions... [OK]",
+      "Decrypting secure volumes... [OK]",
+      "Establishing secure proxy connection...",
+      "Connection established.",
+      "Type 'help' to view available commands."
+    ];
+
+    for (let i = 0; i < bootSteps.length; i++) {
+      printInstant(bootSteps[i], 'sys-msg');
+      if (i < bootSteps.length - 2) {
+        await new Promise(r => setTimeout(r, 150 + Math.random() * 200));
+      } else {
+        await new Promise(r => setTimeout(r, 500));
+      }
+    }
+    input.disabled = false;
+    input.focus();
+  };
+
+  // Toggle terminal
+  toggleBtn.addEventListener('click', () => {
+    initTerminalAudio();
+    panel.classList.toggle('hidden');
+    if (!panel.classList.contains('hidden')) {
+      // Reset position if it was dragged out of bounds or just opened
+      if (!panel.style.left) {
+        panel.style.transform = 'translateY(-50%) translateX(0)';
+      }
+      setTimeout(() => input.focus(), 100);
+      if (typeof playClickSound === 'function') playClickSound();
+      
+      if (!hasBooted) {
+        runBootSequence();
+      }
+    } else {
+      // Reset transform when hiding so it animates back correctly
+      panel.style.transform = 'translateY(-50%) translateX(150%)';
+      panel.style.left = '';
+      panel.style.top = '';
+      panel.style.right = '2rem';
+    }
+  });
+
+  // Close when clicking the red dot
+  const closeDot = panel.querySelector('.dot.close');
+  if (closeDot) {
+    closeDot.addEventListener('click', () => {
+      panel.classList.add('hidden');
+      panel.style.transform = 'translateY(-50%) translateX(150%)';
+      panel.style.left = '';
+      panel.style.top = '';
+      panel.style.right = '2rem';
+      if (typeof playClickSound === 'function') playClickSound();
+    });
+  }
+
+  // Focus input when clicking anywhere inside the terminal body
+  const terminalBody = document.getElementById('terminal-body');
+  if (terminalBody) {
+    terminalBody.addEventListener('click', () => {
+      input.focus();
+    });
+  }
+
+  // Input sound
+  input.addEventListener('input', () => {
+    playTypeSound(false);
+  });
+
   // Command Parser & Key handler
   input.addEventListener('keydown', async (e) => {
+    // Tab completion
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const rawVal = input.value.toLowerCase();
+      if (!rawVal) return;
+      const matches = availableCommands.filter(c => c.startsWith(rawVal));
+      if (matches.length === 1) {
+        input.value = matches[0] + ' ';
+      } else if (matches.length > 1) {
+        printInstant(`> ${input.value}`, 'cmd-echo');
+        printInstant(matches.join('  '), 'sys-msg');
+      }
+      return;
+    }
+
     // History traversal
     if (e.key === 'ArrowUp') {
       e.preventDefault();
@@ -2318,17 +2461,15 @@ document.addEventListener('DOMContentLoaded', () => {
       
       // Save to history
       cmdHistory.push(rawVal);
-      // Cap history length
       if (cmdHistory.length > 50) cmdHistory.shift();
 
       const args = rawVal.match(/(?:[^\s"]+|"[^"]*")+/g) || [];
       const cmd = args.shift().toLowerCase();
-      // Remove quotes from args
       const cleanArgs = args.map(a => a.replace(/^"|"$/g, ''));
 
       // Echo command
       printInstant(`> ${rawVal}`, 'cmd-echo');
-      if (typeof playClickSound === 'function') playClickSound();
+      playTypeSound(false);
 
       // Disable input while executing complex commands
       input.disabled = true;
@@ -2336,20 +2477,26 @@ document.addEventListener('DOMContentLoaded', () => {
       switch (cmd) {
         case 'help':
           printInstant('AVAILABLE COMMANDS:', 'sys-msg');
-          await printLine('  help      - Show this menu');
-          await printLine('  clear     - Clear terminal');
-          await printLine('  whoami    - Display current user clearance');
-          await printLine('  date      - Display system time');
-          await printLine('  ping      - Test network latency');
-          await printLine('  echo      - Print text to stdout');
-          await printLine('  decrypt   - Run brute-force decryption tool');
-          await printLine('  nav       - Navigation [ops|vault|command|intel|agents]');
-          await printLine('  audio     - Toggle system audio');
-          await printLine('  matrix    - Initiate digital rain sequence');
-          await printLine('  nuke      - Initiate self-destruct protocol');
+          await printLine('  help      - Show this menu', 'sys-msg', true, 5);
+          await printLine('  clear     - Clear terminal', 'sys-msg', true, 5);
+          await printLine('  whoami    - Display current user clearance', 'sys-msg', true, 5);
+          await printLine('  date      - Display system time', 'sys-msg', true, 5);
+          await printLine('  ping      - Test network latency', 'sys-msg', true, 5);
+          await printLine('  echo      - Print text to stdout', 'sys-msg', true, 5);
+          await printLine('  decrypt   - Run brute-force decryption tool', 'sys-msg', true, 5);
+          await printLine('  hack      - Execute remote exploit sequence', 'sys-msg', true, 5);
+          await printLine('  nav       - Navigation [ops|vault|command|intel|agents]', 'sys-msg', true, 5);
+          await printLine('  audio     - Toggle system audio', 'sys-msg', true, 5);
+          await printLine('  matrix    - Initiate digital rain sequence', 'sys-msg', true, 5);
+          await printLine('  glitch    - Induce systemic UI glitch', 'sys-msg', true, 5);
+          await printLine('  nuke      - Initiate self-destruct protocol', 'sys-msg', true, 5);
+          await printLine('  reboot    - Reboot terminal OS', 'sys-msg', true, 5);
           break;
         case 'clear':
           output.innerHTML = '';
+          break;
+        case 'reboot':
+          await runBootSequence();
           break;
         case 'whoami':
           await printLine('USER: GUEST_AGENT_007', 'sys-msg');
@@ -2389,11 +2536,49 @@ document.addEventListener('DOMContentLoaded', () => {
             for(let j = 0; j < hashLength; j++) scramble += chars[Math.floor(Math.random() * chars.length)];
             hashDiv.textContent = `[${scramble}]`;
             output.scrollTop = output.scrollHeight;
+            playTypeSound(true);
             await new Promise(r => setTimeout(r, 50));
           }
           hashDiv.textContent = `[DECRYPTED: THE_CAKE_IS_A_LIE]`;
           hashDiv.className = 'sys-msg';
           await printLine('Decryption successful.', 'sys-msg');
+          break;
+        case 'hack':
+          const hackTarget = cleanArgs[0] || '192.168.1.1';
+          await printLine(`Initiating exploit against [${hackTarget}]...`, 'sys-msg');
+          const progDiv = document.createElement('div');
+          progDiv.className = 'sys-msg';
+          output.appendChild(progDiv);
+          
+          let progress = 0;
+          while(progress < 100) {
+            progress += Math.floor(Math.random() * 15) + 5;
+            if (progress > 100) progress = 100;
+            const bar = '█'.repeat(Math.floor(progress/5)) + '-'.repeat(20 - Math.floor(progress/5));
+            progDiv.textContent = `[${bar}] ${progress}%`;
+            output.scrollTop = output.scrollHeight;
+            playTypeSound(true);
+            await new Promise(r => setTimeout(r, 100 + Math.random() * 300));
+          }
+          await printLine('ACCESS GRANTED. Root privileges escalated.', 'sys-msg');
+          break;
+        case 'glitch':
+          await printLine('Injecting visual corruption protocol...', 'sys-msg');
+          document.body.classList.add('global-glitch');
+          if (audioCtx) {
+            try {
+              const osc = audioCtx.createOscillator();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(50, audioCtx.currentTime);
+              osc.connect(audioCtx.destination);
+              osc.start();
+              osc.stop(audioCtx.currentTime + 2);
+            } catch(e) {}
+          }
+          setTimeout(async () => {
+            document.body.classList.remove('global-glitch');
+            await printLine('System restored.', 'sys-msg');
+          }, 2000);
           break;
         case 'nav':
         case 'goto':
@@ -2402,7 +2587,6 @@ document.addEventListener('DOMContentLoaded', () => {
             await printLine('Usage: nav [ops|vault|command|intel|agents]', 'err-msg');
           } else {
             input.disabled = false;
-            // Recursively process the destination as a command
             input.value = dest;
             input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
             return;
@@ -2452,15 +2636,15 @@ document.addEventListener('DOMContentLoaded', () => {
         case 'destruct':
           await printLine('CRITICAL: SELF DESTRUCT INITIATED', 'err-msg');
           document.body.classList.add('nuke-alert');
-          if (window.archiveAudioCtx) {
+          if (audioCtx) {
             try {
-              const osc = archiveAudioCtx.createOscillator();
+              const osc = audioCtx.createOscillator();
               osc.type = 'sawtooth';
-              osc.frequency.setValueAtTime(100, archiveAudioCtx.currentTime);
-              osc.frequency.exponentialRampToValueAtTime(800, archiveAudioCtx.currentTime + 2);
-              osc.connect(archiveAudioCtx.destination);
+              osc.frequency.setValueAtTime(100, audioCtx.currentTime);
+              osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 2);
+              osc.connect(audioCtx.destination);
               osc.start();
-              osc.stop(archiveAudioCtx.currentTime + 3);
+              osc.stop(audioCtx.currentTime + 3);
             } catch(e) {}
           }
           setTimeout(async () => {
