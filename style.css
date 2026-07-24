@@ -3114,6 +3114,10 @@ body.infect-solarwinds #exhibit-solarwinds {
   opacity: 1;
 }
 
+.terminal-dots .dot:hover {
+  transform: scale(1.15);
+}
+
 .terminal-dots .dot:active {
   transform: scale(0.9);
 }
