@@ -1773,6 +1773,40 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  // Archive Title Letter Flipping Animation
+  const archiveTitle = document.querySelector('.archive-title');
+  if (archiveTitle) {
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
+    let interval = null;
+    
+    // Store original text
+    archiveTitle.dataset.value = archiveTitle.innerText;
+    
+    archiveTitle.addEventListener('mouseover', (e) => {
+      let iteration = 0;
+      clearInterval(interval);
+      
+      interval = setInterval(() => {
+        e.target.innerText = e.target.innerText
+          .split('')
+          .map((letter, index) => {
+            if(index < iteration) {
+              return e.target.dataset.value[index];
+            }
+            if (e.target.dataset.value[index] === ' ') return ' ';
+            return letters[Math.floor(Math.random() * letters.length)];
+          })
+          .join('');
+        
+        if(iteration >= e.target.dataset.value.length){ 
+          clearInterval(interval);
+        }
+        
+        iteration += 1 / 3;
+      }, 30);
+    });
+  }
 });
 
 // -------------------------------------------------------------
