@@ -1373,13 +1373,22 @@ body::before {
   }
 
   .nav-logo-clean {
-    height: 20px;
+    height: 32px; /* Increased size on mobile */
   }
 
   .brand-title-text {
     font-size: 0.72rem;
     letter-spacing: 2px;
   }
+
+  /* Disable custom cursor on mobile */
+  body, body * {
+    cursor: auto !important;
+  }
+  .cursor-element {
+    display: none !important;
+  }
+
 }
 
 /* Ultra-small mobile phones (< 460px) */
