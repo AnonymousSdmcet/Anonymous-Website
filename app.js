@@ -124,7 +124,10 @@ let humGainNode = null;
 let lastHoverSoundTime = 0;
 
 function initAudio() {
-  if (audioCtx) return;
+  if (audioCtx) {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return;
+  }
   try {
     audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === 'suspended') {
@@ -452,26 +455,27 @@ bootTimer = setTimeout(() => {
 const resumeAudioOnInteraction = () => {
   initAudio();
   initArchiveAudio();
-  if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume();
-  }
-  if (archiveAudioCtx && archiveAudioCtx.state === 'suspended') {
-    archiveAudioCtx.resume();
-  }
+  
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  if (archiveAudioCtx && archiveAudioCtx.state === 'suspended') archiveAudioCtx.resume();
 
-  // Restart drone if in the hallway
-  const badge = document.getElementById('archive-year-badge');
-  if (badge && badge.classList.contains('is-visible') && !isMusicSequencerActive) {
-    startArchiveAmbientDrone();
-  }
+  setTimeout(() => {
+    if ((!audioCtx || audioCtx.state === 'running') && (!archiveAudioCtx || archiveAudioCtx.state === 'running')) {
+      // Restart drone if in the hallway
+      const badge = document.getElementById('archive-year-badge');
+      if (badge && badge.classList.contains('is-visible') && !isMusicSequencerActive) {
+        startArchiveAmbientDrone();
+      }
 
-  // Remove self
-  const events = ['click', 'mousedown', 'keydown', 'touchstart', 'wheel', 'mousemove'];
-  events.forEach(evt => window.removeEventListener(evt, resumeAudioOnInteraction));
+      // Remove self
+      const validEvents = ['click', 'mousedown', 'keydown', 'touchstart'];
+      validEvents.forEach(evt => window.removeEventListener(evt, resumeAudioOnInteraction));
+    }
+  }, 100);
 };
 
-const events = ['click', 'mousedown', 'keydown', 'touchstart', 'wheel', 'mousemove'];
-events.forEach(evt => window.addEventListener(evt, resumeAudioOnInteraction));
+const validEvents = ['click', 'mousedown', 'keydown', 'touchstart'];
+validEvents.forEach(evt => window.addEventListener(evt, resumeAudioOnInteraction, { passive: true }));
 
 // Sound Toggle control
 const audioToggleBtn = document.getElementById('audio-toggle');

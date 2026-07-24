@@ -2546,7 +2546,6 @@ body.infect-morris #archive-hallway::after {
 }
 
 body.infect-morris #exhibit-morris {
-  filter: drop-shadow(0 0 30px #00ff66);
 }
 
 /* 2. ILOVEYOU INFECTION: Crimson Pink Virus Tint */
@@ -2556,41 +2555,34 @@ body.infect-iloveyou #archive-hallway::after {
 }
 
 body.infect-iloveyou #exhibit-iloveyou {
-  filter: drop-shadow(0 0 35px #f43f5e);
 }
 
 /* 3. STUXNET INFECTION: Industrial Red Warning Stripes */
 body.infect-stuxnet #archive-hallway::after {
   opacity: 1;
   background: repeating-linear-gradient(45deg, rgba(244, 63, 94, 0.06) 0px, rgba(244, 63, 94, 0.06) 20px, transparent 20px, transparent 40px);
-  box-shadow: inset 0 0 80px rgba(244, 63, 94, 0.3);
 }
 
 body.infect-stuxnet #exhibit-stuxnet {
   transform: scale(1.03) rotate(0.5deg);
-  filter: drop-shadow(0 0 35px #f43f5e);
 }
 
 /* 4. MIRAI INFECTION: Botnet Swarm Electric Blue Aura */
 body.infect-mirai #archive-hallway::after {
   opacity: 1;
   background: radial-gradient(circle at center, rgba(59, 130, 246, 0.2) 0%, rgba(4, 10, 24, 0.5) 100%);
-  box-shadow: inset 0 0 100px rgba(59, 130, 246, 0.4);
 }
 
 body.infect-mirai #exhibit-mirai {
-  filter: drop-shadow(0 0 35px #60a5fa);
 }
 
 /* 5. WANNACRY INFECTION: Ominous Ransomware Vignette */
 body.infect-wannacry #archive-hallway::after {
   opacity: 1;
   background: radial-gradient(circle at center, rgba(225, 29, 72, 0.2) 0%, rgba(30, 4, 10, 0.6) 100%);
-  box-shadow: inset 0 0 120px rgba(225, 29, 72, 0.5);
 }
 
 body.infect-wannacry #exhibit-wannacry {
-  filter: drop-shadow(0 0 40px #e11d48);
 }
 
 /* 6. SOLARWINDS INFECTION: Cyan Supply Chain Backdoor Glow */
@@ -2600,7 +2592,6 @@ body.infect-solarwinds #archive-hallway::after {
 }
 
 body.infect-solarwinds #exhibit-solarwinds {
-  filter: drop-shadow(0 0 35px #06b6d4);
 }
 
 @keyframes scanline-glitch {
