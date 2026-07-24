@@ -2246,7 +2246,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const availableCommands = [
     'help', 'clear', 'whoami', 'date', 'time', 'ping', 'echo', 'decrypt', 
     'nav', 'ops', 'vault', 'command', 'intel', 'agents', 'audio', 
-    'matrix', 'nuke', 'glitch', 'hack', 'reboot'
+    'matrix', 'nuke', 'glitch', 'hack', 'reboot', 'anonymous'
   ];
 
   // Initialize Audio
@@ -2345,6 +2345,76 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const printInstant = (text, className = '') => {
     printLine(text, className, false);
+  };
+
+  // Meme Window Logic
+  const openMemeWindow = () => {
+    let memeWin = document.getElementById('meme-window');
+    if (!memeWin) {
+      memeWin = document.createElement('div');
+      memeWin.id = 'meme-window';
+      memeWin.style.position = 'fixed';
+      memeWin.style.top = '50%';
+      memeWin.style.left = '50%';
+      memeWin.style.transform = 'translate(-50%, -50%)';
+      memeWin.style.width = '560px';
+      memeWin.style.height = '360px';
+      memeWin.style.zIndex = '99999';
+      memeWin.style.background = 'rgba(15, 15, 18, 0.7)';
+      memeWin.style.backdropFilter = 'blur(16px)';
+      memeWin.style.border = '1px solid rgba(255, 255, 255, 0.08)';
+      memeWin.style.borderRadius = '10px';
+      memeWin.style.display = 'flex';
+      memeWin.style.flexDirection = 'column';
+      memeWin.style.overflow = 'hidden';
+      memeWin.style.boxShadow = '0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1)';
+
+      memeWin.innerHTML = `
+        <div class="terminal-header" style="cursor: move; padding: 12px 16px; background: rgba(0,0,0,0.4); border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between;">
+          <div class="terminal-dots" style="display: flex; gap: 6px;">
+            <span class="dot close" id="close-meme" style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56; cursor: pointer;"></span>
+            <span class="dot min" style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></span>
+            <span class="dot max" style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></span>
+          </div>
+          <div class="terminal-title" style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-secondary); letter-spacing: 1px;">SECURITY_BREACH.exe</div>
+          <div style="width: 48px;"></div>
+        </div>
+        <div class="meme-content" style="flex: 1; width: 100%; height: 100%; position: relative;">
+          <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; pointer-events: none;" src="https://www.youtube.com/embed/o5hR2AhYpdQ?autoplay=1&controls=0&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      `;
+      document.body.appendChild(memeWin);
+      
+      const closeBtn = memeWin.querySelector('#close-meme');
+      closeBtn.addEventListener('click', () => {
+        memeWin.remove();
+      });
+
+      // Simple drag logic
+      const header = memeWin.querySelector('.terminal-header');
+      let isDraggingMeme = false;
+      let startX, startY, initialLeft, initialTop;
+      header.addEventListener('mousedown', (e) => {
+        if (e.target.closest('.terminal-dots')) return;
+        isDraggingMeme = true;
+        const rect = memeWin.getBoundingClientRect();
+        memeWin.style.left = rect.left + 'px';
+        memeWin.style.top = rect.top + 'px';
+        memeWin.style.transform = 'none';
+        initialLeft = rect.left;
+        initialTop = rect.top;
+        startX = e.clientX;
+        startY = e.clientY;
+      });
+      document.addEventListener('mousemove', (e) => {
+        if (!isDraggingMeme) return;
+        memeWin.style.left = `${initialLeft + (e.clientX - startX)}px`;
+        memeWin.style.top = `${initialTop + (e.clientY - startY)}px`;
+      });
+      document.addEventListener('mouseup', () => {
+        isDraggingMeme = false;
+      });
+    }
   };
 
   // Boot Sequence
@@ -2546,6 +2616,7 @@ document.addEventListener('DOMContentLoaded', () => {
           await printLine('  echo      - Print text to stdout', 'sys-msg', true, 5);
           await printLine('  decrypt   - Run brute-force decryption tool', 'sys-msg', true, 5);
           await printLine('  hack      - Execute remote exploit sequence', 'sys-msg', true, 5);
+          await printLine('  anonymous - [REDACTED]', 'sys-msg', true, 5);
           await printLine('  nav       - Navigation [ops|vault|command|intel|agents]', 'sys-msg', true, 5);
           await printLine('  audio     - Toggle system audio', 'sys-msg', true, 5);
           await printLine('  matrix    - Initiate digital rain sequence', 'sys-msg', true, 5);
@@ -2659,8 +2730,19 @@ document.addEventListener('DOMContentLoaded', () => {
           hashDiv.className = 'sys-msg';
           await printLine('Decryption successful.', 'sys-msg');
           break;
+        case 'anonymous':
+          await printLine('CRITICAL ERROR: UNAUTHORIZED ACCESS DETECTED.', 'err-msg');
+          await new Promise(r => setTimeout(r, 500));
+          openMemeWindow();
+          break;
         case 'hack':
           const hackTarget = cleanArgs[0] || '192.168.1.1';
+          if (hackTarget.toLowerCase() === 'anonymous') {
+            await printLine('CRITICAL ERROR: UNAUTHORIZED ACCESS DETECTED.', 'err-msg');
+            await new Promise(r => setTimeout(r, 500));
+            openMemeWindow();
+            break;
+          }
           await printLine(`Initiating exploit against [${hackTarget}]...`, 'sys-msg');
           const progDiv = document.createElement('div');
           progDiv.className = 'sys-msg';
