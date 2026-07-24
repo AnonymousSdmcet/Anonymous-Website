@@ -513,12 +513,25 @@ audioToggleBtn.addEventListener('click', (e) => {
 audioToggleBtn.classList.add('audio-active');
 
 // Nav Pill Buttons Sound & Active state interaction
-document.querySelectorAll('.nav-pill-btn').forEach(btn => {
+document.querySelectorAll('.nav-pill-btn').forEach((btn) => {
   btn.addEventListener('mouseenter', () => {
     playClickSound(800, 0.03, 0.05);
   });
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', (e) => {
     if (btn.id === 'audio-toggle') return;
+    
+    // Check if it's one of our swipable tabs
+    const href = btn.getAttribute('href');
+    if (href) {
+      const targetId = href.replace('#', '');
+      const idx = swipeTabs.findIndex(t => t.id === targetId);
+      if (idx !== -1 && typeof changeSwipeTab === 'function') {
+        e.preventDefault();
+        changeSwipeTab(idx);
+        return;
+      }
+    }
+
     playClickSound(1100, 0.06, 0.12);
     document.querySelectorAll('.nav-pill-btn').forEach(b => b.classList.remove('active'));
     btn.classList.add('active');
@@ -1043,23 +1056,65 @@ let touchStartY = 0;
 let touchEndY = 0;
 let currentNavIndex = 0;
 
+let currentSwipeIndex = 3; // Starts at Home (index 3)
+const swipeTabs = [
+  { id: 'agents', name: 'AGENTS' }, // 0
+  { id: 'events', name: 'EVENTS' }, // 1
+  { id: 'about', name: 'ABOUT' },   // 2
+  { id: 'home', name: 'ANONYMOUS' },// 3 (HOME)
+  { id: 'join', name: 'CONTACT US' }// 4 (Right side)
+];
+
 function handleSwipe() {
-  if (state.phase !== 5 || state.activeRoom !== null) return; // Only from home page
+  if (state.phase < 4 || state.activeRoom !== null) return;
 
   const diffX = touchStartX - touchEndX;
   const diffY = touchStartY - touchEndY;
 
-  // Only trigger if horizontal swipe is larger than vertical swipe
   if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
-    if (diffX > 0) {
-      // Swiped left (finger moves left), go to pages on the right (ARCHIVES)
-      const archivesNode = document.querySelector('.nav-node[data-room="archives"]');
-      if (archivesNode) archivesNode.click();
+    if (diffX < 0) {
+      // Swiped left to right (finger moves right) -> Go left in array (e.g. Home -> About -> Events)
+      if (currentSwipeIndex > 0) changeSwipeTab(currentSwipeIndex - 1);
     } else {
-      // Swiped right (finger moves right), go to pages on the left (TARGETS)
-      const targetsNode = document.querySelector('.nav-node[data-room="targets"]');
-      if (targetsNode) targetsNode.click();
+      // Swiped right to left (finger moves left) -> Go right in array (e.g. Home -> Contact Us)
+      if (currentSwipeIndex < swipeTabs.length - 1) changeSwipeTab(currentSwipeIndex + 1);
     }
+  }
+}
+
+function changeSwipeTab(newIndex) {
+  if (newIndex === currentSwipeIndex && state.phase >= 4) return; // Prevent duplicate transitions
+  
+  currentSwipeIndex = newIndex;
+  const tab = swipeTabs[newIndex];
+  
+  playClickSound(1100, 0.06, 0.12);
+
+  // Update nav pill active states
+  document.querySelectorAll('.nav-pill-btn').forEach(btn => {
+    if (btn.id === 'audio-toggle') return;
+    btn.classList.remove('active');
+    if (btn.getAttribute('href') === '#' + tab.id) {
+      btn.classList.add('active');
+    }
+  });
+
+  // Smooth minimalist transition on the HUD container
+  const hudContainer = document.getElementById('hud-container');
+  if (hudContainer) {
+    hudContainer.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    hudContainer.style.opacity = '0';
+    hudContainer.style.transform = 'scale(1.02)';
+
+    setTimeout(() => {
+      const titleEl = document.querySelector('.main-title');
+      if (titleEl) {
+        titleEl.textContent = tab.name;
+      }
+      
+      hudContainer.style.opacity = '1';
+      hudContainer.style.transform = 'scale(1)';
+    }, 400);
   }
 }
 
