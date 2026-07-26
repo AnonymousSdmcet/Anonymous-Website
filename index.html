@@ -42,6 +42,17 @@
   <!-- Volumetric Lighting Fog Overlay -->
   <div id="volumetric-fog"></div>
 
+  <!-- Ambient Grid Background -->
+  <div id="ambient-grid"></div>
+
+  <!-- HUD Corner Decorations -->
+  <div class="hud-accent hud-tl"></div>
+  <div class="hud-accent hud-tr"></div>
+  <div class="hud-accent hud-bl"></div>
+  <div class="hud-accent hud-br"></div>
+  <div class="hud-coordinate">SYS.LOC // 15.4320° N, 75.0210° E</div>
+  <div class="hud-status">SYS.NET // ACTIVE <span class="blink"></span></div>
+
   <!-- Phase 1: Dormant State Screen (Kali Shine Loader) -->
   <div id="dormant-screen" class="active">
     <div class="logo-loader"></div>
@@ -106,7 +117,7 @@
 
         <!-- CARD 1: WHO WE ARE -->
         <div class="sticky-card is-active" data-card-index="0">
-          <div class="card-panel card-panel--content" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-perspective="1000">
+          <div class="card-panel card-panel--content" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-perspective="1000" data-tilt-scale="1.05" data-tilt-glare="true" data-tilt-max-glare="0.1">
             <h3 class="content-title">ANONYMOUS_SDMCET</h3>
             <p class="content-desc">Welcome to the official page of Anonymous, the cybersecurity club at SDM College of Engineering and Technology (SDMCET). We are a dedicated group of students driven by curiosity, innovation, and a passion for securing the digital frontier. Our mission goes beyond traditional learning; we aim to take security concepts out of the textbook and put them directly into practice. Here, theory meets reality as we tackle real-world challenges, build resilient systems, and explore the ever-evolving landscape of information security.</p>
           </div>
@@ -114,7 +125,7 @@
 
         <!-- CARD 2: WHAT WE DO -->
         <div class="sticky-card" data-card-index="1">
-          <div class="card-panel card-panel--content" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-perspective="1000">
+          <div class="card-panel card-panel--content" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-perspective="1000" data-tilt-scale="1.05" data-tilt-glare="true" data-tilt-max-glare="0.1">
             <h3 class="content-title">IMMERSIVE WORKSHOPS</h3>
             <p class="content-desc">We host mission-based training sessions that are meticulously designed to focus on real-world applications. Our curriculum bridges the gap between foundational knowledge and advanced techniques. From ethical hacking and penetration testing to shell scripting, forensics, and network defense, our workshops provide hands-on experience. Members are equipped with the exact tools and methodologies used by industry professionals, ensuring they are ready to face modern cybersecurity threats.</p>
           </div>
@@ -122,7 +133,7 @@
 
         <!-- CARD 3: CTF & HACKATHON -->
         <div class="sticky-card" data-card-index="2">
-          <div class="card-panel card-panel--content" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-perspective="1000">
+          <div class="card-panel card-panel--content" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-perspective="1000" data-tilt-scale="1.05" data-tilt-glare="true" data-tilt-max-glare="0.1">
             <h3 class="content-title">CTF &amp; HACKATHON EVENTS</h3>
             <p class="content-desc">Competition is at the heart of our skill development. We actively organize and compete in intensive hackathons and complex Capture The Flag (CTF) challenges throughout the year. By testing our skills against the clock and competing with some of the best teams nationwide, our members learn how to perform under pressure, think critically, and rapidly develop innovative solutions to highly technical problems.</p>
           </div>
@@ -130,7 +141,7 @@
 
         <!-- CARD 4: SKILL DEVELOPMENT -->
         <div class="sticky-card" data-card-index="3">
-          <div class="card-panel card-panel--content" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-perspective="1000">
+          <div class="card-panel card-panel--content" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-perspective="1000" data-tilt-scale="1.05" data-tilt-glare="true" data-tilt-max-glare="0.1">
             <h3 class="content-title">REAL-WORLD APPLICATION</h3>
             <p class="content-desc">We believe the best way to learn how to secure a system is to understand how it can be broken. Our skill development pathways focus heavily on practical applications. Members dive deep into vulnerability assessment, active exploitation, and secure coding practices. Through our custom-built labs, you learn by doing—breaking things ethically, identifying the root cause of vulnerabilities, and learning the robust engineering required to secure them properly.</p>
           </div>
@@ -138,7 +149,7 @@
 
         <!-- CARD 5: COMMUNITY -->
         <div class="sticky-card" data-card-index="4">
-          <div class="card-panel card-panel--content" data-tilt data-tilt-max="3" data-tilt-speed="400" data-tilt-perspective="1000">
+          <div class="card-panel card-panel--content" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-perspective="1000" data-tilt-scale="1.05" data-tilt-glare="true" data-tilt-max-glare="0.1">
             <h3 class="content-title">DRIVEN BY TEAMWORK</h3>
             <p class="content-desc">Anonymous is more than just a club; it is a thriving ecosystem driven by strong teamwork and collaboration. We foster a community where students and experienced peers work side by side. Whether you are a beginner looking to understand the basics or a seasoned hacker refining your craft, this is a space to experiment, ask questions, and share knowledge. Together, we are building a student-led initiative that empowers the next generation of security professionals.</p>
           </div>
@@ -190,13 +201,13 @@
         <div class="footer-col footer-lift" data-lift-delay="260">
           <span class="footer-col-title">CONNECT</span>
           <div class="footer-socials">
-            <a href="#" class="footer-social footer-lift" data-lift-delay="300" aria-label="Instagram" target="_blank" rel="noopener">
+            <a href="https://www.instagram.com/anonymous_sdmcet?igsh=eWZubG1uZHRmNmxt" class="footer-social footer-lift" data-lift-delay="300" aria-label="Instagram" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
             </a>
             <a href="https://www.linkedin.com/company/anonymous-sdmcet" class="footer-social footer-lift" data-lift-delay="360" aria-label="LinkedIn" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             </a>
-            <a href="#" class="footer-social footer-lift" data-lift-delay="420" aria-label="GitHub" target="_blank" rel="noopener">
+            <a href="https://github.com/AnonymousSdmcet" class="footer-social footer-lift" data-lift-delay="420" aria-label="GitHub" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
             </a>
             <a href="#" class="footer-social footer-lift" data-lift-delay="480" aria-label="X / Twitter" target="_blank" rel="noopener">
@@ -219,16 +230,13 @@
   <!-- Glassmorphism Terminal UI (EXACT copy from original) -->
   <button id="terminal-toggle-btn" class="visible" aria-label="Open Terminal">
     <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="64" height="48" rx="6" fill="#3b3b3b" />
-      <clipPath id="btn-clip"><rect width="64" height="48" rx="6" /></clipPath>
-      <g clip-path="url(#btn-clip)">
-        <rect x="0" y="0" width="22" height="10" fill="#c4c4c4" />
-        <rect x="21" y="0" width="22" height="10" fill="#9e9e9e" />
-        <rect x="42" y="0" width="22" height="10" fill="#6a6a6a" />
-      </g>
-      <path d="M 14 38 L 26 27" stroke="#9e9e9e" stroke-width="7" stroke-linecap="round" />
-      <path d="M 14 18 L 26 27" stroke="#c4c4c4" stroke-width="7" stroke-linecap="round" />
-      <rect x="34" y="34" width="20" height="7" rx="3.5" fill="#c4c4c4" />
+      <rect width="64" height="48" rx="8" fill="#0d0e15" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1.5" />
+      <line x1="0" y1="14" x2="64" y2="14" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
+      <circle cx="10" cy="7.5" r="2.2" fill="#475569" />
+      <circle cx="17" cy="7.5" r="2.2" fill="#64748b" />
+      <circle cx="24" cy="7.5" r="2.2" fill="#94a3b8" />
+      <path d="M 15 21 L 24 28 L 15 35" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="29" y="33.5" width="15" height="2.8" rx="1" fill="#cbd5e1" />
     </svg>
   </button>
 

@@ -200,17 +200,20 @@ body::before {
   color: var(--text-muted);
 }
 
-.nav-pill-btn:hover .pill-icon, .nav-pill-btn.active .pill-icon { color: #3b82f6; }
-.nav-pill-btn:hover {
-  transform: translateY(-1px); background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.25); color: #ffffff;
-}
-.nav-pill-btn:hover .pill-text {
-  animation: rgbGlitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
-}
+.nav-pill-btn.active .pill-icon { color: #3b82f6; }
 .nav-pill-btn.active {
   background: rgba(59, 130, 246, 0.18);
   border-color: rgba(59, 130, 246, 0.5); color: #ffffff;
+}
+
+.nav-pill-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+.nav-pill-btn:hover .pill-icon {
+  color: #3b82f6;
 }
 
 .nav-pill-btn--join {
@@ -219,8 +222,11 @@ body::before {
 }
 .nav-pill-btn--join:hover {
   background: rgba(59, 130, 246, 0.3);
-  border-color: rgba(59, 130, 246, 0.7); color: #ffffff; transform: translateY(-1px);
+  border-color: rgba(59, 130, 246, 0.7);
+  color: #ffffff;
+  transform: translateY(-1px);
 }
+
 .nav-pill-btn--action { background: rgba(15, 23, 42, 0.6); }
 
 #audio-toggle {
@@ -229,14 +235,12 @@ body::before {
   font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 2px;
   color: #64748b; transition: color 0.3s ease;
 }
-#audio-toggle:hover { color: var(--text-primary); }
 
 .audio-wave { display: flex; align-items: flex-end; gap: 2.5px; width: 14px; height: 10px; }
 .audio-wave .bar {
   width: 1.5px; height: 100%; background-color: var(--text-secondary);
   transform-origin: bottom; transform: scaleY(0.2); transition: background-color 0.3s;
 }
-#audio-toggle:hover .audio-wave .bar { background-color: var(--accent-color); }
 .audio-active .bar { animation: bounce-wave 0.8s ease-in-out infinite alternate; }
 .audio-active .bar:nth-child(1) { animation-delay: 0.1s; }
 .audio-active .bar:nth-child(2) { animation-delay: 0.3s; }
@@ -412,7 +416,6 @@ body::before {
 /* Cards are stacked on top of each other — only the active one shows */
 .sticky-card {
   position: absolute;
-  /* Center without using transform (GSAP needs transform for animations) */
   inset: 0;
   margin: auto;
   height: fit-content;
@@ -430,8 +433,8 @@ body::before {
     inset 0 0 0 1px rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-
-  /* All cards start hidden — first card gets .is-active in HTML */
+  transform-style: preserve-3d;
+  perspective: 1000px;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
@@ -447,12 +450,18 @@ body::before {
 /* ── CONTENT PANEL ── */
 .card-panel--content {
   flex: 1;
-  background: rgba(10, 12, 18, 0.75);
+  background: linear-gradient(145deg, rgba(20, 25, 35, 0.75) 0%, rgba(5, 8, 12, 0.95) 100%);
   padding: 40px 48px;
   display: flex;
   flex-direction: column;
   gap: 16px;
   min-width: 0;
+  transform-style: preserve-3d;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.6);
+  border-right: 2px solid rgba(0, 0, 0, 0.4);
+  box-shadow: inset 0 0 60px rgba(59, 130, 246, 0.05);
 }
 
 
@@ -464,6 +473,7 @@ body::before {
   color: #f1f5f9;
   line-height: 1.25;
   text-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+  transform: translateZ(50px);
 }
 
 .content-desc {
@@ -471,6 +481,7 @@ body::before {
   font-size: 1.05rem;
   line-height: 1.75;
   color: #94a3b8;
+  transform: translateZ(30px);
 }
 
 
@@ -481,16 +492,11 @@ body::before {
 }
 
 .sticky-card:hover {
-  border-color: rgba(59, 130, 246, 0.2);
+  border-color: rgba(59, 130, 246, 0.4);
   box-shadow:
-    0 30px 70px rgba(0, 0, 0, 0.7),
-    0 0 100px rgba(59, 130, 246, 0.06),
-    inset 0 0 0 1px rgba(59, 130, 246, 0.08);
-}
-
-.sticky-card:hover .code-line--active {
-  background: rgba(59, 130, 246, 0.14);
-  box-shadow: inset 0 0 30px rgba(59, 130, 246, 0.06);
+    0 20px 60px rgba(0, 0, 0, 0.9),
+    0 0 50px rgba(59, 130, 246, 0.15),
+    inset 0 0 0 1px rgba(59, 130, 246, 0.3);
 }
 
 /* Light sweep effect on hover */
@@ -498,11 +504,11 @@ body::before {
   content: "";
   position: absolute;
   top: 0; left: -150%; width: 50%; height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.04), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
   transform: skewX(-20deg);
   transition: 0.8s ease;
   pointer-events: none;
-  z-index: 10;
+  z-index: 9;
 }
 .sticky-card:hover::before {
   left: 200%;
@@ -1764,3 +1770,108 @@ body.nuke-alert::after {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
 }
+
+/* ── HUD & GRID BACKGROUND ── */
+#ambient-grid {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: 50px 50px;
+  background-image: 
+    linear-gradient(to right, rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+  pointer-events: none;
+  z-index: 1;
+  mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+}
+
+.hud-accent {
+  position: fixed;
+  width: 25px;
+  height: 25px;
+  border: 1.5px solid rgba(59, 130, 246, 0.35);
+  z-index: 900;
+  pointer-events: none;
+}
+.hud-tl { top: 90px; left: 30px; border-right: none; border-bottom: none; }
+.hud-tr { top: 90px; right: 30px; border-left: none; border-bottom: none; }
+.hud-bl { bottom: 30px; left: 30px; border-right: none; border-top: none; }
+.hud-br { bottom: 30px; right: 30px; border-left: none; border-top: none; }
+
+.hud-coordinate, .hud-status {
+  position: fixed;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.25);
+  z-index: 900;
+  pointer-events: none;
+  writing-mode: vertical-rl;
+  text-transform: uppercase;
+}
+.hud-coordinate {
+  top: 150px;
+  left: 20px;
+  transform: rotate(180deg);
+}
+.hud-status {
+  top: 150px;
+  right: 20px;
+}
+.hud-status .blink {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  background: #10b981;
+  border-radius: 50%;
+  margin-top: 8px;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulse-blink 2s infinite;
+}
+@keyframes pulse-blink {
+  0%, 100% { opacity: 1; box-shadow: 0 0 8px #10b981; }
+  50% { opacity: 0.3; box-shadow: 0 0 2px #10b981; }
+}
+
+/* ── SCROLLING MARQUEE ── */
+.cyber-marquee-container {
+  width: 100%;
+  overflow: hidden;
+  background: rgba(8, 10, 15, 0.8);
+  border-top: 1px solid rgba(59, 130, 246, 0.15);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.15);
+  padding: 0.8rem 0;
+  display: flex;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 0 40px rgba(59, 130, 246, 0.05);
+  margin-bottom: -2rem;
+}
+
+.cyber-marquee {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 25s linear infinite;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  color: rgba(148, 163, 184, 0.8);
+  align-items: center;
+}
+
+.cyber-marquee span {
+  padding: 0 2rem;
+}
+.cyber-marquee .dot {
+  color: #3b82f6;
+  font-size: 0.5rem;
+  opacity: 0.8;
+  padding: 0;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+

@@ -147,23 +147,14 @@
 
     if (container && viewport && totalCards > 0) {
 
-      // Store text and clear it for ALL cards
-      cards.forEach((card, index) => {
-        const title = card.querySelector('.content-title');
-        const desc = card.querySelector('.content-desc');
-        // Use textContent because innerText is empty for hidden elements
-        title.dataset.text = title.textContent.trim();
-        desc.dataset.text = desc.textContent.trim();
-        
-        title.textContent = "";
-        desc.textContent = "";
-      });
+      // Set perspective on viewport for 3D flip
+      gsap.set(viewport, { perspective: 1000 });
 
       // Set first card visible
-      gsap.set(cards[0], { opacity: 1, visibility: 'visible', pointerEvents: 'auto' });
-      // Set all other cards hidden (but no scale/blur/y needed since we're typing)
+      gsap.set(cards[0], { opacity: 1, visibility: 'visible', pointerEvents: 'auto', rotationY: 0, x: 0, z: 0 });
+      // Set all other cards hidden and flipped
       for (let i = 1; i < totalCards; i++) {
-        gsap.set(cards[i], { opacity: 0, visibility: 'hidden', pointerEvents: 'none' });
+        gsap.set(cards[i], { opacity: 0, visibility: 'hidden', pointerEvents: 'none', rotationY: 45, x: 300, z: -300 });
       }
 
       // Build master timeline
@@ -171,7 +162,6 @@
         scrollTrigger: {
           trigger: container,
           start: 'top top',
-          // Total scroll = N transitions × 60vh each + hold last card
           end: () => '+=' + (totalCards * 60 + 20) + '%',
           pin: viewport,
           scrub: 0.8,
@@ -179,68 +169,56 @@
         }
       });
 
-      // Phase 0: Type out the first card
-      const firstTitle = cards[0].querySelector('.content-title');
-      const firstDesc = cards[0].querySelector('.content-desc');
-
-      tl.to(firstTitle, {
-        text: { value: firstTitle.dataset.text },
-        duration: 0.3,
-        ease: 'none',
+      // Init first card
+      tl.to({}, { 
+        duration: 0.1,
         onStart: () => {
           cards[0].classList.add('is-active');
           cards[0].style.pointerEvents = 'auto';
         }
       });
+      tl.to({}, { duration: 0.3 }); // Initial pause
 
-      tl.to(firstDesc, {
-        text: { value: firstDesc.dataset.text },
-        duration: 0.7,
-        ease: 'none'
-      });
-
-      tl.to({}, { duration: 0.3 }); // Small pause before first card leaves
-
-      // For each transition: fade out current, type in next
+      // For each transition: flip out current, flip in next
       for (let i = 0; i < totalCards - 1; i++) {
         const currentCard = cards[i];
         const nextCard = cards[i + 1];
-        const nextTitle = nextCard.querySelector('.content-title');
-        const nextDesc = nextCard.querySelector('.content-desc');
 
-        // Phase 1: Current card fades out quickly
+        // Phase 1: Current card physically slides left and flips backwards
         tl.to(currentCard, {
           opacity: 0,
-          duration: 0.2,
-          ease: 'power2.in',
+          x: -300,
+          z: -300,
+          rotationY: -45,
+          scale: 0.9,
+          duration: 0.5,
+          ease: 'power3.inOut',
           onStart: () => {
             currentCard.classList.remove('is-active');
             currentCard.style.pointerEvents = 'none';
           }
         });
 
-        // Phase 2: Next card container becomes visible (instant)
-        tl.set(nextCard, { opacity: 1, visibility: 'visible' });
-
-        // Phase 3: Type out title
-        tl.to(nextTitle, {
-          text: { value: nextTitle.dataset.text },
-          duration: 0.3,
-          ease: 'none',
-          onStart: () => {
-            nextCard.classList.add('is-active');
-            nextCard.style.pointerEvents = 'auto';
+        // Phase 2: Next card enters dynamically from the right
+        tl.fromTo(nextCard, 
+          { opacity: 0, visibility: 'hidden', x: 300, z: -300, rotationY: 45, scale: 0.9 },
+          {
+            opacity: 1,
+            visibility: 'visible',
+            x: 0,
+            z: 0,
+            rotationY: 0,
+            scale: 1,
+            duration: 0.6,
+            ease: 'back.out(1.4)',
+            onStart: () => {
+              nextCard.classList.add('is-active');
+              nextCard.style.pointerEvents = 'auto';
+            }
           }
-        });
+        );
 
-        // Phase 4: Type out description
-        tl.to(nextDesc, {
-          text: { value: nextDesc.dataset.text },
-          duration: 0.7,
-          ease: 'none'
-        });
-
-        // Small pause between card transitions so it feels deliberate
+        // Small pause between card transitions
         tl.to({}, { duration: 0.3 });
       }
 
@@ -338,7 +316,7 @@
   let audioCtx = null;
   const availableCommands = [
     'help', 'about', 'mission', 'team', 'events', 'slogan', 'linkedin', 'clear',
-    'whoami', 'date', 'time', 'ping', 'echo', 'decrypt', 
+    'whoami', 'date', 'time', 'ping', 'echo', 'decrypt', 'reveal',
     'nav', 'audio', 'matrix', 'nuke', 'glitch', 'hack', 'reboot', 'anonymous'
   ];
 
@@ -466,6 +444,49 @@
       `;
       document.body.appendChild(memeWin);
       memeWin.querySelector('#close-meme').addEventListener('click', () => memeWin.remove());
+      setTimeout(() => {
+        if (document.getElementById('meme-window')) memeWin.remove();
+      }, 19000);
+    }
+  };
+
+  const openSdmcetMemeWindow = () => {
+    if (!document.getElementById('sdmcet-meme-window')) {
+      const memeWin = document.createElement('div');
+      memeWin.id = 'sdmcet-meme-window';
+      memeWin.style.position = 'fixed';
+      memeWin.style.top = '50%';
+      memeWin.style.left = '50%';
+      memeWin.style.transform = 'translate(-50%, -50%)';
+      memeWin.style.width = 'min(90vw, 640px)';
+      memeWin.style.height = 'min(50vw, 360px)';
+      memeWin.style.backgroundColor = '#000';
+      memeWin.style.zIndex = '9999';
+      memeWin.style.borderRadius = '8px';
+      memeWin.style.overflow = 'hidden';
+      memeWin.style.display = 'flex';
+      memeWin.style.flexDirection = 'column';
+      memeWin.style.border = '1px solid rgba(255, 255, 255, 0.1)';
+      memeWin.style.boxShadow = '0 20px 50px rgba(0, 0, 0, 0.5)';
+      memeWin.innerHTML = `
+        <div class="terminal-header" style="cursor: move; padding: 12px 16px; background: rgba(0,0,0,0.4); border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; justify-content: space-between;">
+          <div class="terminal-dots" style="display: flex; gap: 6px;">
+            <span class="dot close" id="close-sdmcet-meme" style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56; cursor: pointer;"></span>
+            <span class="dot min" style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></span>
+            <span class="dot max" style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></span>
+          </div>
+          <div class="terminal-title" style="font-family: var(--font-mono); font-size: 0.7rem; color: #ef4444; letter-spacing: 1px;">SDMCET_OVERRIDE.exe</div>
+          <div style="width: 48px;"></div>
+        </div>
+        <div class="meme-content" style="flex: 1; width: 100%; height: 100%; position: relative;">
+          <iframe style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; pointer-events: none;" src="https://www.youtube.com/embed/ZZ5LpwO-An4?autoplay=1&controls=0&rel=0&modestbranding=1&disablekb=1&fs=0&iv_load_policy=3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+      `;
+      document.body.appendChild(memeWin);
+      memeWin.querySelector('#close-sdmcet-meme').addEventListener('click', () => memeWin.remove());
+      setTimeout(() => {
+        if (document.getElementById('sdmcet-meme-window')) memeWin.remove();
+      }, 19000);
     }
   };
 
@@ -619,12 +640,17 @@
           await printLine('  ping      - Test network latency', 'sys-msg', true, 5);
           await printLine('  echo      - Print text to stdout', 'sys-msg', true, 5);
           await printLine('  decrypt   - Brute-force decryption tool', 'sys-msg', true, 5);
-          await printLine('  hack      - Execute remote exploit sequence', 'sys-msg', true, 5);
-          await printLine('  matrix    - Initiate digital rain sequence', 'sys-msg', true, 5);
-          await printLine('  glitch    - Induce systemic UI glitch', 'sys-msg', true, 5);
-          await printLine('  nuke      - Initiate self-destruct protocol', 'sys-msg', true, 5);
-          await printLine('  reboot    - Reboot terminal OS', 'sys-msg', true, 5);
+          await printLine('  reveal    - [CLASSIFIED] Reveal hidden protocols', 'sys-msg', true, 5);
           await printLine('  exit      - Terminate secure session', 'sys-msg', true, 5);
+          break;
+        case 'reveal':
+          printInstant('ACCESSING HIDDEN PROTOCOLS...', 'sys-error');
+          await new Promise(r => setTimeout(r, 1000));
+          await printLine('  hack      - Execute remote exploit sequence', 'sys-error', true, 5);
+          await printLine('  matrix    - Initiate digital rain sequence', 'sys-error', true, 5);
+          await printLine('  glitch    - Induce systemic UI glitch', 'sys-error', true, 5);
+          await printLine('  nuke      - Initiate self-destruct protocol', 'sys-error', true, 5);
+          await printLine('  reboot    - Reboot terminal OS', 'sys-error', true, 5);
           break;
         case 'about':
           await printLine('Anonymous_SDMCET — Cybersecurity club at SDM College of Engineering & Technology, Dharwad.', 'sys-msg');
@@ -705,6 +731,22 @@
           if (hackTarget.toLowerCase() === 'anonymous') {
             await printLine('CRITICAL ERROR: UNAUTHORIZED ACCESS DETECTED.', 'err-msg');
             setTimeout(() => openMemeWindow(), 500);
+            break;
+          } else if (hackTarget.toLowerCase() === 'sdmcet') {
+            await printLine('[SYSTEM] TARGET LOCKED: SDMCET MAINFRAME', 'sys-error', true, 20);
+            await new Promise(r => setTimeout(r, 500));
+            await printLine('[SYSTEM] BYPASSING EXAM DATABASE FIREWALL...', 'sys-msg', true, 20);
+            await new Promise(r => setTimeout(r, 800));
+            await printLine('[SYSTEM] FIREWALL BYPASSED.', 'sys-msg', true, 20);
+            await new Promise(r => setTimeout(r, 500));
+            await printLine('[SYSTEM] CHANGING ALL ATTENDANCE TO 100%...', 'sys-msg', true, 20);
+            await new Promise(r => setTimeout(r, 1000));
+            await printLine('[WARNING] PRINCIPAL HAS DETECTED INTRUSION!', 'sys-error', true, 20);
+            await new Promise(r => setTimeout(r, 500));
+            await printLine('DEPLOYING COUNTER-MEASURES...', 'sys-error', true, 20);
+            
+            // Pop the video when counter-measures deploy
+            setTimeout(() => { openSdmcetMemeWindow(); }, 500);
             break;
           }
           await printLine(`Initiating exploit against [${hackTarget}]...`, 'sys-msg');
@@ -797,8 +839,8 @@
   };
 
   scrambleElements.forEach(el => {
-    // Run once on load
-    setTimeout(() => triggerScramble(el), 1000);
+    // Run once on load after the loading screen
+    setTimeout(() => triggerScramble(el), 7500);
     // Run on hover
     el.addEventListener('mouseover', () => triggerScramble(el));
   });
