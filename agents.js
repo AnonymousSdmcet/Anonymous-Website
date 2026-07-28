@@ -1,27 +1,125 @@
 /* -------------------------------------------------------------
-   AGENTS PAGE — NETWORK WEB ENGINE
-   Interactive force-directed hierarchy visualization
+   AGENTS PAGE — GALAXY NETWORK WEB ENGINE
+   Organic Constellation Web Visualization with 15 Agents,
+   Subtle Connection Lines, High-Aesthetic Nodes,
+   Overlap-Free Dynamic Layout, and Non-Blocking Side Dossier Card.
    ------------------------------------------------------------- */
 
 (function () {
   'use strict';
 
   // ═══════════════════════════════════════════════════════════
-  //  AGENT DATA
+  //  15 AGENT ROSTER (No Nicknames / Codenames)
   // ═══════════════════════════════════════════════════════════
   const agents = [
-    { id: 'rajkishori', name: 'Rajkishori', branch: 'CSE', year: '4th Year', role: 'lead', reportsTo: null },
-    { id: 'akshil', name: 'Akshil Patel', branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori' },
-    { id: 'chaitanya', name: 'Chaitanya Bharadwaj', branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori' },
-    { id: 'sumedh', name: 'Sumedh Ambedkar', branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori' },
-    { id: 'praveen', name: 'Praveen', branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori' },
-    { id: 'pragati', name: 'Pragati', branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori' },
-    { id: 'divyansh', name: 'Divyansh', branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori' },
-    { id: 'harshit', name: 'Harshit Jadhav', branch: 'ECE', year: '2nd Year', role: 'recruit', reportsTo: 'akshil' },
-    { id: 'karthik', name: 'Karthik', branch: 'CSE', year: '2nd Year', role: 'recruit', reportsTo: 'chaitanya' },
+    {
+      id: 'rajkishori', name: 'Rajkishori',
+      branch: 'CSE', year: '4th Year', role: 'lead', reportsTo: null,
+      operation: 'Command & Control Division',
+      specialization: 'Strategic Operations & Leadership',
+      description: 'Supreme commander of Anonymous Cyber Club operations. Orchestrates division-wide initiatives, oversees agent deployment, and maintains operational integrity across all club units.',
+    },
+    {
+      id: 'akshil', name: 'Akshil Patel',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Offensive Security Unit',
+      specialization: 'Red Team Ops & Penetration Testing',
+      description: 'Leads offensive security operations and red team exercises. Specializes in vulnerability discovery, exploit analysis, and hardening club infrastructure against cyber threats.',
+    },
+    {
+      id: 'chaitanya', name: 'Chaitanya Bharadwaj',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Network Defense Unit',
+      specialization: 'Network Security & Firewall Architecture',
+      description: 'Architect of the club\'s network defense posture. Manages intrusion detection systems, traffic analysis, and implements layered defense protocols across all connected nodes.',
+    },
+    {
+      id: 'sumedh', name: 'Sumedh Ambedkar',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Cryptography Division',
+      specialization: 'Cryptanalysis & Key Management',
+      description: 'Head of cryptographic operations. Develops encryption protocols, manages secure key exchange systems, and conducts cryptanalysis workshops for club members.',
+    },
+    {
+      id: 'praveen', name: 'Praveen',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Digital Forensics Unit',
+      specialization: 'Incident Response & Memory Analysis',
+      description: 'Leads digital forensics and incident response operations. Expert in evidence acquisition, memory forensics, and reverse-engineering suspicious payloads.',
+    },
+    {
+      id: 'pragati', name: 'Pragati',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Security Awareness Unit',
+      specialization: 'OSINT & Social Engineering Defense',
+      description: 'Directs security awareness campaigns and OSINT operations. Trains agents to recognize social engineering vectors and conducts open-source intelligence research.',
+    },
+    {
+      id: 'divyansh', name: 'Divyansh',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Cloud Security Unit',
+      specialization: 'Cloud Infrastructure & DevSecOps',
+      description: 'Secures cloud infrastructure and implements DevSecOps pipelines. Audits container security, manages IAM policies, and ensures compliance across deployed services.',
+    },
+    {
+      id: 'ananya', name: 'Ananya',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Web Application Security Unit',
+      specialization: 'OWASP Vulnerability Audit',
+      description: 'Specializes in web application security, API security testing, and OWASP Top 10 mitigation strategies to ensure secure web services across all club platforms.',
+    },
+    {
+      id: 'satvik', name: 'Satvik Chincholi',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Systems Security Unit',
+      specialization: 'Kernel Security & Hardening',
+      description: 'Focuses on low-level systems security, operating system hardening, and memory protection mechanisms to safeguard core club server infrastructure.',
+    },
+    {
+      id: 'shree', name: 'Shree Kalburgi',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Security Engineering Unit',
+      specialization: 'Secure Software Architecture',
+      description: 'Drives secure coding standards and software architecture practices. Conducts code reviews and implements automated static and dynamic security testing tools.',
+    },
+    {
+      id: 'sujal', name: 'Sujal',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Exploit Development Unit',
+      specialization: 'Vulnerability Research',
+      description: 'Researches zero-day vulnerability classes, buffer overflows, and binary exploitation techniques to educate members on defensive patching strategies.',
+    },
+    {
+      id: 'swapnil', name: 'Swapnil Ganji',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Threat Intelligence Unit',
+      specialization: 'Threat Recon & Attack Surface Audit',
+      description: 'Monitors global threat feeds, maps attack surfaces, and provides actionable intelligence briefings to prepare operational teams for active defense scenarios.',
+    },
+    {
+      id: 'tejashwini', name: 'Tejashwini Kurkoti',
+      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
+      operation: 'Identity & Access Unit',
+      specialization: 'IAM & Authentication Security',
+      description: 'Manages identity governance, multi-factor authentication systems, and zero-trust access architecture to protect sensitive operational resources.',
+    },
+    {
+      id: 'harshit', name: 'Harshit Jadhav',
+      branch: 'ECE', year: '2nd Year', role: 'recruit', reportsTo: 'akshil',
+      operation: 'Offensive Security Unit',
+      specialization: 'Web Security & Bug Bounty',
+      description: 'Junior operative under Offensive Security. Focuses on web application vulnerability research, reconnaissance, and participating in CTF competitions.',
+    },
+    {
+      id: 'karthik', name: 'Karthik',
+      branch: 'CSE', year: '2nd Year', role: 'recruit', reportsTo: 'chaitanya',
+      operation: 'Network Defense Unit',
+      specialization: 'Packet Analysis & Monitoring',
+      description: 'Junior operative under Network Defense. Monitors network traffic patterns, assists with SIEM configuration, and supports incident triage during security events.',
+    },
   ];
 
-  // Build connections from reportsTo
+  // Connections
   const connections = [];
   agents.forEach(a => {
     if (a.reportsTo) {
@@ -30,11 +128,11 @@
   });
 
   // ═══════════════════════════════════════════════════════════
-  //  CANVAS SETUP
+  //  CANVAS & RESPONSIVE LAYOUT SETUP
   // ═══════════════════════════════════════════════════════════
   const canvas = document.getElementById('network-canvas');
   const ctx = canvas.getContext('2d');
-  let W, H, cx, cy;
+  let W, H, cx, cy, layoutPadTop, layoutPadBottom;
   let dpr = window.devicePixelRatio || 1;
 
   function resize() {
@@ -45,13 +143,15 @@
     canvas.style.width = W + 'px';
     canvas.style.height = H + 'px';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    layoutPadTop = 135;
+    layoutPadBottom = 85;
     cx = W / 2;
-    cy = H / 2;
+    cy = layoutPadTop + (H - layoutPadTop - layoutPadBottom) / 2;
     positionNodes();
   }
 
   // ═══════════════════════════════════════════════════════════
-  //  NODE POSITIONING (3-tier orbital layout)
+  //  NODE POSITIONING — GUARANTEED OVERLAP-FREE LAYOUT
   // ═══════════════════════════════════════════════════════════
   const nodeMap = {};
   agents.forEach(a => {
@@ -59,56 +159,102 @@
       ...a,
       x: 0, y: 0,
       targetX: 0, targetY: 0,
-      radius: a.role === 'lead' ? 38 : a.role === 'operations' ? 28 : 24,
-      glowIntensity: 0,
+      radius: a.role === 'lead' ? 26 : a.role === 'operations' ? 18 : 14,
       hovered: false,
       selected: false,
-      entryProgress: 0, // 0 to 1 for staggered entry
-      orbitAngle: 0,
-      orbitSpeed: (Math.random() * 0.0003 + 0.0001) * (Math.random() < 0.5 ? 1 : -1),
+      entryProgress: 0,
       pulsePhase: Math.random() * Math.PI * 2,
     };
   });
 
   function positionNodes() {
-    const minDim = Math.min(W, H);
-    const innerRadius = minDim * 0.22;
-    const outerRadius = minDim * 0.36;
-    const offsetY = 30; // push web center slightly down from page center
+    const usableH = H - layoutPadTop - layoutPadBottom;
+
+    // Distribute Operations agents across 2 alternating rings
+    const innerRx = Math.min(W * 0.22, 220);
+    const innerRy = Math.min(usableH * 0.25, 170);
+
+    const outerRx = Math.min(W * 0.38, 420);
+    const outerRy = Math.min(usableH * 0.38, 280);
 
     // Lead at center
     nodeMap['rajkishori'].targetX = cx;
-    nodeMap['rajkishori'].targetY = cy + offsetY;
+    nodeMap['rajkishori'].targetY = cy;
 
-    // Operations in inner ring
-    const opsAgents = agents.filter(a => a.role === 'operations');
-    opsAgents.forEach((a, i) => {
-      const angle = (Math.PI * 2 * i) / opsAgents.length - Math.PI / 2;
-      nodeMap[a.id].orbitAngle = angle;
-      nodeMap[a.id].targetX = cx + Math.cos(angle) * innerRadius;
-      nodeMap[a.id].targetY = cy + offsetY + Math.sin(angle) * innerRadius;
+    // Inner Ring Ops (6 members)
+    const innerOps = ['akshil', 'chaitanya', 'sumedh', 'praveen', 'pragati', 'divyansh'];
+    innerOps.forEach((id, i) => {
+      const angle = (Math.PI * 2 * i) / innerOps.length - Math.PI / 2;
+      nodeMap[id].targetX = cx + Math.cos(angle) * innerRx;
+      nodeMap[id].targetY = cy + Math.sin(angle) * innerRy;
     });
 
-    // Recruits in outer ring (positioned near their reporting ops agent)
-    const recruitAgents = agents.filter(a => a.role === 'recruit');
-    recruitAgents.forEach((a, i) => {
-      const parent = nodeMap[a.reportsTo];
-      if (parent) {
-        const parentAngle = Math.atan2(parent.targetY - (cy + offsetY), parent.targetX - cx);
-        const spread = (i % 2 === 0 ? -1 : 1) * 0.35;
-        const angle = parentAngle + spread;
-        nodeMap[a.id].orbitAngle = angle;
-        nodeMap[a.id].targetX = cx + Math.cos(angle) * outerRadius;
-        nodeMap[a.id].targetY = cy + offsetY + Math.sin(angle) * outerRadius;
+    // Outer Ring Ops (6 members, offset by 30° so they alternate with inner ring)
+    const outerOps = ['ananya', 'satvik', 'shree', 'sujal', 'swapnil', 'tejashwini'];
+    outerOps.forEach((id, i) => {
+      const angle = (Math.PI * 2 * i) / outerOps.length - Math.PI / 2 + (Math.PI / 6);
+      nodeMap[id].targetX = cx + Math.cos(angle) * outerRx;
+      nodeMap[id].targetY = cy + Math.sin(angle) * outerRy;
+    });
+
+    // Recruits positioned outward from their unit lead
+    const harshitLead = nodeMap['akshil'];
+    if (harshitLead) {
+      nodeMap['harshit'].targetX = harshitLead.targetX - 90;
+      nodeMap['harshit'].targetY = harshitLead.targetY - 50;
+    }
+
+    const karthikLead = nodeMap['chaitanya'];
+    if (karthikLead) {
+      nodeMap['karthik'].targetX = karthikLead.targetX + 90;
+      nodeMap['karthik'].targetY = karthikLead.targetY - 50;
+    }
+
+    // Force-relaxation pass to guarantee minimum 125px separation between every pair of nodes
+    const MIN_DIST = 125;
+    for (let pass = 0; pass < 20; pass++) {
+      for (let i = 0; i < agents.length; i++) {
+        for (let j = i + 1; j < agents.length; j++) {
+          const n1 = nodeMap[agents[i].id];
+          const n2 = nodeMap[agents[j].id];
+          const dx = n2.targetX - n1.targetX;
+          const dy = n2.targetY - n1.targetY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < MIN_DIST && dist > 0) {
+            const overlap = (MIN_DIST - dist) / 2;
+            const nx = dx / dist;
+            const ny = dy / dist;
+
+            if (agents[i].id !== 'rajkishori') {
+              n1.targetX -= nx * overlap;
+              n1.targetY -= ny * overlap;
+            }
+            if (agents[j].id !== 'rajkishori') {
+              n2.targetX += nx * overlap;
+              n2.targetY += ny * overlap;
+            }
+          }
+        }
       }
-    });
+    }
 
-    // Initialize positions if first time
+    // Clamp node targets to stay within viewport bounds with padding
     agents.forEach(a => {
       const n = nodeMap[a.id];
+      const minX = 70;
+      const maxX = W - 70;
+      const minY = layoutPadTop + 25;
+      const maxY = H - layoutPadBottom - 35;
+
+      if (n.targetX < minX) n.targetX = minX;
+      if (n.targetX > maxX) n.targetX = maxX;
+      if (n.targetY < minY) n.targetY = minY;
+      if (n.targetY > maxY) n.targetY = maxY;
+
       if (n.x === 0 && n.y === 0) {
         n.x = cx;
-        n.y = cy + offsetY;
+        n.y = cy;
       }
     });
   }
@@ -117,64 +263,78 @@
   //  ROLE COLORS
   // ═══════════════════════════════════════════════════════════
   const roleColors = {
-    lead:       { main: '#e11d48', glow: 'rgba(225, 29, 72, 0.5)',  dim: 'rgba(225, 29, 72, 0.15)', ring: 'rgba(225, 29, 72, 0.8)' },
-    operations: { main: '#3b82f6', glow: 'rgba(59, 130, 246, 0.4)', dim: 'rgba(59, 130, 246, 0.12)', ring: 'rgba(59, 130, 246, 0.7)' },
-    recruit:    { main: '#06b6d4', glow: 'rgba(6, 182, 212, 0.4)',  dim: 'rgba(6, 182, 212, 0.12)', ring: 'rgba(6, 182, 212, 0.7)' },
+    lead:       { main: '#f43f5e', glow: 'rgba(244, 63, 94, 0.6)',  dim: 'rgba(244, 63, 94, 0.15)', ring: 'rgba(244, 63, 94, 0.85)' },
+    operations: { main: '#3b82f6', glow: 'rgba(59, 130, 246, 0.5)', dim: 'rgba(59, 130, 246, 0.14)', ring: 'rgba(59, 130, 246, 0.75)' },
+    recruit:    { main: '#06b6d4', glow: 'rgba(6, 182, 212, 0.5)',  dim: 'rgba(6, 182, 212, 0.14)', ring: 'rgba(6, 182, 212, 0.75)' },
   };
 
   // ═══════════════════════════════════════════════════════════
-  //  BACKGROUND PARTICLES
+  //  GALAXY STARFIELD BACKGROUND
   // ═══════════════════════════════════════════════════════════
-  const bgParticles = [];
-  const BG_PARTICLE_COUNT = 80;
+  const stars = [];
+  const STAR_COUNT = 160;
 
-  function initBgParticles() {
-    bgParticles.length = 0;
-    for (let i = 0; i < BG_PARTICLE_COUNT; i++) {
-      bgParticles.push({
+  function initGalaxyStars() {
+    stars.length = 0;
+    for (let i = 0; i < STAR_COUNT; i++) {
+      stars.push({
         x: Math.random() * W,
         y: Math.random() * H,
-        vx: (Math.random() - 0.5) * 0.15,
-        vy: (Math.random() - 0.5) * 0.15,
-        size: Math.random() * 1.2 + 0.3,
-        opacity: Math.random() * 0.3 + 0.05,
+        size: Math.random() * 1.5 + 0.3,
+        baseAlpha: Math.random() * 0.4 + 0.1,
+        twinkleSpeed: Math.random() * 0.002 + 0.0008,
+        vx: (Math.random() - 0.5) * 0.12,
+        vy: (Math.random() - 0.5) * 0.12,
         phase: Math.random() * Math.PI * 2,
+        color: Math.random() < 0.25 ? '#60a5fa' : Math.random() < 0.1 ? '#c084fc' : '#ffffff'
       });
     }
   }
 
-  function drawBgParticles(t) {
-    bgParticles.forEach(p => {
-      p.x += p.vx;
-      p.y += p.vy;
-      if (p.x < 0) p.x = W;
-      if (p.x > W) p.x = 0;
-      if (p.y < 0) p.y = H;
-      if (p.y > H) p.y = 0;
-      const flicker = 0.5 + 0.5 * Math.sin(t * 0.001 + p.phase);
+  function drawGalaxyStarfield(t) {
+    stars.forEach(s => {
+      s.x += s.vx;
+      s.y += s.vy;
+      if (s.x < 0) s.x = W;
+      if (s.x > W) s.x = 0;
+      if (s.y < 0) s.y = H;
+      if (s.y > H) s.y = 0;
+
+      const twinkle = 0.5 + 0.5 * Math.sin(t * s.twinkleSpeed + s.phase);
+      const alpha = s.baseAlpha * twinkle;
+
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(148, 163, 184, ${p.opacity * flicker})`;
+      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = alpha;
       ctx.fill();
+      ctx.globalAlpha = 1;
+
+      if (s.size > 1.2) {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = s.color;
+        ctx.globalAlpha = alpha * 0.2;
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
     });
   }
 
   // ═══════════════════════════════════════════════════════════
-  //  DATA FLOW PARTICLES (along connections)
+  //  ANIMATED DATA FLOW PARTICLES
   // ═══════════════════════════════════════════════════════════
   const dataParticles = [];
   const MAX_DATA_PARTICLES = 60;
 
   function spawnDataParticle(fromId, toId, color, speed) {
     if (dataParticles.length > MAX_DATA_PARTICLES) return;
-    const from = nodeMap[fromId];
-    const to = nodeMap[toId];
     dataParticles.push({
       fromId, toId,
       progress: 0,
       speed: speed || (0.003 + Math.random() * 0.004),
-      color: color || 'rgba(59, 130, 246, 0.8)',
-      size: 1.5 + Math.random() * 1.5,
+      color: color || 'rgba(59, 130, 246, 0.85)',
+      size: 1.6 + Math.random() * 1.2,
       alive: true,
     });
   }
@@ -201,35 +361,29 @@
 
       ctx.beginPath();
       ctx.arc(x, y, dp.size, 0, Math.PI * 2);
-      ctx.fillStyle = dp.color.replace(/[\d.]+\)$/, (alpha * 0.9) + ')');
+      ctx.fillStyle = dp.color.replace(/[\d.]+\)$/, (alpha * 0.95) + ')');
       ctx.fill();
 
-      // Trail
       ctx.beginPath();
-      const trailProgress = Math.max(0, dp.progress - 0.06);
+      const trailProgress = Math.max(0, dp.progress - 0.07);
       const tx = from.x + (to.x - from.x) * trailProgress;
       const ty = from.y + (to.y - from.y) * trailProgress;
       ctx.moveTo(tx, ty);
       ctx.lineTo(x, y);
-      ctx.strokeStyle = dp.color.replace(/[\d.]+\)$/, (alpha * 0.3) + ')');
+      ctx.strokeStyle = dp.color.replace(/[\d.]+\)$/, (alpha * 0.4) + ')');
       ctx.lineWidth = dp.size * 0.6;
       ctx.stroke();
     });
   }
 
-  // Periodically spawn data particles along connections
   let lastSpawn = 0;
   function autoSpawnParticles(t) {
-    if (t - lastSpawn > 400) {
+    if (t - lastSpawn > 350) {
       lastSpawn = t;
       const conn = connections[Math.floor(Math.random() * connections.length)];
       const fromNode = nodeMap[conn.from];
-      const color = roleColors[fromNode.role].glow.replace('0.4', '0.8').replace('0.5', '0.8');
+      const color = roleColors[fromNode.role].glow.replace('0.5', '0.85').replace('0.6', '0.85');
       spawnDataParticle(conn.from, conn.to, color);
-      // Occasionally spawn reverse
-      if (Math.random() < 0.3) {
-        spawnDataParticle(conn.to, conn.from, 'rgba(148, 163, 184, 0.5)', 0.002);
-      }
     }
   }
 
@@ -239,18 +393,11 @@
   let selectedAgentId = null;
   let highlightChain = new Set();
   let highlightConnections = new Set();
-  let dimFactor = 1; // 1 = no dim, approaches 0.15 when someone selected
+  let dimFactor = 1;
   let targetDimFactor = 1;
 
   function selectAgent(agentId) {
-    if (selectedAgentId === agentId) {
-      // Deselect
-      selectedAgentId = null;
-      highlightChain.clear();
-      highlightConnections.clear();
-      targetDimFactor = 1;
-      return;
-    }
+    if (selectedAgentId === agentId) return;
 
     selectedAgentId = agentId;
     highlightChain.clear();
@@ -260,11 +407,9 @@
     if (!agent) return;
 
     if (agent.role === 'lead') {
-      // Lead highlights ALL
       agents.forEach(a => highlightChain.add(a.id));
       connections.forEach(c => highlightConnections.add(c.from + '->' + c.to));
     } else {
-      // Walk up the chain
       highlightChain.add(agentId);
       let current = agent;
       while (current.reportsTo) {
@@ -272,7 +417,6 @@
         highlightConnections.add(current.reportsTo + '->' + current.id);
         current = nodeMap[current.reportsTo];
       }
-      // Also highlight direct reports
       connections.forEach(c => {
         if (c.from === agentId) {
           highlightChain.add(c.to);
@@ -281,18 +425,25 @@
       });
     }
 
-    targetDimFactor = 0.12;
+    targetDimFactor = 0.15;
 
-    // Fire highlight pulse particles
     highlightConnections.forEach(key => {
       const [from, to] = key.split('->');
       const col = roleColors[nodeMap[from].role].main;
       for (let i = 0; i < 4; i++) {
         setTimeout(() => {
-          spawnDataParticle(from, to, col.replace('#', 'rgba(') ? `rgba(${hexToRgb(col)}, 0.9)` : 'rgba(59, 130, 246, 0.9)', 0.008 + Math.random() * 0.006);
-        }, i * 120);
+          spawnDataParticle(from, to, `rgba(${hexToRgb(col)}, 0.9)`, 0.008 + Math.random() * 0.006);
+        }, i * 100);
       }
     });
+  }
+
+  function deselectAgent() {
+    selectedAgentId = null;
+    highlightChain.clear();
+    highlightConnections.clear();
+    targetDimFactor = 1;
+    closeSideDossierCard();
   }
 
   function hexToRgb(hex) {
@@ -303,13 +454,13 @@
   }
 
   // ═══════════════════════════════════════════════════════════
-  //  DRAWING FUNCTIONS
+  //  CANVAS DRAWING — VISIBLE CONNECTING LINES & SLEEK NODES
   // ═══════════════════════════════════════════════════════════
   function drawConnections(t) {
     connections.forEach(conn => {
       const from = nodeMap[conn.from];
       const to = nodeMap[conn.to];
-      if (from.entryProgress < 0.3 || to.entryProgress < 0.3) return;
+      if (from.entryProgress < 0.2 || to.entryProgress < 0.2) return;
 
       const connKey = conn.from + '->' + conn.to;
       const isHighlighted = highlightConnections.has(connKey);
@@ -319,8 +470,8 @@
 
       if (isAnySelected) {
         if (isHighlighted) {
-          alpha = 0.7 + 0.15 * Math.sin(t * 0.003);
-          lineWidth = 1.8;
+          alpha = 0.88 + 0.12 * Math.sin(t * 0.003);
+          lineWidth = 2.2;
           color = roleColors[from.role].main;
         } else {
           alpha = 0.04;
@@ -328,28 +479,33 @@
           color = '#64748b';
         }
       } else {
-        alpha = 0.12 + 0.04 * Math.sin(t * 0.001 + from.pulsePhase);
-        lineWidth = 0.8;
+        // ALWAYS VISIBLE SUBTLE LINES CONNECTING EVERYONE
+        alpha = 0.22 + 0.04 * Math.sin(t * 0.001 + from.pulsePhase);
+        lineWidth = 1.0;
         color = '#64748b';
       }
 
-      // Draw the line
       ctx.beginPath();
       ctx.moveTo(from.x, from.y);
       ctx.lineTo(to.x, to.y);
-      ctx.strokeStyle = isHighlighted ? `rgba(${hexToRgb(color)}, ${alpha})` : `rgba(100, 116, 139, ${alpha})`;
+      ctx.strokeStyle = isHighlighted ? `rgba(${hexToRgb(color)}, ${alpha})` : `rgba(148, 163, 184, ${alpha})`;
       ctx.lineWidth = lineWidth;
       ctx.stroke();
 
-      // Glow for highlighted
       if (isHighlighted) {
         ctx.beginPath();
         ctx.moveTo(from.x, from.y);
         ctx.lineTo(to.x, to.y);
-        ctx.strokeStyle = `rgba(${hexToRgb(color)}, ${alpha * 0.3})`;
-        ctx.lineWidth = lineWidth + 4;
+        ctx.strokeStyle = `rgba(${hexToRgb(color)}, ${alpha * 0.35})`;
+        ctx.lineWidth = lineWidth + 5;
         ctx.stroke();
       }
+
+      // Small anchor dots at endpoints
+      ctx.beginPath();
+      ctx.arc(from.x, from.y, 2, 0, Math.PI * 2);
+      ctx.fillStyle = isHighlighted ? color : 'rgba(148, 163, 184, 0.4)';
+      ctx.fill();
     });
   }
 
@@ -361,22 +517,21 @@
     const isSelected = selectedAgentId === node.id;
     const colors = roleColors[node.role];
 
-    // Compute effective opacity
     let nodeAlpha = node.entryProgress;
     if (isAnySelected && !isInChain) {
       nodeAlpha *= dimFactor;
     }
 
     const baseRadius = node.radius * node.entryProgress;
-    const hoverScale = node.hovered ? 1.15 : 1;
-    const selectScale = isSelected ? 1.2 : 1;
-    const pulseScale = 1 + 0.03 * Math.sin(t * 0.002 + node.pulsePhase);
+    const hoverScale = node.hovered ? 1.2 : 1;
+    const selectScale = isSelected ? 1.3 : 1;
+    const pulseScale = 1 + 0.02 * Math.sin(t * 0.002 + node.pulsePhase);
     const r = baseRadius * hoverScale * selectScale * pulseScale;
 
-    // Outer glow
+    // Glowing aura halo
     if (isSelected || node.hovered) {
       const grad = ctx.createRadialGradient(node.x, node.y, r, node.x, node.y, r * 2.5);
-      grad.addColorStop(0, colors.glow.replace(/[\d.]+\)$/, (0.3 * nodeAlpha) + ')'));
+      grad.addColorStop(0, colors.glow.replace(/[\d.]+\)$/, (0.45 * nodeAlpha) + ')'));
       grad.addColorStop(1, 'transparent');
       ctx.beginPath();
       ctx.arc(node.x, node.y, r * 2.5, 0, Math.PI * 2);
@@ -384,58 +539,53 @@
       ctx.fill();
     }
 
-    // Node background circle
-    const bgGrad = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, r);
-    bgGrad.addColorStop(0, `rgba(15, 23, 42, ${0.9 * nodeAlpha})`);
-    bgGrad.addColorStop(0.7, `rgba(8, 10, 18, ${0.95 * nodeAlpha})`);
-    bgGrad.addColorStop(1, colors.dim.replace(/[\d.]+\)$/, (0.3 * nodeAlpha) + ')'));
+    // Node body glass core
+    const bgGrad = ctx.createRadialGradient(node.x - r * 0.2, node.y - r * 0.2, 0, node.x, node.y, r);
+    bgGrad.addColorStop(0, `rgba(18, 26, 46, ${0.95 * nodeAlpha})`);
+    bgGrad.addColorStop(0.7, `rgba(8, 12, 22, ${0.98 * nodeAlpha})`);
+    bgGrad.addColorStop(1, colors.dim.replace(/[\d.]+\)$/, (0.4 * nodeAlpha) + ')'));
     ctx.beginPath();
     ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
     ctx.fillStyle = bgGrad;
     ctx.fill();
 
-    // Ring border
-    const ringPulse = isSelected ? (0.8 + 0.2 * Math.sin(t * 0.004)) : (node.hovered ? 0.9 : 0.5);
+    // Sleek border ring
+    const ringPulse = isSelected ? (0.9 + 0.1 * Math.sin(t * 0.004)) : (node.hovered ? 0.95 : 0.7);
     ctx.beginPath();
     ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
     ctx.strokeStyle = colors.ring.replace(/[\d.]+\)$/, (ringPulse * nodeAlpha) + ')');
-    ctx.lineWidth = isSelected ? 2 : (node.hovered ? 1.5 : 1);
+    ctx.lineWidth = isSelected ? 2.5 : (node.hovered ? 1.8 : 1.2);
     ctx.stroke();
 
-    // Second outer ring for lead
-    if (node.role === 'lead') {
-      const outerR = r + 6 + 2 * Math.sin(t * 0.0015);
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, outerR, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(225, 29, 72, ${0.2 * nodeAlpha * (0.5 + 0.5 * Math.sin(t * 0.002))})`;
-      ctx.lineWidth = 0.5;
-      ctx.setLineDash([3, 6]);
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
+    // Status dot
+    const statusAngle = -Math.PI / 4;
+    const statusX = node.x + Math.cos(statusAngle) * (r * 0.85);
+    const statusY = node.y + Math.sin(statusAngle) * (r * 0.85);
+    ctx.beginPath();
+    ctx.arc(statusX, statusY, Math.max(2.5, r * 0.14), 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(${hexToRgb(colors.main)}, ${nodeAlpha * 0.95})`;
+    ctx.fill();
 
-    // Initials
+    // Initials inside circle
     const initials = getInitials(node.name);
-    ctx.font = `${node.role === 'lead' ? 600 : 500} ${r * 0.55}px 'Plus Jakarta Sans', sans-serif`;
+    ctx.font = `${node.role === 'lead' ? 600 : 500} ${r * 0.52}px 'Plus Jakarta Sans', sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = `rgba(${hexToRgb(colors.main)}, ${nodeAlpha * (isInChain || !isAnySelected ? 0.95 : 0.4)})`;
     ctx.fillText(initials, node.x, node.y);
 
     // Name label below node
-    ctx.font = `500 ${Math.max(9, r * 0.3)}px 'Plus Jakarta Sans', sans-serif`;
+    ctx.font = `500 ${Math.max(9, r * 0.42)}px 'Plus Jakarta Sans', sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
-    ctx.fillStyle = `rgba(248, 250, 252, ${nodeAlpha * 0.85 * (isInChain || !isAnySelected ? 1 : 0.25)})`;
-    ctx.fillText(node.name, node.x, node.y + r + 8);
+    ctx.fillStyle = `rgba(248, 250, 252, ${nodeAlpha * 0.9 * (isInChain || !isAnySelected ? 1 : 0.25)})`;
+    ctx.fillText(node.name, node.x, node.y + r + 6);
 
-    // Role badge
-    const roleLabel = node.role.toUpperCase();
-    ctx.font = `700 ${Math.max(7, r * 0.2)}px 'Share Tech Mono', monospace`;
-    ctx.fillStyle = colors.main.replace('#', '');
-    const badgeAlpha = nodeAlpha * 0.7 * (isInChain || !isAnySelected ? 1 : 0.2);
-    ctx.fillStyle = `rgba(${hexToRgb(colors.main)}, ${badgeAlpha})`;
-    ctx.fillText(roleLabel, node.x, node.y + r + 22);
+    // Role badge below name (LEAD / OPERATIONS / RECRUIT - NO NICKNAMES)
+    const roleTag = node.role.toUpperCase();
+    ctx.font = `700 ${Math.max(7, r * 0.3)}px 'Share Tech Mono', monospace`;
+    ctx.fillStyle = `rgba(${hexToRgb(colors.main)}, ${nodeAlpha * 0.7 * (isInChain || !isAnySelected ? 1 : 0.2)})`;
+    ctx.fillText(roleTag, node.x, node.y + r + 20);
   }
 
   function getInitials(name) {
@@ -443,11 +593,15 @@
   }
 
   // ═══════════════════════════════════════════════════════════
-  //  MOUSE INTERACTION
+  //  MOUSE INTERACTION & NON-BLOCKING CANVAS CLICKS
   // ═══════════════════════════════════════════════════════════
   let mouseX = 0, mouseY = 0;
   let hoveredAgent = null;
   const infoPanel = document.getElementById('agent-info-panel');
+  const sideCard = document.getElementById('side-dossier-card');
+  const sideCardBody = document.getElementById('side-card-body');
+  const sideCardCloseBtn = document.getElementById('side-card-close-btn');
+  let sideCardOpen = false;
 
   canvas.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
@@ -461,17 +615,12 @@
     const clicked = getNodeUnderMouse();
     if (clicked) {
       selectAgent(clicked.id);
-      showInfoPanel(clicked);
+      openSideDossierCard(clicked);
     } else {
-      selectedAgentId = null;
-      highlightChain.clear();
-      highlightConnections.clear();
-      targetDimFactor = 1;
-      hideInfoPanel();
+      deselectAgent();
     }
   });
 
-  // Touch support
   canvas.addEventListener('touchstart', (e) => {
     const touch = e.touches[0];
     mouseX = touch.clientX;
@@ -479,13 +628,9 @@
     const clicked = getNodeUnderMouse();
     if (clicked) {
       selectAgent(clicked.id);
-      showInfoPanel(clicked);
+      openSideDossierCard(clicked);
     } else {
-      selectedAgentId = null;
-      highlightChain.clear();
-      highlightConnections.clear();
-      targetDimFactor = 1;
-      hideInfoPanel();
+      deselectAgent();
     }
   });
 
@@ -497,7 +642,7 @@
       const dx = n.x - mouseX;
       const dy = n.y - mouseY;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < n.radius * 1.5 && dist < closestDist) {
+      if (dist < n.radius * 1.8 && dist < closestDist) {
         closest = n;
         closestDist = dist;
       }
@@ -506,7 +651,6 @@
   }
 
   function checkHover() {
-    const prev = hoveredAgent;
     hoveredAgent = getNodeUnderMouse();
 
     agents.forEach(a => { nodeMap[a.id].hovered = false; });
@@ -518,50 +662,34 @@
     } else {
       canvas.style.cursor = 'default';
       document.body.classList.remove('cursor-hover');
-      if (!selectedAgentId) hideInfoPanel();
+      hideInfoPanel();
     }
   }
 
   // ═══════════════════════════════════════════════════════════
-  //  INFO PANEL
+  //  HOVER TOOLTIP (NO NICKNAMES)
   // ═══════════════════════════════════════════════════════════
   function showInfoPanel(node) {
     const panel = infoPanel;
-    if (!panel) return;
+    if (!panel || sideCardOpen) return;
 
     const roleClass = `info-panel-role--${node.role}`;
-    const dividerClass = `info-panel-divider--${node.role}`;
-    const reportsTo = node.reportsTo ? nodeMap[node.reportsTo] : null;
-    const directReports = agents.filter(a => a.reportsTo === node.id);
-
-    let reportsHtml = '';
-    if (reportsTo) {
-      reportsHtml = `<div class="info-panel-reports">REPORTS TO: <span class="report-name">${reportsTo.name.toUpperCase()}</span></div>`;
-    }
-    if (directReports.length > 0) {
-      reportsHtml += `<div class="info-panel-reports">COMMANDS: <span class="report-name">${directReports.map(r => r.name.toUpperCase()).join(', ')}</span></div>`;
-    }
 
     panel.innerHTML = `
-      <div class="info-panel-inner">
+      <div class="info-panel-inner info-panel-inner--tooltip">
         <div class="info-panel-name">${node.name}</div>
-        <div class="info-panel-role ${roleClass}">${node.role.toUpperCase()}</div>
-        <div class="info-panel-divider ${dividerClass}"></div>
-        <div class="info-panel-meta">
-          <span><span class="meta-label">BRANCH:</span> ${node.branch}</span>
-          <span><span class="meta-label">YEAR:</span> ${node.year}</span>
-        </div>
-        ${reportsHtml}
+        <div class="info-panel-role ${roleClass}">${node.role.toUpperCase()} // ${node.branch}</div>
+        <div class="info-panel-hint">CLICK TO VIEW DOSSIER</div>
       </div>
     `;
 
-    // Position near node but avoid going off screen
-    let panelX = node.x + node.radius + 20;
-    let panelY = node.y - 40;
+    let panelX = node.x + node.radius + 14;
+    let panelY = node.y - 20;
+    const panelW = 180;
 
-    if (panelX + 280 > W) panelX = node.x - node.radius - 280 - 20;
-    if (panelY + 200 > H) panelY = H - 210;
-    if (panelY < 70) panelY = 70;
+    if (panelX + panelW > W) panelX = node.x - node.radius - panelW - 14;
+    if (panelY + 70 > H) panelY = H - 80;
+    if (panelY < layoutPadTop) panelY = layoutPadTop;
 
     panel.style.left = panelX + 'px';
     panel.style.top = panelY + 'px';
@@ -573,7 +701,144 @@
   }
 
   // ═══════════════════════════════════════════════════════════
-  //  CUSTOM CURSOR (Matching Homepage)
+  //  FLOATING SIDE DOSSIER CARD (NO NICKNAMES, SLEEK & COMPACT)
+  // ═══════════════════════════════════════════════════════════
+  function openSideDossierCard(node) {
+    if (!sideCard || !sideCardBody) return;
+    hideInfoPanel();
+
+    const colors = roleColors[node.role];
+    const reportsTo = node.reportsTo ? nodeMap[node.reportsTo] : null;
+    const directReports = agents.filter(a => a.reportsTo === node.id);
+    const initials = getInitials(node.name);
+
+    let chainHtml = '';
+    if (reportsTo) {
+      chainHtml += `
+        <div class="side-dossier-chain-item">
+          <span class="dossier-label">REPORTS TO:</span>
+          <span class="dossier-val dossier-val--link" data-agent-id="${reportsTo.id}">
+            ${reportsTo.name} <em>(${reportsTo.branch})</em>
+          </span>
+        </div>`;
+    }
+    if (directReports.length > 0) {
+      chainHtml += `
+        <div class="side-dossier-chain-item">
+          <span class="dossier-label">COMMANDS:</span>
+          <div class="dossier-reports-tags">
+            ${directReports.map(r => `
+              <span class="dossier-report-pill dossier-val--link" data-agent-id="${r.id}">
+                ${r.name}
+              </span>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+    if (!reportsTo && directReports.length === 0) {
+      chainHtml = `<div class="side-dossier-chain-item"><span class="dossier-label">AUTHORITY:</span><span class="dossier-val text-accent">SOVEREIGN ROOT COMMAND</span></div>`;
+    }
+
+    sideCardBody.innerHTML = `
+      <div class="side-dossier-header">
+        <div class="side-dossier-avatar" style="--avatar-col: ${colors.main}; --avatar-glow: ${colors.glow}">
+          <span>${initials}</span>
+        </div>
+        <div class="side-dossier-title">
+          <h2 class="side-dossier-name">${node.name}</h2>
+          <div class="side-dossier-badge side-dossier-badge--${node.role}">${node.role.toUpperCase()}</div>
+        </div>
+      </div>
+
+      <div class="side-dossier-specs-grid">
+        <div class="spec-item">
+          <span class="spec-label">ACADEMIC DEPT / YEAR</span>
+          <span class="spec-val">${node.branch} — ${node.year}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">OPERATIONAL UNIT</span>
+          <span class="spec-val">${node.operation}</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">SPECIALIZATION</span>
+          <span class="spec-val">${node.specialization}</span>
+        </div>
+      </div>
+
+      <div class="side-dossier-chain-box">
+        ${chainHtml}
+      </div>
+
+      <div class="side-dossier-description">
+        <span class="section-tag">ROLE OVERVIEW</span>
+        <p>${node.description}</p>
+      </div>
+    `;
+
+    positionSideCardBesideNode(node);
+
+    sideCard.classList.remove('hidden');
+    sideCard.classList.add('visible');
+    sideCardOpen = true;
+
+    sideCardBody.querySelectorAll('[data-agent-id]').forEach(el => {
+      el.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const id = el.getAttribute('data-agent-id');
+        const agent = nodeMap[id];
+        if (agent) {
+          selectAgent(agent.id);
+          openSideDossierCard(agent);
+        }
+      });
+    });
+  }
+
+  function positionSideCardBesideNode(node) {
+    if (!sideCard) return;
+    const cardWidth = 280;
+    const cardHeight = 360;
+    const gap = 16;
+
+    let cardX, cardY;
+
+    if (node.x > W * 0.5) {
+      cardX = node.x - node.radius - cardWidth - gap;
+    } else {
+      cardX = node.x + node.radius + gap;
+    }
+
+    cardY = node.y - cardHeight / 2;
+
+    if (cardX < 14) cardX = 14;
+    if (cardX + cardWidth > W - 14) cardX = W - cardWidth - 14;
+    if (cardY < layoutPadTop) cardY = layoutPadTop;
+    if (cardY + cardHeight > H - layoutPadBottom) cardY = H - cardHeight - layoutPadBottom;
+
+    sideCard.style.left = `${cardX}px`;
+    sideCard.style.top = `${cardY}px`;
+  }
+
+  function closeSideDossierCard() {
+    if (!sideCard) return;
+    sideCard.classList.remove('visible');
+    sideCard.classList.add('hidden');
+    sideCardOpen = false;
+  }
+
+  if (sideCardCloseBtn) {
+    sideCardCloseBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deselectAgent();
+    });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') deselectAgent();
+  });
+
+  // ═══════════════════════════════════════════════════════════
+  //  CUSTOM CURSOR SYSTEM
   // ═══════════════════════════════════════════════════════════
   const cursorDot = document.getElementById('cyber-cursor-dot');
   const cursorRing = document.getElementById('cyber-cursor-ring');
@@ -602,11 +867,16 @@
   }
 
   // ═══════════════════════════════════════════════════════════
-  //  ENTRY ANIMATION
+  //  STAGGERED ENTRY ANIMATION
   // ═══════════════════════════════════════════════════════════
-  const entryOrder = ['rajkishori', 'akshil', 'chaitanya', 'sumedh', 'praveen', 'pragati', 'divyansh', 'harshit', 'karthik'];
-  const entryDelay = 180; // ms between each node
-  const entryDuration = 800; // ms per node animation
+  const entryOrder = [
+    'rajkishori',
+    'akshil', 'chaitanya', 'sumedh', 'praveen', 'pragati', 'divyansh',
+    'ananya', 'satvik', 'shree', 'sujal', 'swapnil', 'tejashwini',
+    'harshit', 'karthik'
+  ];
+  const entryDelay = 100;
+  const entryDuration = 650;
   let entryStartTime = 0;
 
   function updateEntryAnimation(t) {
@@ -622,7 +892,6 @@
       } else if (nodeElapsed >= entryDuration) {
         node.entryProgress = 1;
       } else {
-        // Cubic ease out
         const raw = nodeElapsed / entryDuration;
         node.entryProgress = 1 - Math.pow(1 - raw, 3);
       }
@@ -635,55 +904,37 @@
   function render(t) {
     ctx.clearRect(0, 0, W, H);
 
-    // Update entry animation
     updateEntryAnimation(t);
 
-    // Smooth dim factor
     dimFactor += (targetDimFactor - dimFactor) * 0.06;
 
-    // Update node positions (smooth lerp + subtle orbital drift)
+    // Gentle micro-floating sway
     agents.forEach(a => {
       const n = nodeMap[a.id];
-      // Orbital drift (very subtle)
-      if (n.role !== 'lead') {
-        n.orbitAngle += n.orbitSpeed;
-        const minDim = Math.min(W, H);
-        const orbitR = n.role === 'operations' ? minDim * 0.22 : minDim * 0.36;
-        const offsetY = 30;
+      const floatAmpX = a.role === 'lead' ? 2 : a.role === 'operations' ? 3.5 : 5;
+      const floatAmpY = a.role === 'lead' ? 3 : a.role === 'operations' ? 4.5 : 6;
+      const floatX = Math.sin(t * 0.001 + n.pulsePhase) * floatAmpX;
+      const floatY = Math.cos(t * 0.0013 + n.pulsePhase * 1.4) * floatAmpY;
 
-        if (n.role === 'operations') {
-          n.targetX = cx + Math.cos(n.orbitAngle) * orbitR;
-          n.targetY = cy + offsetY + Math.sin(n.orbitAngle) * orbitR;
-        } else {
-          // Recruits orbit relative to parent direction
-          const parent = nodeMap[n.reportsTo];
-          if (parent) {
-            const parentAngle = Math.atan2(parent.y - (cy + offsetY), parent.x - cx);
-            const baseAngle = parentAngle + (n.id === 'harshit' ? -0.35 : 0.35);
-            n.orbitAngle += n.orbitSpeed * 0.5;
-            n.targetX = cx + Math.cos(baseAngle + Math.sin(n.orbitAngle) * 0.1) * orbitR;
-            n.targetY = cy + offsetY + Math.sin(baseAngle + Math.sin(n.orbitAngle) * 0.1) * orbitR;
-          }
-        }
-      }
+      const curTargetX = n.targetX + floatX;
+      const curTargetY = n.targetY + floatY;
 
-      // Lerp to target
-      n.x += (n.targetX - n.x) * 0.04;
-      n.y += (n.targetY - n.y) * 0.04;
+      n.x += (curTargetX - n.x) * 0.06;
+      n.y += (curTargetY - n.y) * 0.06;
     });
 
-    // Draw background particles
-    drawBgParticles(t);
+    if (sideCardOpen && selectedAgentId) {
+      const activeNode = nodeMap[selectedAgentId];
+      if (activeNode) positionSideCardBesideNode(activeNode);
+    }
 
-    // Draw connections
+    drawGalaxyStarfield(t);
     drawConnections(t);
 
-    // Draw data flow particles
     autoSpawnParticles(t);
     updateDataParticles();
     drawDataParticles();
 
-    // Draw nodes (lead last so it's on top)
     const sortedNodes = [...agents].sort((a, b) => {
       if (a.role === 'lead') return 1;
       if (b.role === 'lead') return -1;
@@ -691,7 +942,6 @@
     });
     sortedNodes.forEach(a => drawNode(nodeMap[a.id], t));
 
-    // Update cursor
     updateCursor();
 
     requestAnimationFrame(render);
@@ -702,18 +952,16 @@
   // ═══════════════════════════════════════════════════════════
   window.addEventListener('resize', () => {
     resize();
-    initBgParticles();
+    initGalaxyStars();
   });
 
-  // Handle hover on non-canvas elements
   document.querySelectorAll('a, button, .nav-pill-btn').forEach(el => {
     el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
     el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
   });
 
-  // Init
   resize();
-  initBgParticles();
+  initGalaxyStars();
   requestAnimationFrame(render);
 
 })();

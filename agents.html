@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>AGENTS — Anonymous Cyber Club</title>
-  <meta name="description" content="Meet the agents of Anonymous Cybersecurity Club. Explore our interactive network hierarchy — from the Lead to Operations and Recruits.">
+  <meta name="description" content="Meet the agents of Anonymous Cybersecurity Club. Explore our interactive network hierarchy web.">
   <!-- Premium Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,13 +88,13 @@
   <!-- Volumetric Lighting Fog -->
   <div id="volumetric-fog"></div>
 
-  <!-- Full-Screen Network Canvas -->
+  <!-- Full-Screen Galaxy Network Canvas -->
   <canvas id="network-canvas"></canvas>
 
   <!-- Page Header -->
   <div id="page-header">
-    <h1>Agent Network</h1>
-    <p class="page-subtitle">ANONYMOUS // CYBERSECURITY DIVISION — HIERARCHY WEB</p>
+    <h1>AGENT NETWORK</h1>
+    <p class="page-subtitle">ANONYMOUS CYBER CLUB // OPERATIONAL HIERARCHY WEB</p>
     <div class="hierarchy-legend">
       <div class="legend-item"><span class="legend-dot legend-dot--lead"></span> LEAD</div>
       <div class="legend-item"><span class="legend-dot legend-dot--ops"></span> OPERATIONS</div>
@@ -102,16 +102,29 @@
     </div>
   </div>
 
-  <!-- Agent Info Panel (positioned dynamically by JS) -->
+  <!-- Hover Tooltip (minimal, positioned by JS) -->
   <div id="agent-info-panel"></div>
+
+  <!-- Floating Side Dossier Card (Sleek non-blocking card, docks beside selected node) -->
+  <div id="side-dossier-card" class="hidden">
+    <div class="side-card-inner">
+      <button class="side-card-close" id="side-card-close-btn" aria-label="Close dossier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="side-card-body"></div>
+    </div>
+  </div>
 
   <!-- Status HUD (Bottom) -->
   <div id="status-hud">
     <div class="status-line">
       <span class="status-dot"></span>
-      <span>NETWORK ACTIVE — <span id="agent-count">9</span> AGENTS ONLINE</span>
+      <span>CYBER GRID ACTIVE — <span id="agent-count">15</span> AGENTS CONNECTED</span>
     </div>
-    <div class="click-instruction">CLICK ANY NODE TO TRACE REPORTING CHAIN</div>
+    <div class="click-instruction">CLICK ANY AGENT TO VIEW DOSSIER & TRACE REPORTING CHAIN</div>
   </div>
 
   <!-- Back to HQ Button -->
