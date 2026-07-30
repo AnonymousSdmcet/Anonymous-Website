@@ -4,18 +4,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>ANONYMOUS — Cyber Club HQ</title>
+  <title>AGENTS — ANONYMOUS Cyber Club</title>
+  <meta name="description" content="Explore the core agents, executives, operatives, and PR team of ANONYMOUS Cyber Club.">
+  
   <!-- Modern Premium Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&family=Share+Tech+Mono&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Share+Tech+Mono&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <!-- Tactical Cyber Custom Cursor -->
+  <!-- Tactical Cyber Custom Cursor System -->
   <div id="cyber-cursor-dot" class="cursor-element">
     <div class="dot-visual"></div>
   </div>
@@ -28,36 +30,58 @@
     </div>
   </div>
 
-  <!-- Full-width Edge-to-Edge Navbar with Reference Layout & Dotted Border -->
-  <header id="main-nav" class="tiger-nav hidden">
+  <!-- Ambient Space Canvas Background -->
+  <canvas id="ambient-canvas"></canvas>
 
-    <!-- Left Navigation Pill Cluster (AGENTS, EVENTS, ABOUT) -->
+  <!-- Volumetric Lighting Fog Overlay -->
+  <div id="volumetric-fog"></div>
+
+  <!-- Edge-to-Edge Navbar -->
+  <header id="main-nav" class="tiger-nav">
     <div class="nav-pill-cluster nav-pill-cluster--left">
-      <a href="agents.html" class="nav-pill-btn" data-nav-index="0">
-        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+      <a href="index.html" class="nav-pill-btn active" data-nav-index="0">
+        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="9" cy="7" r="4"></circle>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+        </svg>
         <span class="pill-text">AGENTS</span>
       </a>
-      <a href="#events" class="nav-pill-btn" data-nav-index="1">
-        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      <a href="https://anonymous-v2-iota.vercel.app/#events" class="nav-pill-btn" data-nav-index="1">
+        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
         <span class="pill-text">EVENTS</span>
       </a>
-      <a href="#about" class="nav-pill-btn" data-nav-index="2">
-        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+      <a href="https://anonymous-v2-iota.vercel.app/#about" class="nav-pill-btn" data-nav-index="2">
+        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="16" x2="12" y2="12"></line>
+          <line x1="12" y1="8" x2="12.01" y2="8"></line>
+        </svg>
         <span class="pill-text">ABOUT</span>
       </a>
     </div>
 
-    <!-- Center Brand Emblem / Clean Logo (No Circle, No Glow) -->
-    <div class="nav-center-brand">
+    <!-- Center Brand Emblem -->
+    <a href="https://anonymous-v2-iota.vercel.app/" class="nav-center-brand">
       <img src="logo.png" alt="ANONYMOUS Logo" class="nav-logo-clean">
       <span class="brand-title-text">ANONYMOUS</span>
-      <span id="badge-boot2kali" class="nav-badge hidden">BOOT2KALI</span>
-    </div>
+    </a>
 
-    <!-- Right Action Pill Cluster (JOIN US & SOUND BAR) -->
+    <!-- Right Action Pill Cluster -->
     <div class="nav-pill-cluster nav-pill-cluster--right">
-      <a href="#join" class="nav-pill-btn nav-pill-btn--join">
-        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+      <a href="https://anonymous-v2-iota.vercel.app/#join" class="nav-pill-btn nav-pill-btn--join">
+        <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <line x1="20" y1="8" x2="20" y2="14"></line>
+          <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
         <span class="pill-text">JOIN US</span>
       </a>
 
@@ -73,303 +97,89 @@
     </div>
   </header>
 
-  <!-- Background Space Canvas -->
-  <canvas id="ambient-canvas"></canvas>
+  <!-- Main Content Container -->
+  <main id="main-content">
+    
+    <!-- Hero Header Section -->
+    <section id="agents-hero" class="hero-section hero-fullscreen">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-content">
+        <!-- Hero Title: AGENTS -->
+        <h1 class="hero-title">
+          <span class="title-word title-glow">AGENTS</span>
+        </h1>
+        
+        <!-- Subtitle Quote -->
+        <p class="hero-subtitle text-center">
+          "The elite minds behind offensive security, resilent networks and cyber innovation"
+        </p>
+      </div>
 
-  <!-- Volumetric Lighting Fog Overlay -->
-  <div id="volumetric-fog"></div>
+      <!-- Scroll to discover indicator -->
+      <div class="hero-scroll-indicator hero-scroll-indicator--low">
+        <span class="mouse-icon">
+          <span class="wheel"></span>
+        </span>
+        <span class="scroll-text">SCROLL TO DISCOVER</span>
+      </div>
+    </section>
 
-  <!-- Phase 1: Dormant State Screen -->
-  <div id="dormant-screen" class="active">
-    <div class="loader-wrap">
-      <svg class="loader-ring-svg" viewBox="0 0 160 160">
-        <circle cx="80" cy="80" r="72" class="loader-ring-track" />
-        <circle cx="80" cy="80" r="72" class="loader-ring-fill" id="loader-ring-fill" />
-      </svg>
-      <img src="logo.png" alt="Anonymous" class="loader-logo" id="loader-logo">
+    <!-- SECTION 1: TEAM SPOTLIGHT (PIN-LOCKED SCROLL-DRIVEN 3-CARD CAROUSEL) -->
+    <section id="featured-carousel-section" class="spotlight-coverflow-section">
+      <!-- Centered Larger Heading with Proper Spacing -->
+      <div class="spotlight-header-container">
+        <span class="spotlight-section-tag">[ COMMAND DIRECTORATE ]</span>
+        <h2 class="spotlight-section-title">Team Spotlight</h2>
+      </div>
+      
+      <!-- Pin-Locked Carousel Container -->
+      <div id="coverflow-container" class="spotlight-pinned-container">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: ANONYMOUS DIRECTORY (PIN-LOCKED DIAGONAL PARALLAX STORY GALLERY) -->
+    <section id="group-photo-section" class="story-gallery-section">
+      <div class="spotlight-header-container">
+        <span class="spotlight-section-tag">[ ANONYMOUS SQUAD ]</span>
+        <h2 class="spotlight-section-title">Anonymous Directory</h2>
+      </div>
+
+      <!-- Pin-Locked Story Gallery Container -->
+      <div id="marquee-gallery-container" class="story-pinned-container">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Operative Dossier Modal Drawer -->
+  <div id="dossier-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-card modal-card-creative">
+      <button class="modal-close-btn" onclick="closeDossier()" aria-label="Close Dossier">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      
+      <div class="modal-body" id="dossier-modal-body">
+        <!-- Injected dynamically by openDossier(agentId) -->
+      </div>
     </div>
   </div>
 
-  <!-- Main HUD Layer (Revealed during Phase 4) -->
-  <main id="hud-container">
-    <!-- Center Cinematic Text -->
-    <div id="cinematic-title-container">
-      <h1 class="main-title">ANONYMOUS</h1>
-      <!-- <p class="main-subtitle"></p> -->
-    </div>
-
-    <!-- Interactive Rooms / Network Navigation Nodes -->
-    <nav id="network-navigation">
-      <a href="command.html" class="nav-node" data-room="command" id="node-command" style="top: 24%; left: 50%;">
-        <div class="node-ring"></div>
-        <span class="node-label">COMMAND CENTER</span>
-        <div class="node-card">
-          <span class="card-status text-secure">SECURE</span>
-          <span class="card-desc">Core operations and central directory.</span>
-        </div>
-      </a>
-
-      <a href="operations.html" class="nav-node" data-room="operations" id="node-operations"
-        style="top: 34%; left: 15%;">
-        <div class="node-ring"></div>
-        <span class="node-label">OPERATIONS</span>
-        <div class="node-card">
-          <span class="card-status text-active">ACTIVE_FEED</span>
-          <span class="card-desc">Live security feed, monitoring, metrics.</span>
-        </div>
-      </a>
-
-      <a href="intelligence.html" class="nav-node" data-room="intelligence" id="node-intelligence"
-        style="top: 34%; left: 85%;">
-        <div class="node-ring"></div>
-        <span class="node-label">INTELLIGENCE</span>
-        <div class="node-card">
-          <span class="card-status text-secure">ENCRYPTED</span>
-          <span class="card-desc">Information gathering & vulnerability feeds.</span>
-        </div>
-      </a>
-
-      <a href="agents.html" class="nav-node" data-room="agents" id="node-agents" style="top: 76%; left: 12%;">
-        <div class="node-ring"></div>
-        <span class="node-label">AGENTS</span>
-        <div class="node-card">
-          <span class="card-status text-active">COMM_LINK</span>
-          <span class="card-desc">Club member directory and operations team.</span>
-        </div>
-      </a>
-
-      <a href="cyber-lab.html" class="nav-node" data-room="cyber-lab" id="node-cyber-lab" style="top: 84%; left: 32%;">
-        <div class="node-ring"></div>
-        <span class="node-label">CYBER LAB</span>
-        <div class="node-card">
-          <span class="card-status text-warning">OFFLINE_TEST</span>
-          <span class="card-desc">Vulnerable environments and hands-on targets.</span>
-        </div>
-      </a>
-
-      <a href="forensics.html" class="nav-node" data-room="forensics" id="node-forensics" style="top: 84%; left: 68%;">
-        <div class="node-ring"></div>
-        <span class="node-label">FORENSICS</span>
-        <div class="node-card">
-          <span class="card-status text-secure">STANDBY</span>
-          <span class="card-desc">Incident logs, investigation tools, CTF writeups.</span>
-        </div>
-      </a>
-
-      <a href="vault.html" class="nav-node" data-room="vault" id="node-vault" style="top: 76%; left: 88%;">
-        <div class="node-ring"></div>
-        <span class="node-label">VAULT</span>
-        <div class="node-card">
-          <span class="card-status text-restricted font-restricted">RESTRICTED</span>
-          <span class="card-desc">Archived payloads, certificates, achievements.</span>
-        </div>
-      </a>
-    </nav>
-  </main>
-
-  <!-- ═══════════════════════════════════════════════════════════
-       THE ARCHIVE — Cyber History Spatial Museum
-       Unboxed, spatial exhibits that naturally react to hover & motion.
-       ═══════════════════════════════════════════════════════════ -->
-  <section id="archive-hallway" aria-label="The Archive — Cybersecurity History Museum">
-
-    <!-- Real-Time Dramatic Virus Takeover Effect Canvas -->
-    <canvas id="archive-effect-canvas"
-      style="position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 15; opacity: 0; transition: opacity 0.5s ease;"></canvas>
-
-    <!-- Seamless transition from hero -->
-    <div class="archive-fade-in" aria-hidden="true"></div>
-
-    <!-- Floating Year Counter indicator -->
-    <div id="archive-year-badge" class="archive-year-badge">
-      <span class="year-prefix">THE ARCHIVE // YEAR:</span>
-      <span id="archive-year-val" class="year-val">1988</span>
-    </div>
-
-    <!-- Minimal Editorial Section Header -->
-    <div class="archive-header">
-      <!-- <span class="archive-tag">HALLWAY 04 // LANDMARK ATTACK ARTIFACTS</span> -->
-      <h2 class="archive-title">THE ARCHIVE</h2>
-      <p class="archive-subtitle">Historical breakthroughs that defined modern cybersecurity.</p>
-    </div>
-
-    <!-- Open Spatial Exhibit Timeline Stream -->
-    <div class="archive-spatial-stream">
-
-      <!-- EXHIBIT 01: Morris Worm (1988) -->
-      <div class="spatial-exhibit" data-year="1988" data-exhibit="morris" id="exhibit-morris">
-        <div class="exhibit-spatial-visual">
-          <div class="morris-lens-container">
-            <div class="morris-crt-lens">
-              <div class="morris-code-stream" id="morris-stream-target">
-                <span>0x7FFF5FBFF800 FORK_CHILD PID:3891 REPLICATING...</span>
-                <span>/usr/ucb/fingerd BUFFER OVERFLOW SUCCESS</span>
-                <span>AUTOPROBE SUBNET 128.32.0.0/16 INJECTING...</span>
-                <span>6,000 ARPANET HOSTS OVERWHELMED</span>
-              </div>
-            </div>
-            <div class="morris-aura-ring"></div>
-          </div>
-        </div>
-        <div class="exhibit-meta-panel">
-          <div class="exhibit-year-mark">1988</div>
-          <h3 class="exhibit-name">MORRIS WORM</h3>
-          <p class="exhibit-desc">First self-replicating worm to paralyze 10% of the early Internet.</p>
-          <div class="exhibit-fact-tag">6,000 MACHINES // 10% OF INTERNET // FIRST CONVICTION</div>
-        </div>
-      </div>
-
-      <!-- EXHIBIT 02: ILOVEYOU (2000) -->
-      <div class="spatial-exhibit" data-year="2000" data-exhibit="iloveyou" id="exhibit-iloveyou">
-        <div class="exhibit-spatial-visual">
-          <div class="iloveyou-envelope-container">
-            <div class="envelope-icon-glyph">
-              <svg viewBox="0 0 24 24" class="envelope-svg">
-                <path fill="currentColor"
-                  d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-              </svg>
-            </div>
-            <div class="love-letter-ripples">
-              <span class="love-fragment fragment-1">LOVE-LETTER-FOR-YOU.TXT.vbs</span>
-              <span class="love-fragment fragment-2">LOVE-LETTER-FOR-YOU.TXT.vbs</span>
-              <span class="love-fragment fragment-3">LOVE-LETTER-FOR-YOU.TXT.vbs</span>
-            </div>
-          </div>
-        </div>
-        <div class="exhibit-meta-panel">
-          <div class="exhibit-year-mark">2000</div>
-          <h3 class="exhibit-name">ILOVEYOU</h3>
-          <p class="exhibit-desc">Social engineering email worm that infected 50 million PCs in 10 days.</p>
-          <div class="exhibit-fact-tag">50,000,000 INFECTED // $10B DAMAGES // 10% GLOBAL PCS</div>
-        </div>
-      </div>
-
-      <!-- EXHIBIT 03: Stuxnet (2010) -->
-      <div class="spatial-exhibit" data-year="2010" data-exhibit="stuxnet" id="exhibit-stuxnet">
-        <div class="exhibit-spatial-visual">
-          <div class="stuxnet-gauge-container">
-            <div class="stuxnet-dial-ring">
-              <div class="dial-needle" id="stuxnet-needle-a"></div>
-              <div class="dial-needle dial-needle--sub" id="stuxnet-needle-b"></div>
-            </div>
-            <div class="stuxnet-telemetry-label">
-              <span class="fake-status">STATUS: NOMINAL</span>
-              <span class="hidden-alert">OVERHEAT OVERCLOCK</span>
-            </div>
-          </div>
-        </div>
-        <div class="exhibit-meta-panel">
-          <div class="exhibit-year-mark">2010</div>
-          <h3 class="exhibit-name">STUXNET</h3>
-          <p class="exhibit-desc">First physical cyber weapon, destroying 1,000 nuclear centrifuges while forging
-            telemetry.</p>
-          <div class="exhibit-fact-tag">1,000 CENTRIFUGES // 4 ZERO-DAYS // FIRST CYBER WEAPON</div>
-        </div>
-      </div>
-
-      <!-- EXHIBIT 04: Mirai Botnet (2016) -->
-      <div class="spatial-exhibit" data-year="2016" data-exhibit="mirai" id="exhibit-mirai">
-        <div class="exhibit-spatial-visual">
-          <div class="mirai-swarm-container" id="mirai-swarm">
-            <div class="swarm-node node-01"></div>
-            <div class="swarm-node node-02"></div>
-            <div class="swarm-node node-03"></div>
-            <div class="swarm-node node-04"></div>
-            <div class="swarm-node node-05"></div>
-            <div class="swarm-node node-06"></div>
-            <div class="swarm-node node-07"></div>
-            <div class="swarm-node node-08"></div>
-            <div class="swarm-node node-09"></div>
-            <div class="swarm-node node-10"></div>
-            <div class="swarm-node node-11"></div>
-            <div class="swarm-node node-12"></div>
-          </div>
-        </div>
-        <div class="exhibit-meta-panel">
-          <div class="exhibit-year-mark">2016</div>
-          <h3 class="exhibit-name">MIRAI BOTNET</h3>
-          <p class="exhibit-desc">Armies of unsecured IoT cameras & routers weaponized into a 1.2 Tbps DDoS swarm.</p>
-          <div class="exhibit-fact-tag">600,000 IOT NODES // 1.2 TBS DDOS // DYN US EAST SHUTDOWN</div>
-        </div>
-      </div>
-
-      <!-- EXHIBIT 05: WannaCry (2017) -->
-      <div class="spatial-exhibit" data-year="2017" data-exhibit="wannacry" id="exhibit-wannacry">
-        <div class="exhibit-spatial-visual">
-          <div class="wannacry-globe-container">
-            <svg class="spatial-globe-svg" viewBox="0 0 200 200">
-              <circle cx="100" cy="100" r="80" class="globe-ring" />
-              <ellipse cx="100" cy="100" rx="80" ry="30" class="globe-equator" />
-              <ellipse cx="100" cy="100" rx="30" ry="80" class="globe-meridian" />
-              <circle cx="70" cy="80" r="4" class="bloom-dot bloom-1" />
-              <circle cx="130" cy="70" r="4" class="bloom-dot bloom-2" />
-              <circle cx="140" cy="120" r="4" class="bloom-dot bloom-3" />
-              <circle cx="90" cy="130" r="4" class="bloom-dot bloom-4" />
-            </svg>
-          </div>
-        </div>
-        <div class="exhibit-meta-panel">
-          <div class="exhibit-year-mark">2017</div>
-          <h3 class="exhibit-name">WANNACRY</h3>
-          <p class="exhibit-desc">Ransomware weaponizing NSA leaks to encrypt 200,000 computers across 150 nations.</p>
-          <div class="exhibit-fact-tag">200,000+ MACHINES // 150 COUNTRIES // 4 DAYS // ETERNALBLUE</div>
-        </div>
-      </div>
-
-      <!-- EXHIBIT 06: SolarWinds (2020) -->
-      <div class="spatial-exhibit" data-year="2020" data-exhibit="solarwinds" id="exhibit-solarwinds">
-        <div class="exhibit-spatial-visual">
-          <div class="solarwinds-chain-container" id="solarwinds-spatial-chain">
-            <div class="spatial-chain-node node-a">SOURCE</div>
-            <div class="spatial-chain-line line-a"></div>
-            <div class="spatial-chain-node node-b">SUNBURST</div>
-            <div class="spatial-chain-line line-b"></div>
-            <div class="spatial-chain-node node-c">BUILD</div>
-            <div class="spatial-chain-line line-c"></div>
-            <div class="spatial-chain-node node-d">TARGETS</div>
-          </div>
-        </div>
-        <div class="exhibit-meta-panel">
-          <div class="exhibit-year-mark">2020</div>
-          <h3 class="exhibit-name">SOLARWINDS (SUNBURST)</h3>
-          <p class="exhibit-desc">Silent supply-chain backdoor compromising 18,000 corporate & government networks.</p>
-          <div class="exhibit-fact-tag">18,000 ORGANIZATIONS // 9 MONTH SILENCE // GOVT INTEL</div>
-        </div>
-      </div>
-
-      <!-- EXHIBIT 07: ANONYMOUS PROTOCOL (The Handoff)
-      <div class="spatial-exhibit spatial-exhibit--handoff" data-year="PRESENT" data-exhibit="handoff"
-        id="exhibit-handoff">
-        <div class="exhibit-spatial-visual">
-          <div class="handoff-portal-container">
-            <div class="portal-ring"></div>
-            <div class="portal-core"></div>
-          </div>
-        </div>
-        <div class="exhibit-meta-panel">
-          <div class="exhibit-year-mark year-mark--accent">PRESENT</div>
-          <h3 class="exhibit-name exhibit-name--accent">ANONYMOUS PROTOCOL</h3>
-          <p class="exhibit-desc">The history is still being written. Explore the active HQ sector decks below.</p>
-          <div class="exhibit-fact-tag fact-tag--accent">CLEARANCE VERIFIED // SECURE LINK ACTIVE</div>
-        </div>
-      </div> -->
-
-    </div>
-  </section>
-  <!-- Contrast separator between archive and footer -->
+  <!-- Contrast Separator -->
   <div class="footer-separator" aria-hidden="true"></div>
 
-  <!-- ═══════════════════════════════════════════
-       FOOTER
-       ═══════════════════════════════════════════ -->
+  <!-- Site Footer -->
   <footer id="site-footer">
     <div class="footer-parallax-bg" aria-hidden="true"></div>
 
     <div class="footer-inner">
-
       <!-- Brand + Tagline -->
       <div class="footer-brand footer-lift" data-lift-delay="0">
-        <img src="logo.png" alt="Anonymous Logo" class="footer-logo">
+        <img src="logo.png" alt="ANONYMOUS Logo" class="footer-logo-clean">
         <div class="footer-brand-text">
           <span class="footer-wordmark">ANONYMOUS</span>
           <span class="footer-tagline">Cybersecurity Club — Defending the Digital Frontier</span>
@@ -378,44 +188,40 @@
 
       <!-- Main Grid: Links + Social -->
       <div class="footer-grid">
-
-        <!-- Quick Links Column -->
         <div class="footer-col footer-lift" data-lift-delay="100">
           <span class="footer-col-title">NAVIGATE</span>
           <nav class="footer-col-links" aria-label="Footer navigation">
-            <a href="command.html" class="footer-link">Command Center</a>
-            <a href="operations.html" class="footer-link">Operations</a>
-            <a href="intelligence.html" class="footer-link">Intelligence</a>
-            <a href="agents.html" class="footer-link">Agents</a>
-            <a href="vault.html" class="footer-link">Vault</a>
+            <a href="https://anonymous-v2-iota.vercel.app/command.html" class="footer-link">Command Center</a>
+            <a href="https://anonymous-v2-iota.vercel.app/operations.html" class="footer-link">Operations</a>
+            <a href="https://anonymous-v2-iota.vercel.app/intelligence.html" class="footer-link">Intelligence</a>
+            <a href="index.html" class="footer-link active">Agents</a>
+            <a href="https://anonymous-v2-iota.vercel.app/vault.html" class="footer-link">Vault</a>
           </nav>
         </div>
 
-        <!-- Resources Column -->
         <div class="footer-col footer-lift" data-lift-delay="180">
           <span class="footer-col-title">RESOURCES</span>
           <nav class="footer-col-links">
-            <a href="forensics.html" class="footer-link">Forensics Lab</a>
+            <a href="https://anonymous-v2-iota.vercel.app/forensics.html" class="footer-link">Forensics Lab</a>
             <a href="#" class="footer-link">CTF Challenges</a>
             <a href="#" class="footer-link">Blog &amp; Writeups</a>
             <a href="#" class="footer-link">Join Us</a>
           </nav>
         </div>
 
-        <!-- Connect Column with Social Icons -->
         <div class="footer-col footer-lift" data-lift-delay="260">
           <span class="footer-col-title">CONNECT</span>
           <div class="footer-socials">
-            <a href="#" class="footer-social footer-lift" data-lift-delay="300" aria-label="Instagram" target="_blank" rel="noopener">
+            <a href="#" class="footer-social" aria-label="Instagram" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
             </a>
-            <a href="#" class="footer-social footer-lift" data-lift-delay="360" aria-label="LinkedIn" target="_blank" rel="noopener">
+            <a href="#" class="footer-social" aria-label="LinkedIn" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             </a>
-            <a href="#" class="footer-social footer-lift" data-lift-delay="420" aria-label="GitHub" target="_blank" rel="noopener">
+            <a href="#" class="footer-social" aria-label="GitHub" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
             </a>
-            <a href="#" class="footer-social footer-lift" data-lift-delay="480" aria-label="X / Twitter" target="_blank" rel="noopener">
+            <a href="#" class="footer-social" aria-label="X / Twitter" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
             </a>
           </div>
@@ -423,7 +229,7 @@
       </div>
 
       <!-- Bottom Legal -->
-      <div class="footer-bottom footer-lift" data-lift-delay="450">
+      <div class="footer-bottom">
         <span class="footer-legal">© 2025 ANONYMOUS CYBER CLUB</span>
         <span class="footer-dot" aria-hidden="true">·</span>
         <span class="footer-legal">ALL RIGHTS RESERVED</span>
@@ -434,26 +240,15 @@
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <!-- Glassmorphism Terminal UI -->
-  <button id="terminal-toggle-btn" aria-label="Open Terminal">
+  <!-- Terminal Toggle & Panel -->
+  <button id="terminal-toggle-btn" class="visible" aria-label="Open Terminal">
     <svg viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Outer Glass / Dark Panel Base -->
       <rect width="64" height="48" rx="8" fill="#0d0e15" stroke="rgba(255, 255, 255, 0.18)" stroke-width="1.5" />
-      
-      <!-- Top Window Header Line -->
       <line x1="0" y1="14" x2="64" y2="14" stroke="rgba(255, 255, 255, 0.1)" stroke-width="1" />
-      
-      <!-- Window Control Dots (Sleek Gray Palette) -->
       <circle cx="10" cy="7.5" r="2.2" fill="#475569" />
       <circle cx="17" cy="7.5" r="2.2" fill="#64748b" />
       <circle cx="24" cy="7.5" r="2.2" fill="#94a3b8" />
-      
-      <!-- Precise Sharp Terminal Chevron ( > ) -->
       <path d="M 15 21 L 24 28 L 15 35" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-      
-      <!-- Terminal Block Cursor ( _ ) -->
       <rect x="29" y="33.5" width="15" height="2.8" rx="1" fill="#cbd5e1" />
     </svg>
   </button>
@@ -461,7 +256,7 @@
   <div id="glass-terminal-panel" class="hidden">
     <div class="terminal-header">
       <div class="terminal-dots">
-        <span class="dot close"></span>
+        <span class="dot close" id="term-close"></span>
         <span class="dot min"></span>
         <span class="dot max"></span>
       </div>
@@ -469,7 +264,7 @@
     </div>
     <div class="terminal-body" id="terminal-body">
       <div class="terminal-output" id="terminal-output">
-        <div class="sys-msg">Initializing Anonymous_OS...</div>
+        <div class="sys-msg">Initializing Anonymous_OS Agents Directory...</div>
         <div class="sys-msg">Connection established. Type 'help' for commands.</div>
       </div>
       <div class="terminal-input-row">
@@ -479,6 +274,11 @@
     </div>
   </div>
 
+  <!-- External Libraries: GSAP 3.12.5 & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Application Script -->
   <script src="app.js" defer></script>
 </body>
 
