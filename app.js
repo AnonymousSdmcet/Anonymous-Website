@@ -825,4 +825,53 @@
     }
   });
 
+  /* ── 8. DYNAMIC TYPEWRITER EFFECT ── */
+  const typeTarget = document.querySelector('.type-effect');
+  if (typeTarget) {
+    const phrases = [
+      "Hack. Secure. Code.",
+      "Defend the Network.",
+      "Red Team. Blue Team.",
+      "Explore the Unknown.",
+      "We are Anonymous."
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typeDelay = 100;
+
+    function typeWriter() {
+      const currentPhrase = phrases[phraseIndex];
+      
+      if (isDeleting) {
+        typeTarget.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+        typeDelay = 50; // Faster when deleting
+      } else {
+        typeTarget.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+        typeDelay = 120; // Normal typing speed
+      }
+
+      // If word is completely typed
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        isDeleting = true;
+        typeDelay = 2000; // Pause at the end of the word
+      } 
+      // If word is completely deleted
+      else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typeDelay = 500; // Pause before typing next word
+      }
+
+      // Randomize typing speed slightly for realism
+      const randomJitter = Math.random() * 50 - 25;
+      setTimeout(typeWriter, typeDelay + (isDeleting ? 0 : randomJitter));
+    }
+
+    // Start after a slight delay
+    setTimeout(typeWriter, 1500);
+  }
+
 })();
