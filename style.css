@@ -2220,8 +2220,10 @@ body.nuke-alert::after {
   }
 
   .card-text-col h3 {
-    font-size: 1.8rem !important;
+    font-size: clamp(1.2rem, 6vw, 1.6rem) !important;
     text-align: center;
+    white-space: nowrap !important;
+    letter-spacing: -0.5px !important;
   }
 
   .card-text-col p {
