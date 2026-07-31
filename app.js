@@ -126,19 +126,25 @@
     window.ambientCamera = camera;
   }
 
-  // ── 0. DORMANT SCREEN LOADER ──
-  const dormantScreen = document.getElementById('dormant-screen');
-  if (dormantScreen) {
-    const dismissLoader = () => dormantScreen.classList.add('fade-out');
-    // Click to skip early
-    dormantScreen.addEventListener('click', dismissLoader);
-    // Auto-dismiss after 7 seconds so the shine is fully visible
-    setTimeout(dismissLoader, 7000);
+  /* ── MOBILE NAV SCROLL TRANSPARENCY ── */
+  const nav = document.getElementById('main-nav');
+  if (nav) {
+    window.addEventListener('scroll', () => {
+      if (window.innerWidth <= 768) {
+        if (window.scrollY > 50) {
+          nav.classList.add('nav-scrolled-mobile');
+        } else {
+          nav.classList.remove('nav-scrolled-mobile');
+        }
+      } else {
+        nav.classList.remove('nav-scrolled-mobile');
+      }
+    });
   }
 
   /* ── 3. GSAP PINNED CARD STACK (Cards swap in place on scroll) ── */
-  if (window.gsap && window.ScrollTrigger && window.TextPlugin) {
-    gsap.registerPlugin(ScrollTrigger, TextPlugin);
+  if (window.gsap && window.ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
     const isMobile = window.innerWidth <= 768;
     const container = document.querySelector('.sticky-cards-container');
     const viewport = document.querySelector('.sticky-cards-viewport');
@@ -150,86 +156,120 @@
       // Set perspective on viewport for 3D flip
       gsap.set(viewport, { perspective: 1000 });
 
-      // Set first card visible
-      gsap.set(cards[0], { opacity: 1, visibility: 'visible', pointerEvents: 'auto', rotationY: 0, x: 0, z: 0 });
-      // Set all other cards hidden and flipped
-      for (let i = 1; i < totalCards; i++) {
-        gsap.set(cards[i], { opacity: 0, visibility: 'hidden', pointerEvents: 'none', rotationY: 45, x: 300, z: -300 });
-      }
+      // Deep cyber-themed dark gradients with high-contrast neon accents
+      const themes = [
+        { bg: 'linear-gradient(145deg, rgba(15, 23, 42, 0.4) 0%, rgba(2, 6, 23, 0.7) 100%)', text: '#ffffff', accent: '#3b82f6', border: 'rgba(59, 130, 246, 0.3)' }, // Blue
+        { bg: 'linear-gradient(145deg, rgba(30, 17, 26, 0.4) 0%, rgba(5, 2, 4, 0.7) 100%)', text: '#ffffff', accent: '#e11d48', border: 'rgba(225, 29, 72, 0.3)' }, // Red
+        { bg: 'linear-gradient(145deg, rgba(2, 44, 34, 0.4) 0%, rgba(2, 6, 23, 0.7) 100%)', text: '#ffffff', accent: '#10b981', border: 'rgba(16, 185, 129, 0.3)' }, // Green
+        { bg: 'linear-gradient(145deg, rgba(23, 16, 38, 0.4) 0%, rgba(5, 2, 10, 0.7) 100%)', text: '#ffffff', accent: '#d946ef', border: 'rgba(217, 70, 239, 0.3)' }, // Purple
+        { bg: 'linear-gradient(145deg, rgba(9, 19, 38, 0.4) 0%, rgba(2, 6, 23, 0.7) 100%)', text: '#ffffff', accent: '#0ea5e9', border: 'rgba(14, 165, 233, 0.3)' }  // Cyan
+      ];
 
-      // Build master timeline
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: container,
-          start: 'top top',
-          end: () => '+=' + (totalCards * 60 + 20) + '%',
-          pin: viewport,
-          scrub: 0.8,
-          anticipatePin: 1
+      cards.forEach((card, i) => {
+        const theme = themes[i % themes.length];
+        
+        // Inject CSS variables for the card's contents
+        card.style.setProperty('--card-text', theme.text);
+        card.style.setProperty('--card-accent', theme.accent);
+        
+        const panel = card.querySelector('.card-panel--content');
+        if (panel) {
+          panel.style.background = theme.bg;
+          panel.style.transition = 'background 0.5s ease';
         }
       });
+      let mm = gsap.matchMedia();
 
-      // Init first card
-      tl.to({}, { 
-        duration: 0.1,
-        onStart: () => {
-          cards[0].classList.add('is-active');
-          cards[0].style.pointerEvents = 'auto';
+      mm.add("(min-width: 769px)", () => {
+        // Set first card visible
+        gsap.set(cards[0], { opacity: 1, visibility: 'visible', pointerEvents: 'auto', zIndex: 1, y: '0%', scale: 1, filter: 'blur(0px)', clipPath: 'inset(0 0% 0 0 round 32px)' });
+        // Set all other cards hidden and ready to reveal from the left
+        for (let i = 1; i < totalCards; i++) {
+          gsap.set(cards[i], { opacity: 1, visibility: 'hidden', pointerEvents: 'none', zIndex: i + 1, y: '0%', scale: 1, filter: 'blur(0px)', clipPath: 'inset(0 100% 0 0 round 32px)' });
         }
-      });
-      tl.to({}, { duration: 0.3 }); // Initial pause
 
-      // For each transition: flip out current, flip in next
-      for (let i = 0; i < totalCards - 1; i++) {
-        const currentCard = cards[i];
-        const nextCard = cards[i + 1];
-
-        // Phase 1: Current card physically slides left and flips backwards
-        tl.to(currentCard, {
-          opacity: 0,
-          x: -300,
-          z: -300,
-          rotationY: -45,
-          scale: 0.9,
-          duration: 0.5,
-          ease: 'power3.inOut',
-          onStart: () => {
-            currentCard.classList.remove('is-active');
-            currentCard.style.pointerEvents = 'none';
+        // Build master timeline
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: container,
+            start: 'top top',
+            end: () => '+=' + (totalCards * 60 + 20) + '%',
+            pin: viewport,
+            scrub: 1,
+            anticipatePin: 1
           }
         });
 
-        // Phase 2: Next card enters dynamically from the right
-        tl.fromTo(nextCard, 
-          { opacity: 0, visibility: 'hidden', x: 300, z: -300, rotationY: 45, scale: 0.9 },
-          {
-            opacity: 1,
-            visibility: 'visible',
-            x: 0,
-            z: 0,
-            rotationY: 0,
-            scale: 1,
-            duration: 0.6,
-            ease: 'back.out(1.4)',
-            onStart: () => {
-              nextCard.classList.add('is-active');
-              nextCard.style.pointerEvents = 'auto';
-            }
+        // Init first card
+        tl.to({}, { 
+          duration: 0.1,
+          onStart: () => {
+            cards[0].classList.add('is-active');
+            cards[0].style.pointerEvents = 'auto';
           }
-        );
+        });
+        tl.to({}, { duration: 0.3 }); // Initial pause
 
-        // Small pause between card transitions
-        tl.to({}, { duration: 0.3 });
-      }
+        // For each transition: wipe in next card from the left
+        for (let i = 0; i < totalCards - 1; i++) {
+          const currentCard = cards[i];
+          const nextCard = cards[i + 1];
 
-      // Sync background camera dive with the cards timeline
-      if (window.ambientCamera) {
-        tl.to(window.ambientCamera.position, {
-          z: -1000,
-          ease: "power1.inOut",
-          duration: tl.duration()
-        }, 0);
-      }
+          // Phase 1: Current card fades out to prevent overlapping with transparent new card
+          tl.to(currentCard, {
+            opacity: 0,
+            filter: 'blur(10px)',
+            duration: 1,
+            ease: 'power2.inOut',
+            onStart: () => {
+              currentCard.classList.remove('is-active');
+              currentCard.style.pointerEvents = 'none';
+            }
+          });
+
+          // Phase 2: Next card wipes in from the left side
+          tl.fromTo(nextCard, 
+            { visibility: 'hidden', clipPath: 'inset(0 100% 0 0 round 32px)' },
+            {
+              visibility: 'visible',
+              clipPath: 'inset(0 0% 0 0 round 32px)',
+              duration: 1,
+              ease: 'power3.inOut',
+              onStart: () => {
+                nextCard.classList.add('is-active');
+                nextCard.style.pointerEvents = 'auto';
+              }
+            },
+            "<" // Start at the same time
+          );
+
+          // Subtle slide on the massive SVG icon to give the wipe some depth
+          tl.fromTo(nextCard.querySelector('.cyber-icon'), 
+            { x: -50, opacity: 0 }, 
+            { x: 0, opacity: 0.15, duration: 1, ease: "power2.out" },
+            "<0.1"
+          );
+
+          // Stagger in the text content from the left to match the wipe direction
+          tl.fromTo(nextCard.querySelectorAll('.card-text-col > *'), 
+            { x: -30, opacity: 0 }, 
+            { x: 0, opacity: 1, duration: 0.6, stagger: 0.1, ease: "power2.out" },
+            "<0.2"
+          );
+
+          // Small pause between card transitions
+          tl.to({}, { duration: 0.2 });
+        }
+
+        // Sync background camera dive with the cards timeline
+        if (window.ambientCamera) {
+          tl.to(window.ambientCamera.position, {
+            z: -1000,
+            ease: "power1.inOut",
+            duration: tl.duration()
+          }, 0);
+        }
+      });
     }
 
     // Footer lift animations
@@ -259,7 +299,7 @@
     const progressBar = document.getElementById('scroll-progress-bar');
     if (progressBar) {
       gsap.to(progressBar, {
-        width: "100%",
+        scaleX: 1,
         ease: "none",
         scrollTrigger: {
           trigger: document.body,
@@ -269,33 +309,6 @@
         }
       });
     }
-  }
-
-  /* ── 4. AUDIO TOGGLE ── */
-  const audioBtn = document.getElementById('audio-toggle');
-  const audioLabel = document.getElementById('audio-label');
-  let audioOn = false;
-
-  if (audioBtn) {
-    let bgMusic = null;
-    audioBtn.addEventListener('click', () => {
-      audioOn = !audioOn;
-      audioLabel.textContent = audioOn ? 'SOUND: ON' : 'SOUND: OFF';
-      
-      if (!bgMusic) {
-        bgMusic = new Audio('https://cdn.pixabay.com/download/audio/2022/11/22/audio_febc508520.mp3?filename=dark-ambient-128522.mp3');
-        bgMusic.loop = true;
-        bgMusic.volume = 0.1;
-      }
-
-      if (audioOn) {
-        audioBtn.querySelector('.audio-wave').classList.add('audio-active');
-        bgMusic.play().catch(e => console.log('Audio play blocked', e));
-      } else {
-        audioBtn.querySelector('.audio-wave').classList.remove('audio-active');
-        bgMusic.pause();
-      }
-    });
   }
 
   /* ── 5. GLASSMORPHISM TERMINAL (Enhanced from Anonymous OS) ── */
@@ -810,39 +823,6 @@
       input.disabled = false;
       input.focus();
     }
-  });
-
-  /* ── 6. HACKER TEXT SCRAMBLE EFFECT ── */
-  const scrambleLetters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
-  const scrambleElements = document.querySelectorAll('.scramble-effect');
-  
-  const triggerScramble = (el) => {
-    let iterations = 0;
-    const originalText = el.dataset.text;
-    clearInterval(el.scrambleInterval);
-    
-    el.scrambleInterval = setInterval(() => {
-      el.innerText = originalText.split("")
-        .map((letter, index) => {
-          if(index < iterations || letter === " ") {
-            return originalText[index];
-          }
-          return scrambleLetters[Math.floor(Math.random() * 42)];
-        })
-        .join("");
-      
-      if(iterations >= originalText.length){ 
-        clearInterval(el.scrambleInterval);
-      }
-      iterations += 1 / 3;
-    }, 30);
-  };
-
-  scrambleElements.forEach(el => {
-    // Run once on load after the loading screen
-    setTimeout(() => triggerScramble(el), 7500);
-    // Run on hover
-    el.addEventListener('mouseover', () => triggerScramble(el));
   });
 
 })();
