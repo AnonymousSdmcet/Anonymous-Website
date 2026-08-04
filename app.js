@@ -323,6 +323,10 @@ document.body.appendChild(detailOverlay);
 // Close sector
 function closeActiveRoom() {
   if (!state.activeRoom) return;
+  if (state.activeRoom === 'agents') {
+    window.dispatchEvent(new Event('closeAgentsOverlay'));
+    return;
+  }
 
   playClickSound(300, 0.08, 0.08);
   state.activeRoom = null;
@@ -358,11 +362,17 @@ document.querySelectorAll('.nav-node').forEach(node => {
 
     // Zoom into node coordinate — camera flies TOWARD the node
     const targetNode = nodes[roomKey];
+    if (this.id === 'node-agents') {
+      const zoomScale = 1.35;
+      state.zoom.targetScale = zoomScale;
+      state.zoom.targetX = (width * 0.28) - (targetNode.x * zoomScale);
+      state.zoom.targetY = (height * 0.50) - (targetNode.y * zoomScale);
+      // agents-inline.js handles the agents overlay from here
+      return;
+    }
+
     const zoomScale = 1.8;
     state.zoom.targetScale = zoomScale;
-    // Offset: push the canvas so the node's position stays roughly where it is on screen
-    // Formula: translate = nodeScreenPos - (nodeWorldPos * scale)
-    // This keeps the node at its screen position while zooming in around it
     state.zoom.targetX = targetNode.x - (targetNode.x * zoomScale);
     state.zoom.targetY = targetNode.y - (targetNode.y * zoomScale);
 
@@ -394,6 +404,16 @@ document.querySelectorAll('.nav-node').forEach(node => {
       lastHoverSoundTime = now;
     }
   });
+});
+
+window.addEventListener('agentsOverlayClosed', () => {
+  // Zoom out
+  if (typeof state !== 'undefined' && state.zoom) {
+    state.zoom.targetScale = 1;
+    state.zoom.targetX = 0;
+    state.zoom.targetY = 0;
+    state.activeRoom = null;
+  }
 });
 
 // -------------------------------------------------------------
@@ -723,6 +743,8 @@ function drawGrid() {
 }
 
 function drawNetworkLines() {
+  if (state.activeRoom === 'agents') return; // Hide background network lines when agents overlay is open
+
   ctx.save();
   ctx.translate(state.zoom.x, state.zoom.y);
   ctx.scale(state.zoom.scale, state.zoom.scale);
@@ -815,6 +837,26 @@ function drawNodes() {
   for (const [key, node] of Object.entries(nodes)) {
     if (node.state === 'dormant') continue;
 
+    // Reposition matching HTML absolute element overlay
+    if (node.el) {
+      // Target position under zoom & translation camera matrices
+      const targetScreenX = node.x * state.zoom.scale + state.zoom.x;
+      const targetScreenY = node.y * state.zoom.scale + state.zoom.y;
+      node.el.style.left = `${targetScreenX}px`;
+      node.el.style.top = `${targetScreenY}px`;
+
+      // Node visibility transition: hide all background HUD nodes when agents is active
+      if (node.state === 'active' && state.phase >= 4 && state.activeRoom !== 'agents') {
+        node.el.style.opacity = 1;
+        node.el.style.pointerEvents = 'auto';
+      } else {
+        node.el.style.opacity = 0;
+        node.el.style.pointerEvents = 'none';
+      }
+    }
+
+    if (state.activeRoom === 'agents') continue; // Skip drawing node circles on canvas when agents overlay is active
+
     // Draw connections pulses on active nodes
     if (node.state === 'active') {
       node.glow += 0.012;
@@ -834,24 +876,6 @@ function drawNodes() {
     ctx.beginPath();
     ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
     ctx.fill();
-
-    // Reposition matching HTML absolute element overlay
-    if (node.el) {
-      // Target position under zoom & translation camera matrices
-      const targetScreenX = node.x * state.zoom.scale + state.zoom.x;
-      const targetScreenY = node.y * state.zoom.scale + state.zoom.y;
-      node.el.style.left = `${targetScreenX}px`;
-      node.el.style.top = `${targetScreenY}px`;
-
-      // Node visibility transition
-      if (node.state === 'active' && state.phase >= 4) {
-        node.el.style.opacity = 1;
-        node.el.style.pointerEvents = 'auto';
-      } else {
-        node.el.style.opacity = 0;
-        node.el.style.pointerEvents = 'none';
-      }
-    }
   }
 
   ctx.restore();
@@ -3084,8 +3108,9 @@ document.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => window.location.href = 'intelligence.html', 500);
           break;
         case 'agents':
-          await printLine('Loading Agent Roster...', 'sys-msg');
-          setTimeout(() => window.location.href = 'agents.html', 500);
+          await printLine('Opening Member Roster overlay...', 'sys-msg');
+          const agentsNavBtn = document.getElementById('agents-trigger-nav');
+          if (agentsNavBtn) agentsNavBtn.click();
           break;
         case 'audio':
           const audioBtn = document.getElementById('audio-toggle');

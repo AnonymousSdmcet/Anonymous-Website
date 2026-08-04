@@ -12,6 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&family=Share+Tech+Mono&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="agents-inline.css">
 </head>
 
 <body>
@@ -33,7 +34,7 @@
 
     <!-- Left Navigation Pill Cluster (AGENTS, EVENTS, ABOUT) -->
     <div class="nav-pill-cluster nav-pill-cluster--left">
-      <a href="agents.html" class="nav-pill-btn" data-nav-index="0">
+      <a href="#" id="agents-trigger-nav" class="nav-pill-btn" data-nav-index="0">
         <svg class="pill-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
         <span class="pill-text">AGENTS</span>
       </a>
@@ -129,7 +130,7 @@
         </div>
       </a>
 
-      <a href="agents.html" class="nav-node" data-room="agents" id="node-agents" style="top: 76%; left: 12%;">
+      <a href="#" class="nav-node" data-room="agents" id="node-agents" style="top: 76%; left: 12%;">
         <div class="node-ring"></div>
         <span class="node-label">AGENTS</span>
         <div class="node-card">
@@ -386,7 +387,7 @@
             <a href="command.html" class="footer-link">Command Center</a>
             <a href="operations.html" class="footer-link">Operations</a>
             <a href="intelligence.html" class="footer-link">Intelligence</a>
-            <a href="agents.html" class="footer-link">Agents</a>
+            <a href="#" id="footer-agents-link" onclick="document.getElementById('agents-trigger-nav').click(); return false;" class="footer-link">Agents</a>
             <a href="vault.html" class="footer-link">Vault</a>
           </nav>
         </div>
@@ -479,7 +480,43 @@
     </div>
   </div>
 
+  <!-- ═══════════════════════════════════════════════════════════
+       AGENTS INLINE OVERLAY
+       ═══════════════════════════════════════════════════════════ -->
+  <div id="agents-overlay">
+    <div class="agents-fog"></div>
+    <button id="agents-close-btn" class="agents-close-btn" aria-label="Close Agents">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+      CLOSE
+    </button>
+    <canvas id="agents-network-canvas"></canvas>
+
+    <div id="agents-status-hud">
+      <div class="status-line">
+        <span class="status-dot"></span>
+        <span>SDMCET CYBER CLUB — <span class="agent-count-val">15</span> ACTIVE MEMBERS</span>
+      </div>
+    </div>
+
+    <div id="agents-hover-tooltip"></div>
+
+    <div id="agents-left-panel">
+      <div class="agents-panel-backdrop"></div>
+      <button id="agents-panel-close-btn" class="agents-panel-close" aria-label="Close Dossier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="agents-panel-body" class="agents-panel-content"></div>
+    </div>
+  </div>
+
   <script src="app.js" defer></script>
+  <script src="agents-inline.js" defer></script>
 </body>
 
 </html>
