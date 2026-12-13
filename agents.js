@@ -1,967 +1,1475 @@
-/* -------------------------------------------------------------
-   AGENTS PAGE — GALAXY NETWORK WEB ENGINE
-   Organic Constellation Web Visualization with 15 Agents,
-   Subtle Connection Lines, High-Aesthetic Nodes,
-   Overlap-Free Dynamic Layout, and Non-Blocking Side Dossier Card.
-   ------------------------------------------------------------- */
+/* ==========================================================================
+   ANONYMOUS — Team Directory at SDMCET
+   ========================================================================== */
 
 (function () {
   'use strict';
 
-  // ═══════════════════════════════════════════════════════════
-  //  15 AGENT ROSTER (No Nicknames / Codenames)
-  // ═══════════════════════════════════════════════════════════
-  const agents = [
-    {
-      id: 'rajkishori', name: 'Rajkishori',
-      branch: 'CSE', year: '4th Year', role: 'lead', reportsTo: null,
-      operation: 'Command & Control Division',
-      specialization: 'Strategic Operations & Leadership',
-      description: 'Supreme commander of Anonymous Cyber Club operations. Orchestrates division-wide initiatives, oversees agent deployment, and maintains operational integrity across all club units.',
-    },
-    {
-      id: 'akshil', name: 'Akshil Patel',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Offensive Security Unit',
-      specialization: 'Red Team Ops & Penetration Testing',
-      description: 'Leads offensive security operations and red team exercises. Specializes in vulnerability discovery, exploit analysis, and hardening club infrastructure against cyber threats.',
-    },
-    {
-      id: 'chaitanya', name: 'Chaitanya Bharadwaj',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Network Defense Unit',
-      specialization: 'Network Security & Firewall Architecture',
-      description: 'Architect of the club\'s network defense posture. Manages intrusion detection systems, traffic analysis, and implements layered defense protocols across all connected nodes.',
-    },
-    {
-      id: 'sumedh', name: 'Sumedh Ambedkar',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Cryptography Division',
-      specialization: 'Cryptanalysis & Key Management',
-      description: 'Head of cryptographic operations. Develops encryption protocols, manages secure key exchange systems, and conducts cryptanalysis workshops for club members.',
-    },
-    {
-      id: 'praveen', name: 'Praveen',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Digital Forensics Unit',
-      specialization: 'Incident Response & Memory Analysis',
-      description: 'Leads digital forensics and incident response operations. Expert in evidence acquisition, memory forensics, and reverse-engineering suspicious payloads.',
-    },
-    {
-      id: 'pragati', name: 'Pragati',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Security Awareness Unit',
-      specialization: 'OSINT & Social Engineering Defense',
-      description: 'Directs security awareness campaigns and OSINT operations. Trains agents to recognize social engineering vectors and conducts open-source intelligence research.',
-    },
-    {
-      id: 'divyansh', name: 'Divyansh',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Cloud Security Unit',
-      specialization: 'Cloud Infrastructure & DevSecOps',
-      description: 'Secures cloud infrastructure and implements DevSecOps pipelines. Audits container security, manages IAM policies, and ensures compliance across deployed services.',
-    },
-    {
-      id: 'ananya', name: 'Ananya',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Web Application Security Unit',
-      specialization: 'OWASP Vulnerability Audit',
-      description: 'Specializes in web application security, API security testing, and OWASP Top 10 mitigation strategies to ensure secure web services across all club platforms.',
-    },
-    {
-      id: 'satvik', name: 'Satvik Chincholi',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Systems Security Unit',
-      specialization: 'Kernel Security & Hardening',
-      description: 'Focuses on low-level systems security, operating system hardening, and memory protection mechanisms to safeguard core club server infrastructure.',
-    },
-    {
-      id: 'shree', name: 'Shree Kalburgi',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Security Engineering Unit',
-      specialization: 'Secure Software Architecture',
-      description: 'Drives secure coding standards and software architecture practices. Conducts code reviews and implements automated static and dynamic security testing tools.',
-    },
-    {
-      id: 'sujal', name: 'Sujal',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Exploit Development Unit',
-      specialization: 'Vulnerability Research',
-      description: 'Researches zero-day vulnerability classes, buffer overflows, and binary exploitation techniques to educate members on defensive patching strategies.',
-    },
-    {
-      id: 'swapnil', name: 'Swapnil Ganji',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Threat Intelligence Unit',
-      specialization: 'Threat Recon & Attack Surface Audit',
-      description: 'Monitors global threat feeds, maps attack surfaces, and provides actionable intelligence briefings to prepare operational teams for active defense scenarios.',
-    },
-    {
-      id: 'tejashwini', name: 'Tejashwini Kurkoti',
-      branch: 'CSE', year: '3rd Year', role: 'operations', reportsTo: 'rajkishori',
-      operation: 'Identity & Access Unit',
-      specialization: 'IAM & Authentication Security',
-      description: 'Manages identity governance, multi-factor authentication systems, and zero-trust access architecture to protect sensitive operational resources.',
-    },
-    {
-      id: 'harshit', name: 'Harshit Jadhav',
-      branch: 'ECE', year: '2nd Year', role: 'recruit', reportsTo: 'akshil',
-      operation: 'Offensive Security Unit',
-      specialization: 'Web Security & Bug Bounty',
-      description: 'Junior operative under Offensive Security. Focuses on web application vulnerability research, reconnaissance, and participating in CTF competitions.',
-    },
-    {
-      id: 'karthik', name: 'Karthik',
-      branch: 'CSE', year: '2nd Year', role: 'recruit', reportsTo: 'chaitanya',
-      operation: 'Network Defense Unit',
-      specialization: 'Packet Analysis & Monitoring',
-      description: 'Junior operative under Network Defense. Monitors network traffic patterns, assists with SIEM configuration, and supports incident triage during security events.',
-    },
-  ];
+  const hasGSAP = typeof window.gsap !== 'undefined';
+  const prefersReduced = Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
 
-  // Connections
-  const connections = [];
-  agents.forEach(a => {
-    if (a.reportsTo) {
-      connections.push({ from: a.reportsTo, to: a.id });
-    }
-  });
-
-  // ═══════════════════════════════════════════════════════════
-  //  CANVAS & RESPONSIVE LAYOUT SETUP
-  // ═══════════════════════════════════════════════════════════
-  const canvas = document.getElementById('network-canvas');
-  const ctx = canvas.getContext('2d');
-  let W, H, cx, cy, layoutPadTop, layoutPadBottom;
-  let dpr = window.devicePixelRatio || 1;
-
-  function resize() {
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = W * dpr;
-    canvas.height = H * dpr;
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    layoutPadTop = 135;
-    layoutPadBottom = 85;
-    cx = W / 2;
-    cy = layoutPadTop + (H - layoutPadTop - layoutPadBottom) / 2;
-    positionNodes();
+  /* =========================================================================
+     1. TACTILE WEB AUDIO FEEDBACK (DELEGATED TO AnonSound)
+     ========================================================================= */
+  const AudioFX = window.AnonSound || {
+    ctx: null,
+    enabled: localStorage.getItem('anon_sound_enabled') !== 'false',
+    init() {},
+    tick() {},
+    cardStep() {},
+    cardHover() {},
+    drawerOpen() {},
+    drawerClose() {},
+    keyClick() {},
+    onScroll() {},
+    setEnabled(v) {
+      this.enabled = Boolean(v);
+      localStorage.setItem('anon_sound_enabled', String(this.enabled));
+    },
+    bindGlobalInteractions() {}
+  };
+  if (typeof AudioFX.bindGlobalInteractions === 'function') {
+    AudioFX.bindGlobalInteractions();
   }
 
-  // ═══════════════════════════════════════════════════════════
-  //  NODE POSITIONING — GUARANTEED OVERLAP-FREE LAYOUT
-  // ═══════════════════════════════════════════════════════════
-  const nodeMap = {};
-  agents.forEach(a => {
-    nodeMap[a.id] = {
-      ...a,
-      x: 0, y: 0,
-      targetX: 0, targetY: 0,
-      radius: a.role === 'lead' ? 26 : a.role === 'operations' ? 18 : 14,
-      hovered: false,
-      selected: false,
-      entryProgress: 0,
-      pulsePhase: Math.random() * Math.PI * 2,
-    };
-  });
+  const audioToggleBtn = document.getElementById('audio-toggle');
+  const audioLabel = document.getElementById('audio-label');
+  function syncAudioToggleUI() {
+    if (!audioToggleBtn) return;
+    audioToggleBtn.classList.toggle('audio-active', AudioFX.enabled);
+    if (audioLabel) audioLabel.textContent = AudioFX.enabled ? 'Sound: On' : 'Sound: Off';
+  }
+  syncAudioToggleUI();
 
-  function positionNodes() {
-    const usableH = H - layoutPadTop - layoutPadBottom;
-
-    // Distribute Operations agents across 2 alternating rings
-    const innerRx = Math.min(W * 0.22, 220);
-    const innerRy = Math.min(usableH * 0.25, 170);
-
-    const outerRx = Math.min(W * 0.38, 420);
-    const outerRy = Math.min(usableH * 0.38, 280);
-
-    // Lead at center
-    nodeMap['rajkishori'].targetX = cx;
-    nodeMap['rajkishori'].targetY = cy;
-
-    // Inner Ring Ops (6 members)
-    const innerOps = ['akshil', 'chaitanya', 'sumedh', 'praveen', 'pragati', 'divyansh'];
-    innerOps.forEach((id, i) => {
-      const angle = (Math.PI * 2 * i) / innerOps.length - Math.PI / 2;
-      nodeMap[id].targetX = cx + Math.cos(angle) * innerRx;
-      nodeMap[id].targetY = cy + Math.sin(angle) * innerRy;
-    });
-
-    // Outer Ring Ops (6 members, offset by 30° so they alternate with inner ring)
-    const outerOps = ['ananya', 'satvik', 'shree', 'sujal', 'swapnil', 'tejashwini'];
-    outerOps.forEach((id, i) => {
-      const angle = (Math.PI * 2 * i) / outerOps.length - Math.PI / 2 + (Math.PI / 6);
-      nodeMap[id].targetX = cx + Math.cos(angle) * outerRx;
-      nodeMap[id].targetY = cy + Math.sin(angle) * outerRy;
-    });
-
-    // Recruits positioned outward from their unit lead
-    const harshitLead = nodeMap['akshil'];
-    if (harshitLead) {
-      nodeMap['harshit'].targetX = harshitLead.targetX - 90;
-      nodeMap['harshit'].targetY = harshitLead.targetY - 50;
-    }
-
-    const karthikLead = nodeMap['chaitanya'];
-    if (karthikLead) {
-      nodeMap['karthik'].targetX = karthikLead.targetX + 90;
-      nodeMap['karthik'].targetY = karthikLead.targetY - 50;
-    }
-
-    // Force-relaxation pass to guarantee minimum 125px separation between every pair of nodes
-    const MIN_DIST = 125;
-    for (let pass = 0; pass < 20; pass++) {
-      for (let i = 0; i < agents.length; i++) {
-        for (let j = i + 1; j < agents.length; j++) {
-          const n1 = nodeMap[agents[i].id];
-          const n2 = nodeMap[agents[j].id];
-          const dx = n2.targetX - n1.targetX;
-          const dy = n2.targetY - n1.targetY;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < MIN_DIST && dist > 0) {
-            const overlap = (MIN_DIST - dist) / 2;
-            const nx = dx / dist;
-            const ny = dy / dist;
-
-            if (agents[i].id !== 'rajkishori') {
-              n1.targetX -= nx * overlap;
-              n1.targetY -= ny * overlap;
-            }
-            if (agents[j].id !== 'rajkishori') {
-              n2.targetX += nx * overlap;
-              n2.targetY += ny * overlap;
-            }
-          }
-        }
-      }
-    }
-
-    // Clamp node targets to stay within viewport bounds with padding
-    agents.forEach(a => {
-      const n = nodeMap[a.id];
-      const minX = 70;
-      const maxX = W - 70;
-      const minY = layoutPadTop + 25;
-      const maxY = H - layoutPadBottom - 35;
-
-      if (n.targetX < minX) n.targetX = minX;
-      if (n.targetX > maxX) n.targetX = maxX;
-      if (n.targetY < minY) n.targetY = minY;
-      if (n.targetY > maxY) n.targetY = maxY;
-
-      if (n.x === 0 && n.y === 0) {
-        n.x = cx;
-        n.y = cy;
-      }
+  if (audioToggleBtn) {
+    audioToggleBtn.addEventListener('click', () => {
+      AudioFX.setEnabled(!AudioFX.enabled);
+      syncAudioToggleUI();
     });
   }
 
-  // ═══════════════════════════════════════════════════════════
-  //  ROLE COLORS
-  // ═══════════════════════════════════════════════════════════
-  const roleColors = {
-    lead:       { main: '#f43f5e', glow: 'rgba(244, 63, 94, 0.6)',  dim: 'rgba(244, 63, 94, 0.15)', ring: 'rgba(244, 63, 94, 0.85)' },
-    operations: { main: '#3b82f6', glow: 'rgba(59, 130, 246, 0.5)', dim: 'rgba(59, 130, 246, 0.14)', ring: 'rgba(59, 130, 246, 0.75)' },
-    recruit:    { main: '#06b6d4', glow: 'rgba(6, 182, 212, 0.5)',  dim: 'rgba(6, 182, 212, 0.14)', ring: 'rgba(6, 182, 212, 0.75)' },
+  /* =========================================================================
+     2. POINTER TRACKING (for 3D card tilt)
+     ========================================================================= */
+  const pointer = {
+    x: (window.innerWidth || 1280) * 0.5,
+    y: (window.innerHeight || 800) * 0.5
   };
 
-  // ═══════════════════════════════════════════════════════════
-  //  GALAXY STARFIELD BACKGROUND
-  // ═══════════════════════════════════════════════════════════
-  const stars = [];
-  const STAR_COUNT = 160;
-
-  function initGalaxyStars() {
-    stars.length = 0;
-    for (let i = 0; i < STAR_COUNT; i++) {
-      stars.push({
-        x: Math.random() * W,
-        y: Math.random() * H,
-        size: Math.random() * 1.5 + 0.3,
-        baseAlpha: Math.random() * 0.4 + 0.1,
-        twinkleSpeed: Math.random() * 0.002 + 0.0008,
-        vx: (Math.random() - 0.5) * 0.12,
-        vy: (Math.random() - 0.5) * 0.12,
-        phase: Math.random() * Math.PI * 2,
-        color: Math.random() < 0.25 ? '#60a5fa' : Math.random() < 0.1 ? '#c084fc' : '#ffffff'
-      });
+  /* =========================================================================
+     3. SDMCET TEAM MEMBERS
+     ========================================================================= */
+  const AGENTS = [
+    {
+      id: 'akshil',
+      code: 'Lead',
+      name: 'Akshil Patel',
+      role: 'Lead',
+      division: 'Offensive Strategy',
+      academic: '3rd Yr CSE',
+      clearance: 'Club Lead',
+      photo: 'Akshi.jpeg',
+      headTop: 0.1653,
+      reportsTo: null,
+      accent: '#f43f5e',
+      palette: ['#f43f5e', '#e11d48', '#3b82f6', '#fda4af'],
+      bio: 'Club Lead of Anonymous at SDMCET. Directs offensive security research, campus-wide CTF competitions, and red-team workshops across all tracks.',
+      telemetry: 'Focus: Offensive security, CTF architecture, and red-team labs'
+    },
+    {
+      id: 'rajkishori',
+      code: 'Core Team',
+      name: 'Rajkishori',
+      role: 'Operations',
+      division: 'Club Operations',
+      academic: '4th Yr CSE',
+      clearance: 'Core Member',
+      photo: 'rajkishori.jpeg',
+      headTop: 0.1195,
+      reportsTo: 'akshil',
+      accent: '#3b82f6',
+      palette: ['#3b82f6', '#1d4ed8', '#6366f1', '#93c5fd'],
+      bio: 'Oversees club coordination, event planning, and cybersecurity initiatives across departments at SDMCET.',
+      telemetry: 'Focus: Event coordination, workshops, and club governance'
+    },
+    {
+      id: 'chaitanya',
+      code: 'Core Team',
+      name: 'Chaitanya Bharadwaj',
+      role: 'Operations',
+      division: 'Network Defense',
+      academic: '3rd Yr CSE',
+      clearance: 'Core Member',
+      photo: 'chaitanya.jpeg',
+      headTop: 0.1832,
+      reportsTo: 'akshil',
+      accent: '#3b82f6',
+      palette: ['#2563eb', '#0284c7', '#1e40af', '#7dd3fc'],
+      bio: 'Designs network defense topologies, intrusion detection labs, and packet-analysis workshops for SDMCET members.',
+      telemetry: 'Focus: Network defense, intrusion detection, and Suricata labs'
+    },
+    {
+      id: 'sumedh',
+      code: 'Core Team',
+      name: 'Sumedh Ambedkar',
+      role: 'Operations',
+      division: 'Applied Cryptography',
+      academic: '3rd Yr CSE',
+      clearance: 'Core Member',
+      photo: 'Sumedh.jpeg',
+      headTop: 0.1802,
+      reportsTo: 'akshil',
+      accent: '#3b82f6',
+      palette: ['#3b82f6', '#4f46e5', '#0ea5e9', '#a5b4fc'],
+      bio: 'Designs asymmetric cipher challenges, protocol labs, and cryptographic reverse-engineering problems for club CTFs.',
+      telemetry: 'Focus: Cryptography, protocol analysis, and CTF challenge design'
+    },
+    {
+      id: 'praveen',
+      code: 'Core Team',
+      name: 'Praveen',
+      role: 'Operations',
+      division: 'Digital Forensics',
+      academic: '3rd Yr CSE',
+      clearance: 'Core Member',
+      photo: 'praveen.jpeg',
+      headTop: 0.0647,
+      reportsTo: 'akshil',
+      accent: '#3b82f6',
+      palette: ['#1d4ed8', '#0891b2', '#3b82f6', '#67e8f9'],
+      bio: 'Specializes in memory forensics, disk artifact recovery, and incident timeline reconstruction during blue-team drills.',
+      telemetry: 'Focus: Memory forensics, disk analysis, and incident response'
+    },
+    {
+      id: 'pragati',
+      code: 'Core Team',
+      name: 'Pragati',
+      role: 'Operations',
+      division: 'Security Awareness & OSINT',
+      academic: '3rd Yr CSE',
+      clearance: 'Core Member',
+      photo: 'pragati.jpeg',
+      headTop: 0.0622,
+      reportsTo: 'akshil',
+      accent: '#3b82f6',
+      palette: ['#3b82f6', '#7c3aed', '#2563eb', '#c4b5fd'],
+      bio: 'Leads open-source intelligence tracks, campus cyber-hygiene campaigns, and investigative OSINT manhunt events.',
+      telemetry: 'Focus: Open-source intelligence, digital footprinting, and awareness'
+    },
+    {
+      id: 'divyansh',
+      code: 'Core Team',
+      name: 'Divyansh',
+      role: 'Operations',
+      division: 'Cloud & Infrastructure',
+      academic: '3rd Yr CSE',
+      clearance: 'Core Member',
+      photo: 'divyansh.jpeg',
+      headTop: 0.0579,
+      reportsTo: 'akshil',
+      accent: '#3b82f6',
+      palette: ['#0284c7', '#3b82f6', '#1e3a8a', '#bae6fd'],
+      bio: 'Manages containerized CTF deployments, isolated challenge networks, and cloud security across club infrastructure.',
+      telemetry: 'Focus: Container security, CTF hosting, and cloud hardening'
+    },
+    {
+      id: 'satwick',
+      code: 'Core Team',
+      name: 'Satwick Chincholi',
+      role: 'Operations',
+      division: 'Web Application Security',
+      academic: '3rd Yr CSE',
+      clearance: 'Core Member',
+      photo: 'satwick.jpeg',
+      headTop: 0.0699,
+      reportsTo: 'akshil',
+      accent: '#3b82f6',
+      palette: ['#2563eb', '#4f46e5', '#06b6d4', '#93c5fd'],
+      bio: 'Audits modern web stacks for authentication bypasses, injection flaws, and logic bugs while building web exploitation labs.',
+      telemetry: 'Focus: Web exploitation, OWASP Top 10, and full-stack security'
+    },
+    {
+      id: 'shree',
+      code: 'Core Team',
+      name: 'Shree Kalburgi',
+      role: 'Operations',
+      division: 'Systems & Kernel Security',
+      academic: '3rd Yr CSE',
+      clearance: 'Core Member',
+      photo: 'shree.jpeg',
+      headTop: 0.0785,
+      reportsTo: 'akshil',
+      accent: '#3b82f6',
+      palette: ['#1e40af', '#3b82f6', '#0f766e', '#99f6e4'],
+      bio: 'Focuses on Linux internals, privilege escalation, syscall auditing, and Boot2Kali system hardening workshops.',
+      telemetry: 'Focus: Linux internals, privilege escalation, and Boot2Kali'
+    },
+    {
+      id: 'swapnil',
+      code: 'Core Team',
+      name: 'Swapnil Ganji',
+      role: 'Operations',
+      division: 'Exploit Development',
+      academic: '3rd Yr CSE',
+      clearance: 'Core Member',
+      photo: 'swapnil.jpeg',
+      headTop: 0.0870,
+      reportsTo: 'akshil',
+      accent: '#3b82f6',
+      palette: ['#3b82f6', '#6366f1', '#1d4ed8', '#a5b4fc'],
+      bio: 'Researches binary exploitation, memory corruption, and reverse engineering for advanced security sessions.',
+      telemetry: 'Focus: Binary exploitation, reverse engineering, and pwn labs'
+    },
+    {
+      id: 'harshit',
+      code: 'New Member',
+      name: 'Harshit Jadhav',
+      role: 'Recruit',
+      division: 'Recon & Enumeration',
+      academic: '2nd Yr ECE',
+      clearance: 'Member',
+      photo: 'harshit.jpeg',
+      headTop: 0.0822,
+      reportsTo: 'akshil',
+      accent: '#06b6d4',
+      palette: ['#06b6d4', '#0891b2', '#3b82f6', '#a5f3fc'],
+      bio: 'Member focusing on active enumeration, hardware-interface recon, and CTF challenge solving.',
+      telemetry: 'Focus: Recon, hardware basics, and CTF practice'
+    },
+    {
+      id: 'kartik',
+      code: 'New Member',
+      name: 'Kartik',
+      role: 'Recruit',
+      division: 'Network Defense',
+      academic: '2nd Yr CSE',
+      clearance: 'Member',
+      photo: 'kartik.jpeg',
+      headTop: 0.0903,
+      reportsTo: 'chaitanya',
+      accent: '#06b6d4',
+      palette: ['#0891b2', '#0284c7', '#06b6d4', '#bae6fd'],
+      bio: 'Member in the Network Defense track, assisting with traffic monitoring, firewall labs, and club events.',
+      telemetry: 'Focus: Traffic analysis, firewall rules, and defensive labs'
     }
-  }
-
-  function drawGalaxyStarfield(t) {
-    stars.forEach(s => {
-      s.x += s.vx;
-      s.y += s.vy;
-      if (s.x < 0) s.x = W;
-      if (s.x > W) s.x = 0;
-      if (s.y < 0) s.y = H;
-      if (s.y > H) s.y = 0;
-
-      const twinkle = 0.5 + 0.5 * Math.sin(t * s.twinkleSpeed + s.phase);
-      const alpha = s.baseAlpha * twinkle;
-
-      ctx.beginPath();
-      ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-      ctx.fillStyle = s.color;
-      ctx.globalAlpha = alpha;
-      ctx.fill();
-      ctx.globalAlpha = 1;
-
-      if (s.size > 1.2) {
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size * 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = s.color;
-        ctx.globalAlpha = alpha * 0.2;
-        ctx.fill();
-        ctx.globalAlpha = 1;
-      }
-    });
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  //  ANIMATED DATA FLOW PARTICLES
-  // ═══════════════════════════════════════════════════════════
-  const dataParticles = [];
-  const MAX_DATA_PARTICLES = 60;
-
-  function spawnDataParticle(fromId, toId, color, speed) {
-    if (dataParticles.length > MAX_DATA_PARTICLES) return;
-    dataParticles.push({
-      fromId, toId,
-      progress: 0,
-      speed: speed || (0.003 + Math.random() * 0.004),
-      color: color || 'rgba(59, 130, 246, 0.85)',
-      size: 1.6 + Math.random() * 1.2,
-      alive: true,
-    });
-  }
-
-  function updateDataParticles() {
-    for (let i = dataParticles.length - 1; i >= 0; i--) {
-      const dp = dataParticles[i];
-      dp.progress += dp.speed;
-      if (dp.progress >= 1) {
-        dp.alive = false;
-        dataParticles.splice(i, 1);
-      }
-    }
-  }
-
-  function drawDataParticles() {
-    dataParticles.forEach(dp => {
-      const from = nodeMap[dp.fromId];
-      const to = nodeMap[dp.toId];
-      if (!from || !to) return;
-      const x = from.x + (to.x - from.x) * dp.progress;
-      const y = from.y + (to.y - from.y) * dp.progress;
-      const alpha = dp.progress < 0.1 ? dp.progress / 0.1 : dp.progress > 0.9 ? (1 - dp.progress) / 0.1 : 1;
-
-      ctx.beginPath();
-      ctx.arc(x, y, dp.size, 0, Math.PI * 2);
-      ctx.fillStyle = dp.color.replace(/[\d.]+\)$/, (alpha * 0.95) + ')');
-      ctx.fill();
-
-      ctx.beginPath();
-      const trailProgress = Math.max(0, dp.progress - 0.07);
-      const tx = from.x + (to.x - from.x) * trailProgress;
-      const ty = from.y + (to.y - from.y) * trailProgress;
-      ctx.moveTo(tx, ty);
-      ctx.lineTo(x, y);
-      ctx.strokeStyle = dp.color.replace(/[\d.]+\)$/, (alpha * 0.4) + ')');
-      ctx.lineWidth = dp.size * 0.6;
-      ctx.stroke();
-    });
-  }
-
-  let lastSpawn = 0;
-  function autoSpawnParticles(t) {
-    if (t - lastSpawn > 350) {
-      lastSpawn = t;
-      const conn = connections[Math.floor(Math.random() * connections.length)];
-      const fromNode = nodeMap[conn.from];
-      const color = roleColors[fromNode.role].glow.replace('0.5', '0.85').replace('0.6', '0.85');
-      spawnDataParticle(conn.from, conn.to, color);
-    }
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  //  SELECTION & HIGHLIGHTING
-  // ═══════════════════════════════════════════════════════════
-  let selectedAgentId = null;
-  let highlightChain = new Set();
-  let highlightConnections = new Set();
-  let dimFactor = 1;
-  let targetDimFactor = 1;
-
-  function selectAgent(agentId) {
-    if (selectedAgentId === agentId) return;
-
-    selectedAgentId = agentId;
-    highlightChain.clear();
-    highlightConnections.clear();
-
-    const agent = nodeMap[agentId];
-    if (!agent) return;
-
-    if (agent.role === 'lead') {
-      agents.forEach(a => highlightChain.add(a.id));
-      connections.forEach(c => highlightConnections.add(c.from + '->' + c.to));
-    } else {
-      highlightChain.add(agentId);
-      let current = agent;
-      while (current.reportsTo) {
-        highlightChain.add(current.reportsTo);
-        highlightConnections.add(current.reportsTo + '->' + current.id);
-        current = nodeMap[current.reportsTo];
-      }
-      connections.forEach(c => {
-        if (c.from === agentId) {
-          highlightChain.add(c.to);
-          highlightConnections.add(c.from + '->' + c.to);
-        }
-      });
-    }
-
-    targetDimFactor = 0.15;
-
-    highlightConnections.forEach(key => {
-      const [from, to] = key.split('->');
-      const col = roleColors[nodeMap[from].role].main;
-      for (let i = 0; i < 4; i++) {
-        setTimeout(() => {
-          spawnDataParticle(from, to, `rgba(${hexToRgb(col)}, 0.9)`, 0.008 + Math.random() * 0.006);
-        }, i * 100);
-      }
-    });
-  }
-
-  function deselectAgent() {
-    selectedAgentId = null;
-    highlightChain.clear();
-    highlightConnections.clear();
-    targetDimFactor = 1;
-    closeSideDossierCard();
-  }
-
-  function hexToRgb(hex) {
-    const r = parseInt(hex.slice(1, 3), 16);
-    const g = parseInt(hex.slice(3, 5), 16);
-    const b = parseInt(hex.slice(5, 7), 16);
-    return `${r}, ${g}, ${b}`;
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  //  CANVAS DRAWING — VISIBLE CONNECTING LINES & SLEEK NODES
-  // ═══════════════════════════════════════════════════════════
-  function drawConnections(t) {
-    connections.forEach(conn => {
-      const from = nodeMap[conn.from];
-      const to = nodeMap[conn.to];
-      if (from.entryProgress < 0.2 || to.entryProgress < 0.2) return;
-
-      const connKey = conn.from + '->' + conn.to;
-      const isHighlighted = highlightConnections.has(connKey);
-      const isAnySelected = selectedAgentId !== null;
-
-      let alpha, lineWidth, color;
-
-      if (isAnySelected) {
-        if (isHighlighted) {
-          alpha = 0.88 + 0.12 * Math.sin(t * 0.003);
-          lineWidth = 2.2;
-          color = roleColors[from.role].main;
-        } else {
-          alpha = 0.04;
-          lineWidth = 0.5;
-          color = '#64748b';
-        }
-      } else {
-        // ALWAYS VISIBLE SUBTLE LINES CONNECTING EVERYONE
-        alpha = 0.22 + 0.04 * Math.sin(t * 0.001 + from.pulsePhase);
-        lineWidth = 1.0;
-        color = '#64748b';
-      }
-
-      ctx.beginPath();
-      ctx.moveTo(from.x, from.y);
-      ctx.lineTo(to.x, to.y);
-      ctx.strokeStyle = isHighlighted ? `rgba(${hexToRgb(color)}, ${alpha})` : `rgba(148, 163, 184, ${alpha})`;
-      ctx.lineWidth = lineWidth;
-      ctx.stroke();
-
-      if (isHighlighted) {
-        ctx.beginPath();
-        ctx.moveTo(from.x, from.y);
-        ctx.lineTo(to.x, to.y);
-        ctx.strokeStyle = `rgba(${hexToRgb(color)}, ${alpha * 0.35})`;
-        ctx.lineWidth = lineWidth + 5;
-        ctx.stroke();
-      }
-
-      // Small anchor dots at endpoints
-      ctx.beginPath();
-      ctx.arc(from.x, from.y, 2, 0, Math.PI * 2);
-      ctx.fillStyle = isHighlighted ? color : 'rgba(148, 163, 184, 0.4)';
-      ctx.fill();
-    });
-  }
-
-  function drawNode(node, t) {
-    if (node.entryProgress < 0.01) return;
-
-    const isAnySelected = selectedAgentId !== null;
-    const isInChain = highlightChain.has(node.id);
-    const isSelected = selectedAgentId === node.id;
-    const colors = roleColors[node.role];
-
-    let nodeAlpha = node.entryProgress;
-    if (isAnySelected && !isInChain) {
-      nodeAlpha *= dimFactor;
-    }
-
-    const baseRadius = node.radius * node.entryProgress;
-    const hoverScale = node.hovered ? 1.2 : 1;
-    const selectScale = isSelected ? 1.3 : 1;
-    const pulseScale = 1 + 0.02 * Math.sin(t * 0.002 + node.pulsePhase);
-    const r = baseRadius * hoverScale * selectScale * pulseScale;
-
-    // Glowing aura halo
-    if (isSelected || node.hovered) {
-      const grad = ctx.createRadialGradient(node.x, node.y, r, node.x, node.y, r * 2.5);
-      grad.addColorStop(0, colors.glow.replace(/[\d.]+\)$/, (0.45 * nodeAlpha) + ')'));
-      grad.addColorStop(1, 'transparent');
-      ctx.beginPath();
-      ctx.arc(node.x, node.y, r * 2.5, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
-    }
-
-    // Node body glass core
-    const bgGrad = ctx.createRadialGradient(node.x - r * 0.2, node.y - r * 0.2, 0, node.x, node.y, r);
-    bgGrad.addColorStop(0, `rgba(18, 26, 46, ${0.95 * nodeAlpha})`);
-    bgGrad.addColorStop(0.7, `rgba(8, 12, 22, ${0.98 * nodeAlpha})`);
-    bgGrad.addColorStop(1, colors.dim.replace(/[\d.]+\)$/, (0.4 * nodeAlpha) + ')'));
-    ctx.beginPath();
-    ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
-    ctx.fillStyle = bgGrad;
-    ctx.fill();
-
-    // Sleek border ring
-    const ringPulse = isSelected ? (0.9 + 0.1 * Math.sin(t * 0.004)) : (node.hovered ? 0.95 : 0.7);
-    ctx.beginPath();
-    ctx.arc(node.x, node.y, r, 0, Math.PI * 2);
-    ctx.strokeStyle = colors.ring.replace(/[\d.]+\)$/, (ringPulse * nodeAlpha) + ')');
-    ctx.lineWidth = isSelected ? 2.5 : (node.hovered ? 1.8 : 1.2);
-    ctx.stroke();
-
-    // Status dot
-    const statusAngle = -Math.PI / 4;
-    const statusX = node.x + Math.cos(statusAngle) * (r * 0.85);
-    const statusY = node.y + Math.sin(statusAngle) * (r * 0.85);
-    ctx.beginPath();
-    ctx.arc(statusX, statusY, Math.max(2.5, r * 0.14), 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(${hexToRgb(colors.main)}, ${nodeAlpha * 0.95})`;
-    ctx.fill();
-
-    // Initials inside circle
-    const initials = getInitials(node.name);
-    ctx.font = `${node.role === 'lead' ? 600 : 500} ${r * 0.52}px 'Plus Jakarta Sans', sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = `rgba(${hexToRgb(colors.main)}, ${nodeAlpha * (isInChain || !isAnySelected ? 0.95 : 0.4)})`;
-    ctx.fillText(initials, node.x, node.y);
-
-    // Name label below node
-    ctx.font = `500 ${Math.max(9, r * 0.42)}px 'Plus Jakarta Sans', sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    ctx.fillStyle = `rgba(248, 250, 252, ${nodeAlpha * 0.9 * (isInChain || !isAnySelected ? 1 : 0.25)})`;
-    ctx.fillText(node.name, node.x, node.y + r + 6);
-
-    // Role badge below name (LEAD / OPERATIONS / RECRUIT - NO NICKNAMES)
-    const roleTag = node.role.toUpperCase();
-    ctx.font = `700 ${Math.max(7, r * 0.3)}px 'Share Tech Mono', monospace`;
-    ctx.fillStyle = `rgba(${hexToRgb(colors.main)}, ${nodeAlpha * 0.7 * (isInChain || !isAnySelected ? 1 : 0.2)})`;
-    ctx.fillText(roleTag, node.x, node.y + r + 20);
-  }
-
-  function getInitials(name) {
-    return name.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  //  MOUSE INTERACTION & NON-BLOCKING CANVAS CLICKS
-  // ═══════════════════════════════════════════════════════════
-  let mouseX = 0, mouseY = 0;
-  let hoveredAgent = null;
-  const infoPanel = document.getElementById('agent-info-panel');
-  const sideCard = document.getElementById('side-dossier-card');
-  const sideCardBody = document.getElementById('side-card-body');
-  const sideCardCloseBtn = document.getElementById('side-card-close-btn');
-  let sideCardOpen = false;
-
-  canvas.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    checkHover();
-  });
-
-  canvas.addEventListener('click', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-    const clicked = getNodeUnderMouse();
-    if (clicked) {
-      selectAgent(clicked.id);
-      openSideDossierCard(clicked);
-    } else {
-      deselectAgent();
-    }
-  });
-
-  canvas.addEventListener('touchstart', (e) => {
-    const touch = e.touches[0];
-    mouseX = touch.clientX;
-    mouseY = touch.clientY;
-    const clicked = getNodeUnderMouse();
-    if (clicked) {
-      selectAgent(clicked.id);
-      openSideDossierCard(clicked);
-    } else {
-      deselectAgent();
-    }
-  });
-
-  function getNodeUnderMouse() {
-    let closest = null;
-    let closestDist = Infinity;
-    agents.forEach(a => {
-      const n = nodeMap[a.id];
-      const dx = n.x - mouseX;
-      const dy = n.y - mouseY;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < n.radius * 1.8 && dist < closestDist) {
-        closest = n;
-        closestDist = dist;
-      }
-    });
-    return closest;
-  }
-
-  function checkHover() {
-    hoveredAgent = getNodeUnderMouse();
-
-    agents.forEach(a => { nodeMap[a.id].hovered = false; });
-    if (hoveredAgent) {
-      hoveredAgent.hovered = true;
-      canvas.style.cursor = 'pointer';
-      document.body.classList.add('cursor-hover');
-      showInfoPanel(hoveredAgent);
-    } else {
-      canvas.style.cursor = 'default';
-      document.body.classList.remove('cursor-hover');
-      hideInfoPanel();
-    }
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  //  HOVER TOOLTIP (NO NICKNAMES)
-  // ═══════════════════════════════════════════════════════════
-  function showInfoPanel(node) {
-    const panel = infoPanel;
-    if (!panel || sideCardOpen) return;
-
-    const roleClass = `info-panel-role--${node.role}`;
-
-    panel.innerHTML = `
-      <div class="info-panel-inner info-panel-inner--tooltip">
-        <div class="info-panel-name">${node.name}</div>
-        <div class="info-panel-role ${roleClass}">${node.role.toUpperCase()} // ${node.branch}</div>
-        <div class="info-panel-hint">CLICK TO VIEW DOSSIER</div>
-      </div>
-    `;
-
-    let panelX = node.x + node.radius + 14;
-    let panelY = node.y - 20;
-    const panelW = 180;
-
-    if (panelX + panelW > W) panelX = node.x - node.radius - panelW - 14;
-    if (panelY + 70 > H) panelY = H - 80;
-    if (panelY < layoutPadTop) panelY = layoutPadTop;
-
-    panel.style.left = panelX + 'px';
-    panel.style.top = panelY + 'px';
-    panel.classList.add('visible');
-  }
-
-  function hideInfoPanel() {
-    if (infoPanel) infoPanel.classList.remove('visible');
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  //  FLOATING SIDE DOSSIER CARD (NO NICKNAMES, SLEEK & COMPACT)
-  // ═══════════════════════════════════════════════════════════
-  function openSideDossierCard(node) {
-    if (!sideCard || !sideCardBody) return;
-    hideInfoPanel();
-
-    const colors = roleColors[node.role];
-    const reportsTo = node.reportsTo ? nodeMap[node.reportsTo] : null;
-    const directReports = agents.filter(a => a.reportsTo === node.id);
-    const initials = getInitials(node.name);
-
-    let chainHtml = '';
-    if (reportsTo) {
-      chainHtml += `
-        <div class="side-dossier-chain-item">
-          <span class="dossier-label">REPORTS TO:</span>
-          <span class="dossier-val dossier-val--link" data-agent-id="${reportsTo.id}">
-            ${reportsTo.name} <em>(${reportsTo.branch})</em>
-          </span>
-        </div>`;
-    }
-    if (directReports.length > 0) {
-      chainHtml += `
-        <div class="side-dossier-chain-item">
-          <span class="dossier-label">COMMANDS:</span>
-          <div class="dossier-reports-tags">
-            ${directReports.map(r => `
-              <span class="dossier-report-pill dossier-val--link" data-agent-id="${r.id}">
-                ${r.name}
-              </span>
-            `).join('')}
-          </div>
-        </div>`;
-    }
-    if (!reportsTo && directReports.length === 0) {
-      chainHtml = `<div class="side-dossier-chain-item"><span class="dossier-label">AUTHORITY:</span><span class="dossier-val text-accent">SOVEREIGN ROOT COMMAND</span></div>`;
-    }
-
-    sideCardBody.innerHTML = `
-      <div class="side-dossier-header">
-        <div class="side-dossier-avatar" style="--avatar-col: ${colors.main}; --avatar-glow: ${colors.glow}">
-          <span>${initials}</span>
-        </div>
-        <div class="side-dossier-title">
-          <h2 class="side-dossier-name">${node.name}</h2>
-          <div class="side-dossier-badge side-dossier-badge--${node.role}">${node.role.toUpperCase()}</div>
-        </div>
-      </div>
-
-      <div class="side-dossier-specs-grid">
-        <div class="spec-item">
-          <span class="spec-label">ACADEMIC DEPT / YEAR</span>
-          <span class="spec-val">${node.branch} — ${node.year}</span>
-        </div>
-        <div class="spec-item">
-          <span class="spec-label">OPERATIONAL UNIT</span>
-          <span class="spec-val">${node.operation}</span>
-        </div>
-        <div class="spec-item">
-          <span class="spec-label">SPECIALIZATION</span>
-          <span class="spec-val">${node.specialization}</span>
-        </div>
-      </div>
-
-      <div class="side-dossier-chain-box">
-        ${chainHtml}
-      </div>
-
-      <div class="side-dossier-description">
-        <span class="section-tag">ROLE OVERVIEW</span>
-        <p>${node.description}</p>
-      </div>
-    `;
-
-    positionSideCardBesideNode(node);
-
-    sideCard.classList.remove('hidden');
-    sideCard.classList.add('visible');
-    sideCardOpen = true;
-
-    sideCardBody.querySelectorAll('[data-agent-id]').forEach(el => {
-      el.addEventListener('click', (ev) => {
-        ev.stopPropagation();
-        const id = el.getAttribute('data-agent-id');
-        const agent = nodeMap[id];
-        if (agent) {
-          selectAgent(agent.id);
-          openSideDossierCard(agent);
-        }
-      });
-    });
-  }
-
-  function positionSideCardBesideNode(node) {
-    if (!sideCard) return;
-    const cardWidth = 280;
-    const cardHeight = 360;
-    const gap = 16;
-
-    let cardX, cardY;
-
-    if (node.x > W * 0.5) {
-      cardX = node.x - node.radius - cardWidth - gap;
-    } else {
-      cardX = node.x + node.radius + gap;
-    }
-
-    cardY = node.y - cardHeight / 2;
-
-    if (cardX < 14) cardX = 14;
-    if (cardX + cardWidth > W - 14) cardX = W - cardWidth - 14;
-    if (cardY < layoutPadTop) cardY = layoutPadTop;
-    if (cardY + cardHeight > H - layoutPadBottom) cardY = H - cardHeight - layoutPadBottom;
-
-    sideCard.style.left = `${cardX}px`;
-    sideCard.style.top = `${cardY}px`;
-  }
-
-  function closeSideDossierCard() {
-    if (!sideCard) return;
-    sideCard.classList.remove('visible');
-    sideCard.classList.add('hidden');
-    sideCardOpen = false;
-  }
-
-  if (sideCardCloseBtn) {
-    sideCardCloseBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      deselectAgent();
-    });
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') deselectAgent();
-  });
-
-  // ═══════════════════════════════════════════════════════════
-  //  CUSTOM CURSOR SYSTEM
-  // ═══════════════════════════════════════════════════════════
-  const cursorDot = document.getElementById('cyber-cursor-dot');
-  const cursorRing = document.getElementById('cyber-cursor-ring');
-  let cursorX = 0, cursorY = 0;
-  let cursorTargetX = 0, cursorTargetY = 0;
-  let cursorVisible = false;
-
-  document.addEventListener('mousemove', (e) => {
-    cursorTargetX = e.clientX;
-    cursorTargetY = e.clientY;
-    if (!cursorVisible && cursorDot) {
-      cursorDot.style.opacity = '1';
-      cursorRing.style.opacity = '1';
-      cursorVisible = true;
-    }
-  });
-
-  document.addEventListener('mousedown', () => document.body.classList.add('cursor-active'));
-  document.addEventListener('mouseup', () => document.body.classList.remove('cursor-active'));
-
-  function updateCursor() {
-    cursorX += (cursorTargetX - cursorX) * 0.15;
-    cursorY += (cursorTargetY - cursorY) * 0.15;
-    if (cursorDot) cursorDot.style.transform = `translate3d(${cursorTargetX}px, ${cursorTargetY}px, 0)`;
-    if (cursorRing) cursorRing.style.transform = `translate3d(${cursorX}px, ${cursorY}px, 0)`;
-  }
-
-  // ═══════════════════════════════════════════════════════════
-  //  STAGGERED ENTRY ANIMATION
-  // ═══════════════════════════════════════════════════════════
-  const entryOrder = [
-    'rajkishori',
-    'akshil', 'chaitanya', 'sumedh', 'praveen', 'pragati', 'divyansh',
-    'ananya', 'satvik', 'shree', 'sujal', 'swapnil', 'tejashwini',
-    'harshit', 'karthik'
   ];
-  const entryDelay = 100;
-  const entryDuration = 650;
-  let entryStartTime = 0;
 
-  function updateEntryAnimation(t) {
-    if (!entryStartTime) entryStartTime = t;
-    const elapsed = t - entryStartTime;
+  /* =========================================================================
+     4. PROCEDURAL FLUID-MARBLE FALLBACK ARTWORK GENERATOR
+     ========================================================================= */
+  function renderFluidArt(canvas, agent, seedOffset = 0) {
+    if (!canvas) return;
+    const w = 320;
+    const h = 440;
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
 
-    entryOrder.forEach((id, i) => {
-      const node = nodeMap[id];
-      const nodeStart = i * entryDelay;
-      const nodeElapsed = elapsed - nodeStart;
-      if (nodeElapsed <= 0) {
-        node.entryProgress = 0;
-      } else if (nodeElapsed >= entryDuration) {
-        node.entryProgress = 1;
+    let seed = seedOffset + 1337;
+    for (let i = 0; i < agent.id.length; i++) {
+      seed = (seed * 31 + agent.id.charCodeAt(i)) >>> 0;
+    }
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+
+    const [c1, c2, c3, c4] = agent.palette;
+
+    ctx.fillStyle = '#040508';
+    ctx.fillRect(0, 0, w, h);
+
+    for (let b = 0; b < 10; b++) {
+      const bx = rand() * w;
+      const by = rand() * h;
+      const br = 90 + rand() * 160;
+      const grad = ctx.createRadialGradient(bx, by, 4, bx, by, br);
+      const col = [c1, c2, c3, c4][b % 4];
+      grad.addColorStop(0, col);
+      grad.addColorStop(0.52, col + '88');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.globalCompositeOperation = b % 2 === 0 ? 'screen' : 'lighter';
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(bx, by, br, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.globalCompositeOperation = 'lighter';
+    for (let s = 0; s < 14; s++) {
+      ctx.beginPath();
+      let px = rand() * w;
+      let py = rand() * h;
+      ctx.moveTo(px, py);
+      const freqA = 0.014 + rand() * 0.01;
+      const freqB = 0.014 + rand() * 0.01;
+      for (let k = 0; k < 18; k++) {
+        const angle = Math.sin(px * freqA + s * 0.7) * 2.6 + Math.cos(py * freqB - s * 0.4) * 2.4;
+        px += Math.cos(angle) * 15;
+        py += Math.sin(angle) * 15;
+        ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = s % 3 === 0 ? c4 : s % 2 === 0 ? c2 : '#ffffff';
+      ctx.globalAlpha = s % 4 === 0 ? 0.28 : 0.14 + rand() * 0.14;
+      ctx.lineWidth = s % 4 === 0 ? 0.9 : 1.5 + rand() * 2.8;
+      ctx.stroke();
+    }
+
+    ctx.globalAlpha = 0.48;
+    for (let d = 0; d < 60; d++) {
+      ctx.fillStyle = d % 3 === 0 ? '#ffffff' : c4;
+      const r = 0.6 + rand() * 1.7;
+      ctx.beginPath();
+      ctx.arc(rand() * w, rand() * h, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  /* =========================================================================
+     5. GSAP-POWERED 3D PERSPECTIVE CURVED CAROUSEL ENGINE
+     ========================================================================= */
+  const trackEl = document.getElementById('carousel-3d-track');
+  const stageEl = document.getElementById('carousel-stage');
+  const scrubDotsEl = document.getElementById('roster-scrub-dots');
+  const readoutEl = document.getElementById('active-agent-readout');
+  const gridToolbar = document.getElementById('grid-toolbar');
+  const gridSearchInput = document.getElementById('grid-search-input');
+  const gridMatchCount = document.getElementById('grid-match-count');
+  const gridSection = document.getElementById('roster-grid-section');
+  const controlsBar = document.getElementById('carousel-controls');
+  const toggleMatrixBtn = document.getElementById('toggle-matrix-btn');
+  const filterButtons = Array.from(document.querySelectorAll('[data-role-filter]'));
+
+  let filteredAgents = [...AGENTS];
+  let targetIndex = 0;
+  const carouselState = { index: 0 };
+  let cardNodes = [];
+  let scrubDotNodes = [];
+  let lastNormIdx = -1;
+  let isMatrixMode = false;
+  let activeDossierAgentId = 'akshil';
+  let cachedViewportWidth = Math.max(320, window.innerWidth || 1280);
+
+  const PHOTO_SEARCH_DIRS = ['Photos/', '', 'assets/', 'images/', 'agents/', 'photos/'];
+  const runtimePhotoOverrides = {};
+
+  function attachSmartAgentPhoto(imgEl, agent, fallbackCanvas, seedOffset, onAllFailed) {
+    const overrideUrl = runtimePhotoOverrides[agent.id];
+    if (overrideUrl) {
+      imgEl.onerror = null;
+      imgEl.src = overrideUrl;
+      imgEl.style.display = 'block';
+      return;
+    }
+    if (!agent.photo) {
+      imgEl.style.display = 'none';
+      if (fallbackCanvas) renderFluidArt(fallbackCanvas, agent, seedOffset);
+      if (onAllFailed) onAllFailed();
+      return;
+    }
+    let attemptIdx = 0;
+    imgEl.onerror = function () {
+      attemptIdx += 1;
+      if (attemptIdx < PHOTO_SEARCH_DIRS.length) {
+        imgEl.src = PHOTO_SEARCH_DIRS[attemptIdx] + agent.photo;
       } else {
-        const raw = nodeElapsed / entryDuration;
-        node.entryProgress = 1 - Math.pow(1 - raw, 3);
+        imgEl.style.display = 'none';
+        if (fallbackCanvas) renderFluidArt(fallbackCanvas, agent, seedOffset);
+        if (onAllFailed) onAllFailed();
+      }
+    };
+    imgEl.src = PHOTO_SEARCH_DIRS[0] + agent.photo;
+    imgEl.style.display = 'block';
+  }
+
+  function attachAgentCutout(cutoutEl, agent, cutoutStage, fallbackCanvas, seedOffset) {
+    if (!agent.photo || runtimePhotoOverrides[agent.id]) {
+      cutoutStage.style.clipPath = 'inset(0px round 22px)';
+      attachSmartAgentPhoto(cutoutEl, agent, fallbackCanvas, seedOffset);
+      return;
+    }
+    const pngName = agent.photo.replace(/\.[^.]+$/, '.png');
+    cutoutEl.onerror = function () {
+      cutoutEl.onerror = null;
+      cutoutStage.style.clipPath = 'inset(0px round 22px)';
+      attachSmartAgentPhoto(cutoutEl, agent, fallbackCanvas, seedOffset);
+    };
+    cutoutEl.src = 'Photos/cutouts/' + pngName;
+    cutoutEl.style.display = 'block';
+  }
+
+  function bindUploadedPhotos(fileList) {
+    if (!fileList || !fileList.length) return 0;
+    let matched = 0;
+    Array.from(fileList).forEach((file) => {
+      const base = file.name.toLowerCase().replace(/\.[^.]+$/, '');
+      const agent = AGENTS.find((a) => {
+        const expectedBase = a.photo ? a.photo.toLowerCase().replace(/\.[^.]+$/, '') : '';
+        const firstName = a.name.toLowerCase().split(/\s+/)[0];
+        return (
+          (expectedBase && base.includes(expectedBase)) ||
+          base.includes(a.id.toLowerCase()) ||
+          base.includes(firstName)
+        );
+      });
+      if (agent) {
+        if (runtimePhotoOverrides[agent.id]) {
+          URL.revokeObjectURL(runtimePhotoOverrides[agent.id]);
+        }
+        runtimePhotoOverrides[agent.id] = URL.createObjectURL(file);
+        matched += 1;
+      }
+    });
+    if (matched > 0) {
+      buildCarouselCards();
+      const openAgent = AGENTS.find((a) => a.id === activeDossierAgentId);
+      if (openAgent && dossierDrawer && dossierDrawer.classList.contains('open')) {
+        openDossier(openAgent);
+      }
+      AudioFX.tick(680);
+    }
+    return matched;
+  }
+
+  function wrapOffset(index, center, total) {
+    if (total <= 0) return 0;
+    let diff = (index - center) % total;
+    if (diff > total / 2) diff -= total;
+    if (diff < -total / 2) diff += total;
+    return diff;
+  }
+
+  function layoutCarousel() {
+    const total = cardNodes.length;
+    if (total === 0) return;
+
+    const vw = cachedViewportWidth;
+    const spacingX = vw < 640 ? 210 : Math.min(310, vw * 0.232);
+    const depthStep = vw < 640 ? 108 : 142;
+    const angleStep = vw < 640 ? 15 : 20;
+
+    for (let i = 0; i < total; i++) {
+      const item = cardNodes[i];
+      const offset = wrapOffset(i, carouselState.index, total);
+      const absOff = Math.abs(offset);
+      const isCenterCard = absOff < 0.35;
+
+      // Skip heavy math/DOM updates for far-offscreen cards
+      if (absOff > 3.1) {
+        if (item.visible) {
+          item.el.style.opacity = '0';
+          item.el.style.pointerEvents = 'none';
+          item.el.style.transform = 'translate3d(0, 0, -600px) scale(0.65)';
+          item.el.classList.remove('is-center');
+          item.visible = false;
+        }
+        continue;
+      }
+      item.visible = true;
+
+      const tiltX = isCenterCard ? item.tiltX : 0;
+      const tiltY = isCenterCard ? item.tiltY : 0;
+
+      const tx = offset * spacingX - Math.sign(offset) * Math.pow(absOff, 1.45) * 16;
+      const tz = -Math.pow(absOff, 1.35) * depthStep;
+      const ry = -offset * angleStep + tiltY;
+      const scale = Math.max(0.72, 1 - absOff * 0.085);
+      const opacity = Math.max(0, 1 - Math.pow(absOff / 2.85, 1.65));
+
+      // GPU-composited scrim opacity replaces expensive CSS filter on 3D cards
+      const scrimOpacity = isCenterCard ? 0 : Math.min(0.68, absOff * 0.24);
+      const nextZ = 50 - Math.round(absOff * 10);
+
+      item.el.style.transform = `translate3d(${tx.toFixed(1)}px, 0px, ${tz.toFixed(1)}px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+      item.el.style.opacity = opacity.toFixed(3);
+      item.scrim.style.opacity = scrimOpacity.toFixed(3);
+
+      if (item.lastZ !== nextZ) {
+        item.el.style.zIndex = String(nextZ);
+        item.lastZ = nextZ;
+      }
+
+      const canClick = absOff < 2.45;
+      if (item.lastPointer !== canClick) {
+        item.el.style.pointerEvents = canClick ? 'auto' : 'none';
+        item.lastPointer = canClick;
+      }
+
+      if (item.isCenter !== isCenterCard) {
+        item.el.classList.toggle('is-center', isCenterCard);
+        item.isCenter = isCenterCard;
+      }
+    }
+
+    const normIdx = ((Math.round(carouselState.index) % total) + total) % total;
+    if (normIdx !== lastNormIdx) {
+      const prevNorm = lastNormIdx;
+      lastNormIdx = normIdx;
+      if (prevNorm !== -1) {
+        const stepDir = (normIdx - prevNorm + total) % total <= total / 2 ? 1 : -1;
+        AudioFX.cardStep(stepDir);
+      }
+      if (readoutEl) {
+        const active = filteredAgents[normIdx];
+        if (active) {
+          readoutEl.textContent = `${active.name} · ${normIdx + 1} / ${total}`;
+        }
+      }
+      for (let d = 0; d < scrubDotNodes.length; d++) {
+        scrubDotNodes[d].classList.toggle('active', d === normIdx);
+      }
+    }
+  }
+
+  function animateToIndex(nextTarget, duration = 0.72) {
+    targetIndex = nextTarget;
+    if (hasGSAP && !prefersReduced) {
+      window.gsap.to(carouselState, {
+        index: targetIndex,
+        duration,
+        ease: 'power3.out',
+        overwrite: 'auto',
+        onUpdate: layoutCarousel
+      });
+    } else {
+      carouselState.index = targetIndex;
+      layoutCarousel();
+    }
+  }
+
+  function buildCarouselCards() {
+    if (!trackEl) return;
+    trackEl.innerHTML = '';
+    cardNodes = [];
+    lastNormIdx = -1;
+
+    if (scrubDotsEl) {
+      scrubDotsEl.innerHTML = '';
+      scrubDotNodes = [];
+    }
+
+    filteredAgents.forEach((agent, idx) => {
+      const card = document.createElement('article');
+      card.className = 'agent-arc-card';
+      card.style.setProperty('--card-accent', agent.accent);
+      const portraitShift = (0.056 - 1.26 * (agent.headTop || 0.1)) * 100;
+      card.style.setProperty('--portrait-y', `${portraitShift.toFixed(2)}%`);
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', `${agent.name} — ${agent.role}, ${agent.division}`);
+
+      const frame = document.createElement('div');
+      frame.className = 'card-frame';
+
+      const canvas = document.createElement('canvas');
+      canvas.className = 'card-art-canvas';
+
+      frame.appendChild(canvas);
+
+      const cutoutStage = document.createElement('div');
+      cutoutStage.className = 'card-cutout-stage';
+
+      const cutoutImg = document.createElement('img');
+      cutoutImg.className = 'card-agent-cutout';
+      cutoutImg.alt = agent.name;
+      cutoutImg.decoding = 'async';
+      attachAgentCutout(cutoutImg, agent, cutoutStage, canvas, idx * 17);
+      cutoutStage.appendChild(cutoutImg);
+
+      const overlay = document.createElement('div');
+      overlay.className = 'card-overlay-clipped';
+
+      const vignette = document.createElement('div');
+      vignette.className = 'card-vignette';
+
+      const scrim = document.createElement('div');
+      scrim.className = 'card-depth-scrim';
+
+      const sheen = document.createElement('div');
+      sheen.className = 'card-specular-sheen';
+
+      overlay.appendChild(vignette);
+      overlay.appendChild(scrim);
+      overlay.appendChild(sheen);
+
+      const topMeta = document.createElement('div');
+      topMeta.className = 'card-top-meta';
+      topMeta.innerHTML = `
+        <span class="card-role-pill"><span class="card-role-dot"></span>${agent.role}</span>
+        <span class="card-index-tag">${String(idx + 1).padStart(2, '0')}</span>
+      `;
+
+      const caption = document.createElement('div');
+      caption.className = 'card-editorial-caption';
+      caption.innerHTML = `
+        <h2 class="card-agent-name">${agent.name}</h2>
+        <div class="card-agent-branch">${agent.division} &middot; ${agent.academic}</div>
+      `;
+
+      card.appendChild(frame);
+      card.appendChild(cutoutStage);
+      card.appendChild(overlay);
+      card.appendChild(topMeta);
+      card.appendChild(caption);
+
+      const nodeObj = {
+        el: card,
+        scrim,
+        agent,
+        idx,
+        tiltX: 0,
+        tiltY: 0,
+        visible: true,
+        lastZ: -1,
+        lastPointer: null,
+        isCenter: false
+      };
+
+      card.addEventListener('mousemove', (e) => {
+        if (!nodeObj.isCenter || prefersReduced) return;
+        const rect = card.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / Math.max(1, rect.width);
+        const ny = (e.clientY - rect.top) / Math.max(1, rect.height);
+        card.style.setProperty('--sheen-x', `${(nx * 100).toFixed(1)}%`);
+        card.style.setProperty('--sheen-y', `${(ny * 100).toFixed(1)}%`);
+        nodeObj.tiltX = (0.5 - ny) * 3;
+        nodeObj.tiltY = (nx - 0.5) * 4;
+        layoutCarousel();
+      });
+
+      card.addEventListener('mouseleave', () => {
+        if (nodeObj.tiltX === 0 && nodeObj.tiltY === 0) return;
+        if (hasGSAP && !prefersReduced) {
+          window.gsap.to(nodeObj, {
+            tiltX: 0,
+            tiltY: 0,
+            duration: 0.4,
+            ease: 'power2.out',
+            onUpdate: layoutCarousel
+          });
+        } else {
+          nodeObj.tiltX = 0;
+          nodeObj.tiltY = 0;
+          layoutCarousel();
+        }
+      });
+
+      card.addEventListener('click', () => {
+        const offset = wrapOffset(idx, targetIndex, filteredAgents.length);
+        if (Math.abs(offset) < 0.25) {
+          openDossier(agent);
+        } else {
+          animateToIndex(targetIndex + offset);
+          AudioFX.tick(480);
+        }
+      });
+
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDossier(agent);
+        }
+      });
+
+      trackEl.appendChild(card);
+      cardNodes.push(nodeObj);
+
+      if (scrubDotsEl) {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'scrub-dot-btn';
+        dot.style.setProperty('--dot-accent', agent.accent);
+        dot.dataset.agentLabel = agent.name;
+        dot.setAttribute('aria-label', `Jump to ${agent.name}`);
+        dot.addEventListener('click', () => {
+          const offset = wrapOffset(idx, targetIndex, filteredAgents.length);
+          animateToIndex(targetIndex + offset);
+          AudioFX.tick(510);
+        });
+        scrubDotsEl.appendChild(dot);
+        scrubDotNodes.push(dot);
+      }
+    });
+
+    layoutCarousel();
+    buildMatrixGrid(gridSearchInput ? gridSearchInput.value : '');
+  }
+
+  function buildMatrixGrid(searchQuery = '') {
+    if (!gridSection) return;
+    gridSection.innerHTML = '';
+    const q = searchQuery.trim().toLowerCase();
+    const visibleList = q
+      ? filteredAgents.filter(
+          (a) =>
+            a.name.toLowerCase().includes(q) ||
+            a.division.toLowerCase().includes(q) ||
+            a.academic.toLowerCase().includes(q) ||
+            a.role.toLowerCase().includes(q)
+        )
+      : filteredAgents;
+
+    if (gridMatchCount) {
+      gridMatchCount.textContent = `Showing ${visibleList.length} members`;
+    }
+
+    visibleList.forEach((agent, idx) => {
+      const card = document.createElement('article');
+      card.className = 'grid-agent-card';
+      card.style.setProperty('--card-accent', agent.accent);
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+
+      const canvas = document.createElement('canvas');
+      canvas.className = 'card-art-canvas';
+
+      const photoImg = document.createElement('img');
+      photoImg.className = 'card-agent-photo';
+      photoImg.alt = agent.name;
+      photoImg.loading = 'lazy';
+      photoImg.decoding = 'async';
+      attachSmartAgentPhoto(photoImg, agent, canvas, idx * 17);
+
+      const vignette = document.createElement('div');
+      vignette.className = 'card-vignette';
+
+      const topMeta = document.createElement('div');
+      topMeta.className = 'card-top-meta';
+      topMeta.innerHTML = `
+        <span class="card-role-pill"><span class="card-role-dot"></span>${agent.role}</span>
+        <span class="card-index-tag">${agent.code}</span>
+      `;
+
+      const caption = document.createElement('div');
+      caption.className = 'card-editorial-caption';
+      caption.innerHTML = `
+        <h2 class="card-agent-name">${agent.name}</h2>
+        <div class="card-agent-branch">${agent.division} &middot; ${agent.academic}</div>
+      `;
+
+      card.appendChild(canvas);
+      card.appendChild(photoImg);
+      card.appendChild(vignette);
+      card.appendChild(topMeta);
+      card.appendChild(caption);
+      card.addEventListener('click', () => openDossier(agent));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openDossier(agent);
+        }
+      });
+      gridSection.appendChild(card);
+    });
+  }
+
+  /* =========================================================================
+     6. INTERACTION HANDLERS (BUTTONS, WHEEL, DRAG + FLICK, FILTERS, GRID)
+     ========================================================================= */
+  const prevBtn = document.getElementById('prev-agent-btn');
+  const nextBtn = document.getElementById('next-agent-btn');
+  const inspectBtn = document.getElementById('inspect-active-btn');
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      animateToIndex(targetIndex - 1);
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      animateToIndex(targetIndex + 1);
+    });
+  }
+
+  if (inspectBtn) {
+    inspectBtn.addEventListener('click', () => {
+      const total = filteredAgents.length;
+      if (!total) return;
+      const normIdx = ((Math.round(targetIndex) % total) + total) % total;
+      openDossier(filteredAgents[normIdx]);
+    });
+  }
+
+  // Smooth Wheel Scrubbing
+  let wheelLock = 0;
+  if (stageEl) {
+    stageEl.addEventListener(
+      'wheel',
+      (e) => {
+        if (isMatrixMode) return;
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        if (Math.abs(delta) < 6) return;
+        e.preventDefault();
+        const now = performance.now();
+        if (now - wheelLock < 95) return;
+        wheelLock = now;
+        animateToIndex(targetIndex + (delta > 0 ? 1 : -1), 0.62);
+      },
+      { passive: false }
+    );
+
+    // Direct Pointer / Touch Swipe Dragging with GSAP Flick Inertia
+    let dragStartX = null;
+    let dragLastX = 0;
+    let dragVelocity = 0;
+    let dragStartIndex = 0;
+
+    stageEl.addEventListener('pointerdown', (e) => {
+      if (isMatrixMode) return;
+      if (hasGSAP) window.gsap.killTweensOf(carouselState);
+      dragStartX = e.clientX;
+      dragLastX = e.clientX;
+      dragVelocity = 0;
+      dragStartIndex = carouselState.index;
+    });
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (dragStartX === null || isMatrixMode) return;
+        const dx = e.clientX - dragStartX;
+        dragVelocity = e.clientX - dragLastX;
+        dragLastX = e.clientX;
+        carouselState.index = dragStartIndex - dx / 200;
+        targetIndex = carouselState.index;
+        layoutCarousel();
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('pointerup', () => {
+      if (dragStartX === null) return;
+      const flickOffset = Math.max(-2, Math.min(2, -dragVelocity * 0.05));
+      const snapped = Math.round(carouselState.index + flickOffset);
+      dragStartX = null;
+      animateToIndex(snapped, 0.65);
+    });
+  }
+
+  // Role Filtering
+  filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const role = btn.dataset.roleFilter;
+      filterButtons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      filteredAgents = role === 'all' ? [...AGENTS] : AGENTS.filter((a) => a.role === role);
+      targetIndex = 0;
+      carouselState.index = 0;
+
+      buildCarouselCards();
+
+      if (hasGSAP && !prefersReduced && !isMatrixMode) {
+        window.gsap.fromTo(
+          '.agent-arc-card',
+          { scale: 0.92 },
+          { scale: 1, duration: 0.45, ease: 'power3.out', onUpdate: layoutCarousel }
+        );
+      }
+      AudioFX.tick(520);
+    });
+  });
+
+  // Toggle Between 3D Curved Arc & Full 12-Member Grid
+  if (toggleMatrixBtn) {
+    toggleMatrixBtn.addEventListener('click', () => {
+      isMatrixMode = !isMatrixMode;
+      toggleMatrixBtn.classList.toggle('active', isMatrixMode);
+      toggleMatrixBtn.setAttribute('aria-pressed', String(isMatrixMode));
+
+      if (stageEl) stageEl.style.display = isMatrixMode ? 'none' : 'flex';
+      if (scrubDotsEl) scrubDotsEl.style.display = isMatrixMode ? 'none' : 'flex';
+      if (controlsBar) controlsBar.style.display = isMatrixMode ? 'none' : 'flex';
+      if (gridToolbar) gridToolbar.classList.toggle('visible', isMatrixMode);
+      if (gridSection) gridSection.classList.toggle('visible', isMatrixMode);
+
+      if (isMatrixMode) {
+        if (hasGSAP && !prefersReduced) {
+          window.gsap.fromTo(
+            '.grid-agent-card',
+            { y: 18, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.42, stagger: 0.028, ease: 'power3.out', clearProps: 'transform' }
+          );
+        }
+        if (gridSearchInput) gridSearchInput.focus();
+      } else {
+        layoutCarousel();
+      }
+      AudioFX.tick(580);
+    });
+  }
+
+  if (gridSearchInput) {
+    gridSearchInput.addEventListener('input', () => {
+      buildMatrixGrid(gridSearchInput.value);
+    });
+  }
+
+  /* =========================================================================
+     7. SLIDE-OVER AGENT DOSSIER DRAWER & CHAIN OF COMMAND
+     ========================================================================= */
+  const dossierDrawer = document.getElementById('dossier-drawer');
+  const dossierBackdrop = document.getElementById('dossier-backdrop');
+  const closeDossierBtn = document.getElementById('close-dossier-btn');
+  const dossierCode = document.getElementById('dossier-code');
+  const dossierBanner = document.querySelector('.dossier-hero-banner');
+  const dossierBannerCanvas = document.getElementById('dossier-banner-canvas');
+  const dossierBannerPhoto = document.getElementById('dossier-banner-photo');
+  const dossierName = document.getElementById('dossier-name');
+  const dossierMetaLine = document.getElementById('dossier-meta-line');
+  const dossierBio = document.getElementById('dossier-bio');
+  const dossierClearance = document.getElementById('dossier-clearance');
+  const dossierFocus = document.getElementById('dossier-focus');
+  const dossierPrevBtn = document.getElementById('dossier-prev-btn');
+  const dossierNextBtn = document.getElementById('dossier-next-btn');
+  const dossierCopyBtn = document.getElementById('dossier-copy-btn');
+
+  function focusAgentById(agentId) {
+    let idx = filteredAgents.findIndex((a) => a.id === agentId);
+    if (idx === -1) {
+      filteredAgents = [...AGENTS];
+      buildCarouselCards();
+      idx = filteredAgents.findIndex((a) => a.id === agentId);
+    }
+    if (idx !== -1) {
+      animateToIndex(idx);
+      openDossier(filteredAgents[idx]);
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    const docMax = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    AudioFX.onScroll(window.scrollY || 0, docMax);
+  }, { passive: true });
+
+  function openDossier(agent) {
+    if (!agent || !dossierDrawer) return;
+    activeDossierAgentId = agent.id;
+    AudioFX.drawerOpen();
+
+    if (dossierCode) {
+      dossierCode.textContent = agent.code;
+      dossierCode.style.color = agent.accent;
+    }
+    if (dossierBannerPhoto) {
+      if (agent.photo || runtimePhotoOverrides[agent.id]) {
+        dossierBannerPhoto.alt = agent.name;
+        if (dossierBanner) dossierBanner.classList.add('has-photo');
+        attachSmartAgentPhoto(dossierBannerPhoto, agent, dossierBannerCanvas, 99, () => {
+          if (dossierBanner) dossierBanner.classList.remove('has-photo');
+        });
+      } else {
+        dossierBannerPhoto.removeAttribute('src');
+        dossierBannerPhoto.style.display = 'none';
+        if (dossierBanner) dossierBanner.classList.remove('has-photo');
+        if (dossierBannerCanvas) renderFluidArt(dossierBannerCanvas, agent, 99);
+      }
+    }
+    if (dossierName) dossierName.textContent = agent.name;
+    if (dossierMetaLine) dossierMetaLine.textContent = `${agent.academic} · ${agent.division}`;
+    if (dossierBio) dossierBio.textContent = agent.bio;
+    if (dossierClearance) dossierClearance.textContent = agent.clearance;
+    if (dossierFocus) dossierFocus.textContent = (agent.telemetry || '').replace(/^Focus:\s*/i, '');
+    if (dossierCopyBtn) dossierCopyBtn.textContent = 'Copy';
+
+    const wasOpen = dossierDrawer.classList.contains('open');
+    dossierDrawer.classList.add('open');
+    dossierDrawer.setAttribute('aria-hidden', 'false');
+    if (dossierBackdrop) {
+      dossierBackdrop.classList.add('open');
+      dossierBackdrop.setAttribute('aria-hidden', 'false');
+    }
+
+    if (hasGSAP && !prefersReduced) {
+      if (!wasOpen) {
+        window.gsap.to(dossierBackdrop, { opacity: 1, duration: 0.3, ease: 'power2.out' });
+        window.gsap.to(dossierDrawer, { x: '0%', duration: 0.46, ease: 'power3.out' });
+      }
+      window.gsap.fromTo(
+        '.dossier-scroll-content > *',
+        { y: 10, opacity: 0.4 },
+        { y: 0, opacity: 1, duration: 0.32, stagger: 0.03, ease: 'power2.out', clearProps: 'transform' }
+      );
+    } else {
+      dossierDrawer.style.transform = 'translate3d(0, 0, 0)';
+      if (dossierBackdrop) dossierBackdrop.style.opacity = '1';
+    }
+  }
+
+  function closeDossier() {
+    if (!dossierDrawer || !dossierDrawer.classList.contains('open')) return;
+    AudioFX.drawerClose();
+    if (hasGSAP && !prefersReduced) {
+      window.gsap.to(dossierBackdrop, {
+        opacity: 0,
+        duration: 0.28,
+        ease: 'power2.in',
+        onComplete: () => {
+          if (dossierBackdrop) {
+            dossierBackdrop.classList.remove('open');
+            dossierBackdrop.setAttribute('aria-hidden', 'true');
+          }
+        }
+      });
+      window.gsap.to(dossierDrawer, {
+        x: '102%',
+        duration: 0.38,
+        ease: 'power3.in',
+        onComplete: () => {
+          dossierDrawer.classList.remove('open');
+          dossierDrawer.setAttribute('aria-hidden', 'true');
+        }
+      });
+    } else {
+      dossierDrawer.style.transform = 'translate3d(102%, 0, 0)';
+      dossierDrawer.classList.remove('open');
+      dossierDrawer.setAttribute('aria-hidden', 'true');
+      if (dossierBackdrop) {
+        dossierBackdrop.style.opacity = '0';
+        dossierBackdrop.classList.remove('open');
+        dossierBackdrop.setAttribute('aria-hidden', 'true');
+      }
+    }
+  }
+
+  if (closeDossierBtn) closeDossierBtn.addEventListener('click', closeDossier);
+  if (dossierBackdrop) dossierBackdrop.addEventListener('click', closeDossier);
+
+  function stepDossierAgent(delta) {
+    const idx = AGENTS.findIndex((a) => a.id === activeDossierAgentId);
+    const nextIdx = (((idx + delta) % AGENTS.length) + AGENTS.length) % AGENTS.length;
+    focusAgentById(AGENTS[nextIdx].id);
+  }
+
+  if (dossierPrevBtn) dossierPrevBtn.addEventListener('click', () => stepDossierAgent(-1));
+  if (dossierNextBtn) dossierNextBtn.addEventListener('click', () => stepDossierAgent(1));
+
+  if (dossierCopyBtn) {
+    dossierCopyBtn.addEventListener('click', () => {
+      const current = AGENTS.find((a) => a.id === activeDossierAgentId) || AGENTS[0];
+      const payload = `${current.code} | ${current.name} (${current.role} — ${current.division}, SDMCET)`;
+      const markCopied = () => {
+        dossierCopyBtn.textContent = 'Copied';
+        AudioFX.tick(740);
+        setTimeout(() => {
+          dossierCopyBtn.textContent = 'Copy';
+        }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(payload).then(markCopied).catch(() => {});
+      } else {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = payload;
+        tempArea.style.position = 'fixed';
+        tempArea.style.opacity = '0';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand('copy');
+          markCopied();
+        } catch (_) {}
+        document.body.removeChild(tempArea);
       }
     });
   }
 
-  // ═══════════════════════════════════════════════════════════
-  //  MAIN RENDER LOOP
-  // ═══════════════════════════════════════════════════════════
-  function render(t) {
-    ctx.clearRect(0, 0, W, H);
-
-    updateEntryAnimation(t);
-
-    dimFactor += (targetDimFactor - dimFactor) * 0.06;
-
-    // Gentle micro-floating sway
-    agents.forEach(a => {
-      const n = nodeMap[a.id];
-      const floatAmpX = a.role === 'lead' ? 2 : a.role === 'operations' ? 3.5 : 5;
-      const floatAmpY = a.role === 'lead' ? 3 : a.role === 'operations' ? 4.5 : 6;
-      const floatX = Math.sin(t * 0.001 + n.pulsePhase) * floatAmpX;
-      const floatY = Math.cos(t * 0.0013 + n.pulsePhase * 1.4) * floatAmpY;
-
-      const curTargetX = n.targetX + floatX;
-      const curTargetY = n.targetY + floatY;
-
-      n.x += (curTargetX - n.x) * 0.06;
-      n.y += (curTargetY - n.y) * 0.06;
-    });
-
-    if (sideCardOpen && selectedAgentId) {
-      const activeNode = nodeMap[selectedAgentId];
-      if (activeNode) positionSideCardBesideNode(activeNode);
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeDossier();
+      closeTerminal();
+    } else if (e.ctrlKey && e.key === '`') {
+      e.preventDefault();
+      if (cyberTerminal && cyberTerminal.classList.contains('open')) {
+        closeTerminal();
+      } else {
+        openTerminal();
+      }
+    } else if (
+      !isMatrixMode &&
+      document.activeElement !== gridSearchInput &&
+      document.activeElement !== terminalInput
+    ) {
+      if (e.key === 'ArrowLeft') {
+        animateToIndex(targetIndex - 1);
+        AudioFX.tick(390);
+      } else if (e.key === 'ArrowRight') {
+        animateToIndex(targetIndex + 1);
+        AudioFX.tick(450);
+      }
     }
+  });
 
-    drawGalaxyStarfield(t);
-    drawConnections(t);
+  /* =========================================================================
+     8. ANONYMOUS_OS v2.0 GLASSMORPHISM TERMINAL (SHARED ACROSS PAGES)
+     ========================================================================= */
+  const terminalToggleBtn = document.getElementById('terminal-toggle-btn');
+  const cyberTerminal = document.getElementById('cyber-terminal');
+  const terminalHeader = document.getElementById('terminal-header');
+  const terminalOutput = document.getElementById('terminal-output');
+  const terminalForm = document.getElementById('terminal-form');
+  const terminalInput = document.getElementById('terminal-input');
+  const termCloseBtn = document.getElementById('term-close-btn');
+  const termMinBtn = document.getElementById('term-min-btn');
+  const termMaxBtn = document.getElementById('term-max-btn');
+  const badgeBoot2Kali = document.getElementById('badge-boot2kali');
+  const CIPHER_GLYPHS = '0123456789ABCDEF#$@%&*<>?/\\[]{}~^';
 
-    autoSpawnParticles(t);
-    updateDataParticles();
-    drawDataParticles();
-
-    const sortedNodes = [...agents].sort((a, b) => {
-      if (a.role === 'lead') return 1;
-      if (b.role === 'lead') return -1;
-      return 0;
-    });
-    sortedNodes.forEach(a => drawNode(nodeMap[a.id], t));
-
-    updateCursor();
-
-    requestAnimationFrame(render);
+  if (localStorage.getItem('badge_boot2kali') === 'true' && badgeBoot2Kali) {
+    badgeBoot2Kali.classList.add('unlocked');
   }
 
-  // ═══════════════════════════════════════════════════════════
-  //  INITIALIZATION
-  // ═══════════════════════════════════════════════════════════
-  window.addEventListener('resize', () => {
-    resize();
-    initGalaxyStars();
+  let terminalBooted = false;
+  const commandHistory = [];
+  let historyCursor = -1;
+  const AVAILABLE_COMMANDS = [
+    'help', 'clear', 'exit', 'reboot', 'date', 'echo', 'ls',
+    'roster', 'agents', 'agent', 'inspect', 'whoami', 'boot2kali',
+    'ping', 'decrypt', 'audio', 'matrix', 'glitch', 'hq'
+  ];
+
+  function appendTermLine(text, variant = '') {
+    if (!terminalOutput) return;
+    const div = document.createElement('div');
+    div.className = 'term-line' + (variant ? ` term-line--${variant}` : '');
+    div.textContent = text;
+    terminalOutput.appendChild(div);
+    terminalOutput.scrollTop = terminalOutput.scrollHeight;
+  }
+
+  function runTerminalBiosBoot() {
+    if (terminalBooted) return;
+    terminalBooted = true;
+    const steps = [
+      { t: 'Anonymous Terminal — Team Directory', v: 'sys' },
+      { t: '12 SDMCET members loaded', v: 'accent' },
+      { t: "Type 'member <name>' (e.g. 'member akshil') or 'help' for commands.", v: 'warn' }
+    ];
+    steps.forEach((s, idx) => {
+      setTimeout(() => {
+        appendTermLine(s.t, s.v);
+        AudioFX.tick(480 + idx * 65);
+      }, idx * 120);
+    });
+  }
+
+  function openTerminal() {
+    if (!cyberTerminal) return;
+    cyberTerminal.classList.add('open');
+    cyberTerminal.classList.remove('minimized');
+    runTerminalBiosBoot();
+    if (terminalInput) terminalInput.focus();
+  }
+
+  function closeTerminal() {
+    if (!cyberTerminal) return;
+    cyberTerminal.classList.remove('open', 'maximized', 'minimized');
+  }
+
+  if (terminalToggleBtn) {
+    terminalToggleBtn.addEventListener('click', () => {
+      if (cyberTerminal && cyberTerminal.classList.contains('open')) {
+        closeTerminal();
+      } else {
+        openTerminal();
+      }
+    });
+  }
+
+  if (termCloseBtn) {
+    termCloseBtn.addEventListener('click', () => {
+      terminalBooted = false;
+      if (terminalOutput) terminalOutput.innerHTML = '';
+      closeTerminal();
+    });
+  }
+
+  if (termMinBtn) {
+    termMinBtn.addEventListener('click', () => {
+      if (cyberTerminal) cyberTerminal.classList.toggle('minimized');
+    });
+  }
+
+  if (termMaxBtn) {
+    termMaxBtn.addEventListener('click', () => {
+      if (cyberTerminal) {
+        cyberTerminal.classList.remove('minimized');
+        cyberTerminal.classList.toggle('maximized');
+      }
+    });
+  }
+
+  if (terminalHeader && cyberTerminal) {
+    let dragging = false;
+    let dragOffsetX = 0;
+    let dragOffsetY = 0;
+
+    terminalHeader.addEventListener('mousedown', (e) => {
+      if (e.target.closest('button') || cyberTerminal.classList.contains('maximized')) return;
+      dragging = true;
+      const rect = cyberTerminal.getBoundingClientRect();
+      dragOffsetX = e.clientX - rect.left;
+      dragOffsetY = e.clientY - rect.top;
+      cyberTerminal.style.right = 'auto';
+      cyberTerminal.style.bottom = 'auto';
+      cyberTerminal.style.left = `${rect.left}px`;
+      cyberTerminal.style.top = `${rect.top}px`;
+    });
+
+    window.addEventListener(
+      'mousemove',
+      (e) => {
+        if (!dragging) return;
+        const maxX = Math.max(0, window.innerWidth - cyberTerminal.offsetWidth);
+        const maxY = Math.max(60, window.innerHeight - cyberTerminal.offsetHeight);
+        cyberTerminal.style.left = `${Math.min(maxX, Math.max(0, e.clientX - dragOffsetX))}px`;
+        cyberTerminal.style.top = `${Math.min(maxY, Math.max(60, e.clientY - dragOffsetY))}px`;
+      },
+      { passive: true }
+    );
+
+    window.addEventListener('mouseup', () => {
+      dragging = false;
+    });
+  }
+
+  function executeTerminalCommand(raw) {
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+    appendTermLine(`guest@anon:~$ ${trimmed}`, 'accent');
+
+    const parts = trimmed.split(/\s+/);
+    const cmd = parts[0].toLowerCase();
+    const arg = parts.slice(1).join(' ');
+
+    switch (cmd) {
+      case 'help':
+        appendTermLine(
+          'COMMANDS: roster, agent <name>, whoami, boot2kali, ls, ping [host], decrypt, audio, matrix, glitch, hq, date, echo, reboot, clear, exit',
+          'sys'
+        );
+        break;
+      case 'clear':
+        if (terminalOutput) terminalOutput.innerHTML = '';
+        break;
+      case 'exit':
+      case 'close':
+      case 'quit':
+        closeTerminal();
+        break;
+      case 'reboot':
+        terminalBooted = false;
+        if (terminalOutput) terminalOutput.innerHTML = '';
+        runTerminalBiosBoot();
+        break;
+      case 'date':
+      case 'time':
+        appendTermLine(new Date().toString());
+        break;
+      case 'echo':
+        appendTermLine(arg || '');
+        break;
+      case 'ls':
+      case 'dir':
+        appendTermLine('agents.html   roster_12.json   Photos/   index.html', 'accent');
+        break;
+      case 'roster':
+      case 'agents':
+        AGENTS.forEach((a) => {
+          appendTermLine(
+            `${a.code} | ${a.name.padEnd(20, ' ')} | ${a.role.toUpperCase()} (${a.division})`,
+            a.role === 'Lead' ? 'warn' : 'sys'
+          );
+        });
+        break;
+      case 'agent':
+      case 'member':
+      case 'inspect': {
+        const q = arg.toLowerCase();
+        if (!q) {
+          appendTermLine("Usage: member <name> (e.g., 'member akshil', 'member satwick')", 'warn');
+          break;
+        }
+        const match = AGENTS.find(
+          (a) =>
+            a.id.toLowerCase().includes(q) ||
+            a.name.toLowerCase().includes(q) ||
+            a.code.toLowerCase().includes(q)
+        );
+        if (match) {
+          appendTermLine(`Opening profile for ${match.name}...`, 'sys');
+          focusAgentById(match.id);
+        } else {
+          appendTermLine(`Member '${arg}' not found.`, 'err');
+        }
+        break;
+      }
+      case 'whoami': {
+        const hasBadge = localStorage.getItem('badge_boot2kali') === 'true';
+        appendTermLine(
+          hasBadge
+            ? 'Verified Boot2Kali attendee'
+            : "Guest at SDMCET (run 'boot2kali' to unlock badge)",
+          hasBadge ? 'sys' : 'warn'
+        );
+        break;
+      }
+      case 'boot2kali':
+        localStorage.setItem('badge_boot2kali', 'true');
+        if (badgeBoot2Kali) badgeBoot2Kali.classList.add('unlocked');
+        appendTermLine('Boot2Kali badge unlocked and pinned to header.', 'sys');
+        AudioFX.tick(720);
+        break;
+      case 'ping': {
+        const host = arg || 'sdmcet.anon.local';
+        appendTermLine(`PING ${host}: 56 data bytes`);
+        [1, 2, 3].forEach((seq) => {
+          setTimeout(() => {
+            const ms = (1.1 + Math.random() * 2.4).toFixed(2);
+            appendTermLine(`64 bytes from ${host}: icmp_seq=${seq} ttl=64 time=${ms} ms`, 'sys');
+          }, seq * 200);
+        });
+        break;
+      }
+      case 'decrypt': {
+        let stepCount = 0;
+        const targetMsg = '12 SDMCET members verified';
+        const lineEl = document.createElement('div');
+        lineEl.className = 'term-line term-line--warn';
+        if (terminalOutput) terminalOutput.appendChild(lineEl);
+        const iv = setInterval(() => {
+          stepCount += 1;
+          if (stepCount >= 16) {
+            clearInterval(iv);
+            lineEl.className = 'term-line term-line--sys';
+            lineEl.textContent = targetMsg;
+          } else {
+            let scramble = '';
+            for (let k = 0; k < targetMsg.length; k++) {
+              scramble += CIPHER_GLYPHS[Math.floor(Math.random() * CIPHER_GLYPHS.length)];
+            }
+            lineEl.textContent = scramble;
+          }
+        }, 45);
+        break;
+      }
+      case 'audio':
+        if (audioToggleBtn) audioToggleBtn.click();
+        appendTermLine(`Audio subsystem toggled: ${AudioFX.enabled ? 'ONLINE' : 'MUTED'}`, 'accent');
+        break;
+      case 'matrix':
+        document.body.classList.toggle('matrix-mode');
+        appendTermLine('Chromatic overlay toggled.', 'accent');
+        break;
+      case 'glitch':
+        document.body.classList.add('global-glitch');
+        AudioFX.tick(180);
+        appendTermLine('[!] SIGNAL INTERFERENCE DETECTED', 'err');
+        setTimeout(() => document.body.classList.remove('global-glitch'), 1800);
+        break;
+      case 'hq':
+      case 'home':
+        appendTermLine('Opening home page...', 'sys');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 350);
+        break;
+      default:
+        appendTermLine(`Command not found: ${cmd}. Type 'help' for valid commands.`, 'err');
+    }
+  }
+
+  if (terminalForm && terminalInput) {
+    terminalForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = terminalInput.value;
+      if (val.trim()) {
+        commandHistory.unshift(val);
+        if (commandHistory.length > 50) commandHistory.pop();
+        historyCursor = -1;
+      }
+      terminalInput.value = '';
+      executeTerminalCommand(val);
+    });
+
+    terminalInput.addEventListener('keydown', (e) => {
+      if (e.key && e.key.length === 1) AudioFX.keyClick();
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (historyCursor + 1 < commandHistory.length) {
+          historyCursor += 1;
+          terminalInput.value = commandHistory[historyCursor];
+        }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (historyCursor > 0) {
+          historyCursor -= 1;
+          terminalInput.value = commandHistory[historyCursor];
+        } else {
+          historyCursor = -1;
+          terminalInput.value = '';
+        }
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        const current = terminalInput.value.trim().toLowerCase();
+        if (!current) return;
+        const match = AVAILABLE_COMMANDS.find((c) => c.startsWith(current));
+        if (match) terminalInput.value = match;
+      }
+    });
+  }
+
+  // Local Photo Sync & Drag-Drop Override
+  const syncPhotosBtn = document.getElementById('sync-photos-btn');
+  const photoFileInput = document.getElementById('photo-file-input');
+
+  if (syncPhotosBtn && photoFileInput) {
+    syncPhotosBtn.addEventListener('click', () => photoFileInput.click());
+    photoFileInput.addEventListener('change', (e) => {
+      bindUploadedPhotos(e.target.files);
+      photoFileInput.value = '';
+    });
+  }
+
+  window.addEventListener('dragover', (e) => {
+    if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
+      e.preventDefault();
+    }
   });
 
-  document.querySelectorAll('a, button, .nav-pill-btn').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+  window.addEventListener('drop', (e) => {
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+      e.preventDefault();
+      bindUploadedPhotos(e.dataTransfer.files);
+    }
   });
 
-  resize();
-  initGalaxyStars();
-  requestAnimationFrame(render);
+  /* =========================================================================
+     9. RESIZE & CAROUSEL INIT
+     ========================================================================= */
+  let sWidth = Math.max(320, window.innerWidth || 1280);
 
+  function handleResize() {
+    sWidth = Math.max(320, window.innerWidth || 1280);
+    cachedViewportWidth = sWidth;
+    layoutCarousel();
+  }
+
+  window.addEventListener('resize', handleResize);
+  handleResize();
+  buildCarouselCards();
+
+  // Smooth GSAP Page Entrance Choreography
+  if (hasGSAP && !prefersReduced) {
+    const introTl = window.gsap.timeline({ defaults: { ease: 'power3.out' } });
+    introTl
+      .from('.editorial-headline', { y: 20, opacity: 0, duration: 0.65 })
+      .from('.carousel-stage-wrapper', { y: 24, opacity: 0, duration: 0.7 }, '-=0.38')
+      .from('.carousel-footer-controls', { y: 12, opacity: 0, duration: 0.45 }, '-=0.35');
+  }
 })();

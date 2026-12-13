@@ -1,0 +1,117 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-11T17:01:46.976Z",
+        "reason": "Agent: design_language.md specifies Plus Jakarta Sans as the site UI font."
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "agents.html",
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T17:02:04.931Z",
+        "reason": "Agent: design_language.md documents selective accent lighting and localized glows as part of this incumbent HUD system."
+      },
+      {
+        "rule": "radial-halo",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T17:02:40.221Z",
+        "reason": "Agent: design_language.md calls for volumetric ambient lighting; this muted radial wash is the archive background atmosphere."
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T17:02:42.407Z",
+        "reason": "Agent: the logo starts transparent for its fade-up animation and reaches full visibility after 0.8 seconds."
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "loader.html"
+        ],
+        "createdAt": "2026-12-11T17:02:44.614Z",
+        "reason": "Agent: loader.html moves a sheen over a masked static logo; it does not scroll or conceal content."
+      },
+      {
+        "rule": "overused-font",
+        "value": "space grotesk",
+        "createdAt": "2026-12-11T18:13:08.056Z",
+        "reason": "User confirmed reference project_exe_akshil_patel_portfolio.html specifies Space Grotesk display font."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-11T18:13:08.440Z",
+        "reason": "User confirmed reference project_exe_akshil_patel_portfolio.html specifies Inter body font."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T18:14:00.174Z",
+        "reason": "Reference comp project_exe_akshil_patel_portfolio.html uses radial-gradient background-clip text for .dither-headline halftone hover mask, not decorative gradient text."
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-11T18:14:00.526Z",
+        "reason": "Reference comp project_exe_akshil_patel_portfolio.html uses radial-gradient background-clip text for .dither-headline halftone hover mask, not decorative gradient text."
+      },
+      {
+        "rule": "pulsing-dot",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T18:14:00.879Z",
+        "reason": "Reference comp project_exe_akshil_patel_portfolio.html specifies pulsing dot in hero eyebrow pill."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T18:14:01.238Z",
+        "reason": "Reference comp project_exe_akshil_patel_portfolio.html uses numbered monospace index labels above section headings."
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "agents.html"
+        ],
+        "createdAt": "2026-12-11T18:14:01.591Z",
+        "reason": "Matches numbered monospace index heading convention from reference comp project_exe_akshil_patel_portfolio.html."
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-11T18:49:38.426Z",
+        "reason": "Explicitly specified by user prompt (0x00 // ENTROPY eyebrow replay trigger) and reference file anonymous_cyber_club_hq.html."
+      }
+    ]
+  }
+}
