@@ -37,6 +37,7 @@ const VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
   uniform float uScrollZ;
   uniform float uScrollVel;
+  uniform float uWarpVelocity;
   uniform float uPixelRatio;
 
   attribute float aSize;
@@ -69,12 +70,12 @@ const VERTEX_SHADER = /* glsl */ `
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mvPosition;
 
-    // Radial screen-space direction for subtle scroll-velocity streak elongation
+    // Radial screen-space direction for scroll-velocity & optical warp elongation
     vec2 ndc = gl_Position.xy / max(0.0001, abs(gl_Position.w));
     float radialLen = length(ndc);
     vDir = radialLen > 0.001 ? normalize(ndc) : vec2(0.0, 1.0);
 
-    float velNorm = clamp(abs(uScrollVel) * 0.045, 0.0, 1.0);
+    float velNorm = clamp(abs(uScrollVel) * 0.045 + abs(uWarpVelocity) * 0.065, 0.0, 1.0);
     vStretch = velNorm * (0.35 + 0.65 * clamp(radialLen, 0.0, 1.2)) * (1.0 - aBokeh * 0.5);
 
     float depthScale = 90.0 / max(8.0, -mvPosition.z);
@@ -156,8 +157,9 @@ export function initSpaceBackground() {
   renderer.setSize(window.innerWidth, window.innerHeight, false);
 
   const scene = new THREE.Scene();
+  const BASE_FOV = 54;
   const camera = new THREE.PerspectiveCamera(
-    54,
+    BASE_FOV,
     window.innerWidth / Math.max(1, window.innerHeight),
     0.1,
     300
@@ -253,6 +255,7 @@ export function initSpaceBackground() {
     uTime: { value: 0 },
     uScrollZ: { value: 0 },
     uScrollVel: { value: 0 },
+    uWarpVelocity: { value: 0 },
     uPixelRatio: { value: Math.min(window.devicePixelRatio || 1, 2) }
   };
 
@@ -269,16 +272,36 @@ export function initSpaceBackground() {
   points.frustumCulled = false;
   scene.add(points);
 
-  // Damped pointer & scroll state
+  // Damped pointer, scroll & optical warp burst state
   const pointer = { targetX: 0, targetY: 0, x: 0, y: 0 };
   let targetScrollY = window.scrollY || 0;
   let dampedScrollY = targetScrollY;
   let prevDampedScrollY = targetScrollY;
   let dampedScrollVel = 0;
   let idleZ = 0;
+  let warpVel = 0;
+  let warpZ = 0;
+  let depthNudgeVel = 0;
+  let depthNudgeZ = 0;
+  let fovSwell = 0;
   let rafId = null;
   let lastNow = performance.now();
   let destroyed = false;
+
+  function triggerWarpBurst(direction = 1) {
+    if (prefersReduced || destroyed) return;
+    const dir = direction < 0 ? -1 : 1;
+    warpVel = dir * 18.0;
+  }
+
+  function nudgeDepth(direction = 1) {
+    if (prefersReduced || destroyed) return;
+    const mag = typeof direction === 'number' && Number.isFinite(direction)
+      ? Math.max(-3, Math.min(3, direction))
+      : 1;
+    if (mag === 0) return;
+    depthNudgeVel = Math.max(-24, Math.min(24, depthNudgeVel + mag * 8.5));
+  }
 
   function onPointerMove(e) {
     const w = Math.max(1, window.innerWidth);
@@ -337,14 +360,39 @@ export function initSpaceBackground() {
     pointer.x += (pointer.targetX - pointer.x) * 0.065;
     pointer.y += (pointer.targetY - pointer.y) * 0.065;
 
-    // Smoothly damped scroll depth + velocity streak
+    // Smoothly damped scroll depth + optical warp burst decay
     dampedScrollY += (targetScrollY - dampedScrollY) * 0.08;
     const rawVel = (dampedScrollY - prevDampedScrollY) / Math.max(0.008, dt);
     prevDampedScrollY = dampedScrollY;
     dampedScrollVel += (rawVel * 0.015 - dampedScrollVel) * 0.12;
 
-    uniforms.uScrollZ.value = dampedScrollY * 0.022 + idleZ;
+    if (!prefersReduced && Math.abs(warpVel) > 0.005) {
+      warpZ += warpVel * dt * 2.2;
+      warpVel *= Math.exp(-dt * 5.2);
+      if (Math.abs(warpVel) < 0.01) warpVel = 0;
+    } else {
+      warpVel = 0;
+    }
+
+    if (!prefersReduced && Math.abs(depthNudgeVel) > 0.005) {
+      depthNudgeZ += depthNudgeVel * dt * 1.9;
+      depthNudgeVel *= Math.exp(-dt * 4.4);
+      if (Math.abs(depthNudgeVel) < 0.01) depthNudgeVel = 0;
+    } else {
+      depthNudgeVel = 0;
+    }
+
+    const combinedWarp = Math.abs(warpVel) + Math.abs(depthNudgeVel) * 0.45;
+    const targetFovBoost = prefersReduced ? 0 : Math.min(4.0, (combinedWarp / 18.0) * 4.0);
+    fovSwell += (targetFovBoost - fovSwell) * Math.min(1, dt * 14);
+    if (Math.abs(camera.fov - (BASE_FOV + fovSwell)) > 0.01) {
+      camera.fov = BASE_FOV + fovSwell;
+      camera.updateProjectionMatrix();
+    }
+
+    uniforms.uScrollZ.value = dampedScrollY * 0.022 + idleZ + warpZ + depthNudgeZ;
     uniforms.uScrollVel.value = prefersReduced ? 0 : dampedScrollVel;
+    uniforms.uWarpVelocity.value = prefersReduced ? 0 : (warpVel + depthNudgeVel * 0.55);
 
     // Subtle 3D spherical camera orbit + responsive parallax tilt
     const px = prefersReduced ? 0 : pointer.x;
@@ -386,9 +434,21 @@ export function initSpaceBackground() {
     if (typeof window !== 'undefined') window.__anonSpaceBg = null;
   }
 
-  activeInstance = { destroy };
+  activeInstance = { destroy, triggerWarpBurst, nudgeDepth };
   if (typeof window !== 'undefined') window.__anonSpaceBg = activeInstance;
   return activeInstance;
+}
+
+export function triggerWarpBurst(direction = 1) {
+  if (activeInstance && typeof activeInstance.triggerWarpBurst === 'function') {
+    activeInstance.triggerWarpBurst(direction);
+  }
+}
+
+export function nudgeDepth(direction = 1) {
+  if (activeInstance && typeof activeInstance.nudgeDepth === 'function') {
+    activeInstance.nudgeDepth(direction);
+  }
 }
 
 if (typeof document !== 'undefined') {

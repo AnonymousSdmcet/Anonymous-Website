@@ -12,7 +12,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin />
   <link rel="stylesheet" href="style.css?v=20261213n" />
+  <style>html.anon-warp-prep body>header,html.anon-warp-prep body>main,html.anon-warp-prep body>footer{opacity:0;}</style>
+  <script>(function(){try{var r=sessionStorage.getItem('anon_warp_enter');if(r){var p=JSON.parse(r);if(p&&Date.now()-p.ts<5000){window.__anonWarpEntering=true;document.documentElement.classList.add('anon-warp-prep');}}}catch(_){}})();</script>
 </head>
 <body>
   <canvas id="space-canvas" aria-hidden="true"></canvas>
@@ -45,9 +49,10 @@
       <a href="index.html#directive" class="header-link" data-act-jump="1">Mission</a>
       <a href="index.html#capabilities" class="header-link" data-act-jump="2">Tracks</a>
       <a href="index.html#handshake" class="header-link" data-act-jump="3">Connect</a>
+      <a href="events.html" class="header-link">Events</a>
       <a href="agents.html" class="header-link">Team</a>
       <span class="nav-sep" aria-hidden="true"></span>
-      <a href="https://anonymous-contact-page.vercel.app" target="_blank" rel="noopener noreferrer" class="header-link header-link--cta">Contact Us &#x2197;</a>
+      <a href="contact.html" class="header-link header-link--cta">Contact Us</a>
       <button id="audio-toggle" class="header-link header-link--utility" type="button" aria-label="Toggle Sound">
         <span class="audio-wave" aria-hidden="true">
           <span></span><span></span><span></span><span></span>
@@ -214,7 +219,7 @@
           <a href="agents.html" class="hero-cta-btn hero-cta-btn--secondary">
             Meet the Team
           </a>
-          <a href="https://anonymous-contact-page.vercel.app" target="_blank" rel="noopener noreferrer" class="hero-cta-btn hero-cta-btn--secondary">
+          <a href="contact.html" class="hero-cta-btn hero-cta-btn--secondary">
             Contact Us
           </a>
         </div>
@@ -245,7 +250,7 @@
         <div class="footer-links-stack">
           <div class="footer-link-row">
             <a href="#hero-section" data-act-jump="0">Home</a>
-            <a href="#hero-section" data-act-jump="1">Events</a>
+            <a href="events.html">Events</a>
             <a href="agents.html">Team</a>
             <a href="#cli" id="footer-cli-link">Terminal</a>
           </div>
@@ -253,7 +258,7 @@
             <a href="https://github.com/AnonymousSdmcet" target="_blank" rel="noopener noreferrer">GitHub</a>
             <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
             <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://anonymous-contact-page.vercel.app" target="_blank" rel="noopener noreferrer">Contact &#x2197;</a>
+            <a href="contact.html">Contact</a>
           </div>
         </div>
       </div>
@@ -312,8 +317,9 @@
 
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
-  <script type="module" src="js/space-bg.js?v=20261213s"></script>
-  <script src="js/sound-fx.js?v=20261213s" defer></script>
-  <script src="app.js?v=20261213s" defer></script>
+  <script type="module" src="js/space-bg.js?v=20261214g"></script>
+  <script src="js/sound-fx.js?v=20261214f" defer></script>
+  <script src="js/page-transition.js?v=20261214h" defer></script>
+  <script src="app.js?v=20261214h" defer></script>
 </body>
 </html>

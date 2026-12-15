@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anonymous — Events at SDMCET</title>
+  <meta name="description" content="Explore past workshops, CTFs, OSINT manhunts, and security labs hosted by Anonymous Cybersecurity Club at SDMCET Dharwad." />
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- Typography: Plus Jakarta Sans, Space Grotesk & Share Tech Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin />
+  <link rel="stylesheet" href="events.css?v=20261215a" />
+  <style>html.anon-warp-prep body>header,html.anon-warp-prep body>main,html.anon-warp-prep body>footer{opacity:0;}</style>
+  <script>(function(){try{var r=sessionStorage.getItem('anon_warp_enter');if(r){var p=JSON.parse(r);if(p&&Date.now()-p.ts<5000){window.__anonWarpEntering=true;document.documentElement.classList.add('anon-warp-prep');}}}catch(_){}})();</script>
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div id="volumetric-fog" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header id="main-nav" class="editorial-header editorial-header--fixed">
+    <div class="brand-cluster">
+      <a href="index.html" class="brand-signature" aria-label="Anonymous Home">
+        <span class="brand-wordmark">ANONYMOUS</span>
+      </a>
+      <span id="badge-boot2kali">Boot2Kali</span>
+    </div>
+
+    <nav class="header-nav-links" aria-label="Primary Navigation">
+      <a href="index.html#identity" class="header-link">Home</a>
+      <a href="index.html#directive" class="header-link">Mission</a>
+      <a href="index.html#capabilities" class="header-link">Tracks</a>
+      <a href="index.html#handshake" class="header-link">Connect</a>
+      <a href="events.html" class="header-link active" aria-current="page">Events</a>
+      <a href="agents.html" class="header-link">Team</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="contact.html" class="header-link header-link--cta">Contact Us</a>
+      <button id="audio-toggle" class="header-link header-link--utility" type="button" aria-label="Toggle Sound">
+        <span class="audio-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span id="audio-label">Sound: Off</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main 3D Perspective Depth Corridor Viewport -->
+  <main class="events-viewport">
+    <section class="events-editorial-header" aria-label="Events Overview">
+      <div class="events-eyebrow-row">
+        <span class="events-eyebrow">Chronology &middot; SDMCET Dharwad</span>
+        <span id="event-depth-counter" class="event-depth-counter" aria-live="polite">01 / 07</span>
+      </div>
+      <h1 class="events-headline">Workshops, CTFs &amp; Field Drills</h1>
+      <p class="events-subtitle">
+        Navigate forward or backward through Anonymous sessions along the depth corridor.
+      </p>
+    </section>
+
+    <!-- Centered 3D Perspective Stage (perspective: 1400px, max-width: 820px) -->
+    <section id="corridor-stage" class="corridor-stage" aria-label="Events Depth Corridor" tabindex="0">
+      <div id="corridor-track" class="corridor-track" aria-live="polite"></div>
+    </section>
+
+    <!-- Chronology Scrubber Bar & Circular Prev/Next Controls -->
+    <section class="corridor-controls-shell" aria-label="Timeline Navigation">
+      <div class="corridor-nav-row">
+        <button id="prev-event-btn" class="corridor-circle-btn" type="button" aria-label="Previous Event" title="Previous Event (Left Arrow)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <div id="chronology-scrubber" class="chronology-scrubber" role="tablist" aria-label="Event Chronology">
+          <div class="scrubber-rail" aria-hidden="true">
+            <div id="scrubber-progress-fill" class="scrubber-progress-fill"></div>
+          </div>
+          <div id="scrubber-stops" class="scrubber-stops"></div>
+        </div>
+
+        <button id="next-event-btn" class="corridor-circle-btn" type="button" aria-label="Next Event" title="Next Event (Right Arrow)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="corridor-hint-line" aria-hidden="true">
+        <span>Scroll, drag, or use &larr; / &rarr; arrow keys to glide</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- Terminal Toggle Button -->
+  <button id="terminal-toggle-btn" class="visible" type="button" aria-label="Open Terminal" title="Open Terminal (Ctrl + `)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <polyline points="4 17 10 11 4 5" />
+      <line x1="12" y1="19" x2="20" y2="19" />
+    </svg>
+  </button>
+
+  <!-- Interactive Terminal -->
+  <section id="cyber-terminal" aria-label="Anonymous Terminal">
+    <div id="terminal-header">
+      <div class="term-dots">
+        <button id="term-close-btn" class="term-dot term-dot--close" type="button" aria-label="Close Terminal"></button>
+        <button id="term-min-btn" class="term-dot term-dot--min" type="button" aria-label="Minimize Terminal"></button>
+        <button id="term-max-btn" class="term-dot term-dot--max" type="button" aria-label="Maximize Terminal"></button>
+      </div>
+      <span class="term-title">Anonymous Terminal</span>
+      <span style="width: 36px;"></span>
+    </div>
+    <div id="terminal-output"></div>
+    <form id="terminal-form" autocomplete="off">
+      <div id="terminal-input-row">
+        <span class="term-prompt">guest@anon:~$</span>
+        <input id="terminal-input" type="text" spellcheck="false" placeholder="type 'help' or 'event 1'..." aria-label="Terminal command input" />
+      </div>
+    </form>
+  </section>
+
+  <script src="vendor/gsap.min.js" defer></script>
+  <script type="module" src="js/space-bg.js?v=20261214g"></script>
+  <script src="js/sound-fx.js?v=20261214f" defer></script>
+  <script src="js/page-transition.js?v=20261214h" defer></script>
+  <script src="events.js?v=20261215a" defer></script>
+</body>
+</html>

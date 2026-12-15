@@ -1920,7 +1920,7 @@
   };
   const requestedHash = (window.location.hash || '').toLowerCase();
 
-  if (prefersReduced || requestedHash in HASH_TO_ACT) {
+  if (prefersReduced || requestedHash in HASH_TO_ACT || window.__anonWarpEntering) {
     completeIntroHandoff();
     if (requestedHash in HASH_TO_ACT) {
       requestAnimationFrame(() => scrollToHeroAct(HASH_TO_ACT[requestedHash]));

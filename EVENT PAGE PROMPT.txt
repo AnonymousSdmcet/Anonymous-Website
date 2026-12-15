@@ -1,0 +1,6 @@
+Build the Events page for Anonymous Cybersecurity Club (SDMCET Dharwad) using a "3D Perspective Depth Corridor" synchronized with the persistent Three.js 3D starfield (#space-canvas):
+- Expose a nudgeDepth(direction) impulse hook in space-bg.js so navigating forward or backward through events glides the 3D starfield briefly along the Z-axis.
+- Arrange the club's events in a centered 3D perspective stage (perspective: 1400px, max-width: 820px):
+  * The active event sits crisp and elevated at translateZ(0) in a translucent split photo + editorial glass panel.
+  * Past events stack progressively deeper along the Z-axis behind it (decreasing scale, vertical lift, reduced opacity, and progressive depth-of-field blur).
+- Provide a sleek horizontal chronology scrubber bar beneath the stage showing event dates/titles, plus keyboard arrow keys, wheel/drag support, and Prev/Next circular arrows to glide smoothly through the timeline.

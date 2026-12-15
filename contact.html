@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anonymous — Contact Us at SDMCET</title>
+  <meta name="description" content="Connect with Anonymous, the student-led cybersecurity club at SDMCET Dharwad." />
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- Typography: Plus Jakarta Sans, Space Grotesk & Share Tech Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin />
+  <link rel="stylesheet" href="contact.css?v=20261214e" />
+  <style>html.anon-warp-prep body>header,html.anon-warp-prep body>main,html.anon-warp-prep body>footer{opacity:0;}</style>
+  <script>(function(){try{var r=sessionStorage.getItem('anon_warp_enter');if(r){var p=JSON.parse(r);if(p&&Date.now()-p.ts<5000){window.__anonWarpEntering=true;document.documentElement.classList.add('anon-warp-prep');}}}catch(_){}})();</script>
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div id="volumetric-fog" aria-hidden="true"></div>
+
+  <!-- Transparent Shared Navigation Header -->
+  <header id="main-nav" class="editorial-header editorial-header--fixed">
+    <div class="brand-cluster">
+      <a href="index.html" class="brand-signature" aria-label="Anonymous Home">
+        <span class="brand-wordmark">ANONYMOUS</span>
+      </a>
+      <span id="badge-boot2kali">Boot2Kali</span>
+    </div>
+
+    <nav class="header-nav-links" aria-label="Primary Navigation">
+      <a href="index.html#identity" class="header-link">Home</a>
+      <a href="index.html#directive" class="header-link">Mission</a>
+      <a href="index.html#capabilities" class="header-link">Tracks</a>
+      <a href="index.html#handshake" class="header-link">Connect</a>
+      <a href="events.html" class="header-link">Events</a>
+      <a href="agents.html" class="header-link">Team</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="contact.html" class="header-link header-link--cta active" aria-current="page">Contact Us</a>
+      <button id="audio-toggle" class="header-link header-link--utility" type="button" aria-label="Toggle Sound">
+        <span class="audio-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span id="audio-label">Sound: Off</span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="chapters-root">
+    <!-- CHAPTER 1: HERO (Globe shifted right, left-aligned typography) -->
+    <section id="chapter-hero" class="chapter chapter--hero" aria-label="Introduction">
+      <div class="hero-copy-col">
+        <div class="live-clock-row">
+          <span class="clock-dot" aria-hidden="true"></span>
+          <span id="ist-clock" class="live-clock-text">Dharwad, India &middot; --:--:-- IST</span>
+        </div>
+
+        <h1 class="hero-title">Get in touch.</h1>
+        <p class="hero-subtitle">
+          Student-led cybersecurity collective at SDMCET Dharwad. Reach us directly for workshops, capture-the-flag collaborations, or open campus sessions.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="pill-btn pill-btn--primary" id="hero-copy-email" data-copy="anonymous@sdmcet.ac.in">
+            <span class="pill-copy-label">anonymous@sdmcet.ac.in</span>
+          </button>
+          <button type="button" class="pill-btn pill-btn--secondary" id="focus-dharwad-btn">
+            Focus Dharwad
+          </button>
+        </div>
+
+        <button type="button" class="scroll-explore-btn" id="scroll-explore-btn">
+          <span>Scroll to explore</span>
+          <span aria-hidden="true">&darr;</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: CHANNELS BENTO (Globe on left, Frosted Bento on right 54%) -->
+    <section id="chapter-channels" class="chapter chapter--channels" aria-label="Direct Channels">
+      <div class="channels-right-stage">
+        <div class="channels-header">
+          <h2 class="section-title">Channels &amp; Sessions</h2>
+          <p class="section-sub">Connect with our team online or join our weekly technical sessions on campus.</p>
+        </div>
+
+        <div class="bento-grid" id="channels-bento-grid">
+          <!-- Card 1: Direct Email (Wide span) -->
+          <article class="bento-card bento-card--wide" data-spotlight>
+            <div class="bento-top">
+              <span class="bento-tag">Direct Email</span>
+              <button type="button" class="bento-copy-chip" data-copy="anonymous@sdmcet.ac.in" aria-label="Copy club email address">
+                <span class="chip-label">Copy</span>
+              </button>
+            </div>
+            <h3 class="bento-heading">anonymous@sdmcet.ac.in</h3>
+            <p class="bento-desc">General club desk, workshop invitations, CTF collaborations, and campus inquiries.</p>
+            <a href="mailto:anonymous@sdmcet.ac.in" class="bento-action-link">
+              <span>Send email</span>
+              <span aria-hidden="true">&#x2197;</span>
+            </a>
+          </article>
+
+          <!-- Card 2: GitHub -->
+          <a href="https://github.com/AnonymousSdmcet" target="_blank" rel="noopener noreferrer" class="bento-card bento-card--link" data-spotlight>
+            <div class="bento-top">
+              <span class="bento-tag">Code &amp; Writeups</span>
+              <span class="bento-arrow" aria-hidden="true">&#x2197;</span>
+            </div>
+            <h3 class="bento-heading">GitHub</h3>
+            <p class="bento-desc">Challenge source, tooling, and CTF writeups at AnonymousSdmcet.</p>
+          </a>
+
+          <!-- Card 3: Instagram -->
+          <a href="https://link.orchid.ai/1M5z86J9" target="_blank" rel="noopener noreferrer" class="bento-card bento-card--link" data-spotlight>
+            <div class="bento-top">
+              <span class="bento-tag">Community</span>
+              <span class="bento-arrow" aria-hidden="true">&#x2197;</span>
+            </div>
+            <h3 class="bento-heading">Instagram</h3>
+            <p class="bento-desc">Event dispatches, lab recaps, and campus announcements.</p>
+          </a>
+
+          <!-- Card 4: Split LinkedIn | Open Sessions -->
+          <article class="bento-card bento-card--split bento-card--wide" data-spotlight>
+            <a href="https://link.orchid.ai/fgw8qR8h" target="_blank" rel="noopener noreferrer" class="split-half split-half--link">
+              <div class="bento-top">
+                <span class="bento-tag">Network</span>
+                <span class="bento-arrow" aria-hidden="true">&#x2197;</span>
+              </div>
+              <h3 class="bento-heading">LinkedIn</h3>
+              <p class="bento-desc">Speaker talks &amp; club milestones.</p>
+            </a>
+
+            <div class="split-divider" aria-hidden="true"></div>
+
+            <div class="split-half">
+              <div class="bento-top">
+                <span class="bento-tag">Open Sessions</span>
+                <span class="session-status">Weekly</span>
+              </div>
+              <h3 class="bento-heading">Saturdays</h3>
+              <p class="bento-desc">CSE Block, SDMCET Dharwad.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: CAMPUS HORIZON FINALE (Globe centered below at colossal horizon scale) -->
+    <section id="chapter-horizon" class="chapter chapter--horizon" aria-label="Campus Location">
+      <div class="horizon-center-copy">
+        <div class="campus-badge-row">
+          <span class="campus-tag">On Campus</span>
+        </div>
+        <h2 class="horizon-title">SDMCET, Dharwad.</h2>
+        <p class="horizon-address">
+          Shri Dharmasthala Manjunatheshwara College of Engineering and Technology, Dhavalagiri, Dharwad, Karnataka 580002
+        </p>
+
+        <div class="horizon-actions">
+          <button type="button" class="pill-btn pill-btn--ghost" id="copy-coords-btn" data-copy="15.4589° N, 75.0078° E">
+            <span class="pill-copy-label">15.4589&deg; N, 75.0078&deg; E</span>
+          </button>
+          <a href="https://www.google.com/maps/search/?api=1&query=15.4589,75.0078" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--primary">
+            <span>Open in Google Maps</span>
+            <span aria-hidden="true">&#x2197;</span>
+          </a>
+        </div>
+      </div>
+
+      <footer class="single-line-footer">
+        <span>&copy; 2026 Anonymous Cybersecurity Club, SDMCET Dharwad</span>
+        <div class="footer-right-links">
+          <a href="events.html" class="footer-inline-link">Events</a>
+          <a href="agents.html" class="footer-inline-link">Team</a>
+          <button type="button" id="footer-back-to-top" class="footer-inline-link footer-top-btn">Back to top &uarr;</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/sound-fx.js?v=20261214f" defer></script>
+  <script src="js/page-transition.js?v=20261214h" defer></script>
+  <script type="module" src="contact.js?v=20261214h"></script>
+</body>
+</html>
