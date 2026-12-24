@@ -16,14 +16,16 @@
     index: 0,
     events: 1,
     agents: 2,
-    contact: 3
+    about: 3,
+    contact: 4
   };
 
   const ROUTE_PREFETCH_ASSETS = {
     index: ['index.html', 'style.css?v=20261213n', 'app.js?v=20261214h'],
     events: ['events.html', 'events.css?v=20261215a', 'events.js?v=20261215a'],
     agents: ['agents.html', 'agents.css?v=20261213s', 'agents.js?v=20261213s'],
-    contact: ['contact.html', 'contact.css?v=20261214e', 'contact.js?v=20261214h']
+    about: ['about.html', 'about.css?v=20261223b', 'js/about-games.js?v=20261223b', 'about.js?v=20261223b'],
+    contact: ['contact.html', 'contact.css?v=20261223a', 'contact.js?v=20261223a']
   };
 
   const prefetchedUrls = new Set();
@@ -35,6 +37,7 @@
   function getRouteKey(pathname) {
     const clean = (pathname || '').toLowerCase();
     if (clean.includes('contact')) return 'contact';
+    if (clean.includes('about')) return 'about';
     if (clean.includes('agents')) return 'agents';
     if (clean.includes('events')) return 'events';
     return 'index';
@@ -71,6 +74,7 @@
   }
 
   function prefetchRouteBundle(targetHref) {
+    if (window.location.protocol === 'file:') return;
     const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     if (conn && (conn.saveData || conn.effectiveType === '2g' || conn.effectiveType === 'slow-2g')) {
       return;

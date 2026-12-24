@@ -12,8 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" crossorigin />
+  <link rel="preload" href="vendor/three.min.js" as="script" />
   <link rel="stylesheet" href="agents.css?v=20261213s" />
   <style>html.anon-warp-prep body>header,html.anon-warp-prep body>main,html.anon-warp-prep body>footer{opacity:0;}</style>
   <script>(function(){try{var r=sessionStorage.getItem('anon_warp_enter');if(r){var p=JSON.parse(r);if(p&&Date.now()-p.ts<5000){window.__anonWarpEntering=true;document.documentElement.classList.add('anon-warp-prep');}}}catch(_){}})();</script>
@@ -33,12 +32,10 @@
     </div>
 
     <nav class="header-nav-links" aria-label="Primary Navigation">
-      <a href="index.html#identity" class="header-link">Home</a>
-      <a href="index.html#directive" class="header-link">Mission</a>
-      <a href="index.html#capabilities" class="header-link">Tracks</a>
-      <a href="index.html#handshake" class="header-link">Connect</a>
+      <a href="index.html" class="header-link">Home</a>
       <a href="events.html" class="header-link">Events</a>
       <a href="agents.html" class="header-link active" aria-current="page">Team</a>
+      <a href="about.html" class="header-link">About</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a href="contact.html" class="header-link header-link--cta">Contact Us</a>
       <button id="audio-toggle" class="header-link header-link--utility" type="button" aria-label="Toggle Sound">
@@ -150,7 +147,8 @@
   </section>
 
   <script src="vendor/gsap.min.js" defer></script>
-  <script type="module" src="js/space-bg.js?v=20261214g"></script>
+  <script src="vendor/three.min.js" defer></script>
+  <script src="js/space-bg.js?v=20261218b" defer></script>
   <script src="js/sound-fx.js?v=20261214f" defer></script>
   <script src="js/page-transition.js?v=20261214h" defer></script>
   <script src="agents.js?v=20261213s" defer></script>

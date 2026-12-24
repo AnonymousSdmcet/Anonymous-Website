@@ -101,26 +101,48 @@ async function copyText(text) {
   }
 }
 
+const toastEl = document.getElementById('contact-toast');
+const toastTextEl = document.getElementById('contact-toast-text');
+let toastTimer = null;
+
+function showToast(message, variant = 'copy') {
+  if (!toastEl || !toastTextEl) return;
+  toastTextEl.textContent = message;
+  toastEl.classList.toggle('is-focus-toast', variant === 'focus');
+  toastEl.classList.add('is-visible');
+  toastEl.setAttribute('aria-hidden', 'false');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl.classList.remove('is-visible');
+    toastEl.setAttribute('aria-hidden', 'true');
+  }, 2100);
+}
+
+// Pointer-following subtle sheen on pill buttons
+document.querySelectorAll('.pill-btn').forEach((btn) => {
+  btn.addEventListener('pointermove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    btn.style.setProperty('--bx', `${(e.clientX - rect.left).toFixed(1)}px`);
+    btn.style.setProperty('--by', `${(e.clientY - rect.top).toFixed(1)}px`);
+  });
+});
+
 document.querySelectorAll('[data-copy]').forEach((btn) => {
   let resetTimer = null;
-  const labelSpan = btn.querySelector('.pill-copy-label, .chip-label') || btn;
-  const originalText = labelSpan.textContent;
 
   btn.addEventListener('click', async (e) => {
     e.stopPropagation();
     const val = btn.getAttribute('data-copy');
+    const toastMsg = btn.getAttribute('data-toast') || `Copied ${val}`;
     const ok = await copyText(val);
     if (ok) {
       AudioFX.tick(680);
       btn.classList.add('is-copied');
-      labelSpan.textContent = btn.classList.contains('bento-copy-chip')
-        ? 'Copied'
-        : `Copied ${val}`;
+      showToast(toastMsg, 'copy');
       clearTimeout(resetTimer);
       resetTimer = setTimeout(() => {
         btn.classList.remove('is-copied');
-        labelSpan.textContent = originalText;
-      }, 1800);
+      }, 1900);
     }
   });
 });
@@ -187,10 +209,17 @@ window.addEventListener(
    ========================================================================= */
 const focusDharwadBtn = document.getElementById('focus-dharwad-btn');
 let focusDharwadHandler = null;
+let focusResetTimer = null;
 if (focusDharwadBtn) {
   focusDharwadBtn.addEventListener('click', () => {
     AudioFX.tick(620);
     if (typeof focusDharwadHandler === 'function') focusDharwadHandler();
+    focusDharwadBtn.classList.add('is-focused');
+    showToast('Locked onto Dharwad · 15.4589° N, 75.0078° E', 'focus');
+    clearTimeout(focusResetTimer);
+    focusResetTimer = setTimeout(() => {
+      focusDharwadBtn.classList.remove('is-focused');
+    }, 2200);
   });
 }
 
@@ -459,12 +488,19 @@ async function initUnifiedSpaceAndGlobe() {
   const canvas = document.getElementById(CANVAS_ID);
   if (!canvas) return;
 
-  let THREE;
-  try {
-    THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
-  } catch (_) {
-    return;
+  let THREE = window.THREE || null;
+  if (!THREE && window.location.protocol !== 'file:') {
+    try {
+      THREE = await import('./vendor/three.module.min.js');
+    } catch (_) {
+      try {
+        THREE = await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
+      } catch (_) {
+        THREE = null;
+      }
+    }
   }
+  if (!THREE || !THREE.WebGLRenderer) return;
 
   let renderer;
   try {
@@ -497,12 +533,12 @@ async function initUnifiedSpaceAndGlobe() {
   const SUN_DIR = new THREE.Vector3(-0.84, 0.32, 0.38).normalize();
 
   /* -----------------------------------------------------------------------
-     A. OPTICAL 3D STARFIELD (1,800 CUSTOM GLSL POINTS ACROSS 3 STRATA)
+     A. OPTICAL 3D STARFIELD (380 CUSTOM GLSL POINTS ACROSS 3 STRATA)
      ----------------------------------------------------------------------- */
   const Z_MIN = -160.0;
   const Z_MAX = 10.0;
   const Z_SPAN = Z_MAX - Z_MIN;
-  const STAR_COUNT = 1800;
+  const STAR_COUNT = 380;
 
   const sPos = new Float32Array(STAR_COUNT * 3);
   const sSize = new Float32Array(STAR_COUNT);
@@ -513,58 +549,44 @@ async function initUnifiedSpaceAndGlobe() {
 
   const starPalette = [
     new THREE.Color('#f8fafc'),
+    new THREE.Color('#e2e8f0'),
     new THREE.Color('#cbd5e1'),
-    new THREE.Color('#94a3b8')
+    new THREE.Color('#94a3b8'),
+    new THREE.Color('#93c5fd')
   ];
-  const galacticTilt = new THREE.Euler(0.36, 0.0, -0.44);
-  const tmpV = new THREE.Vector3();
 
   for (let i = 0; i < STAR_COUNT; i++) {
     const r = i / STAR_COUNT;
     const i3 = i * 3;
-    let col = starPalette[i % starPalette.length];
+    let col = starPalette[i % 4];
 
-    if (r < 0.04) {
+    if (r < 0.05) {
       // Stratum 1: Foreground Defocused Bokeh
       sPos[i3] = (Math.random() - 0.5) * 95;
       sPos[i3 + 1] = (Math.random() - 0.5) * 64;
       sPos[i3 + 2] = Z_MIN + Math.random() * Z_SPAN;
-      sSize[i] = 2.8 + Math.random() * 2.5;
+      sSize[i] = 2.6 + Math.random() * 2.1;
       sBokeh[i] = 1.0;
       sSpeed[i] = 0.55 + Math.random() * 0.65;
-      col = Math.random() > 0.45 ? starPalette[1] : starPalette[2];
-    } else if (r < 0.32) {
+      col = Math.random() > 0.35 ? starPalette[2] : starPalette[4];
+    } else if (r < 0.38) {
       // Stratum 2: Mid-field crisp cool-white & slate pinpoints
       sPos[i3] = (Math.random() - 0.5) * 145;
       sPos[i3 + 1] = (Math.random() - 0.5) * 98;
       sPos[i3 + 2] = Z_MIN + Math.random() * Z_SPAN;
-      sSize[i] = 1.0 + Math.random() * 1.1;
+      sSize[i] = 1.15 + Math.random() * 1.1;
       sBokeh[i] = 0.0;
       sSpeed[i] = 0.8 + Math.random() * 1.4;
-      col = starPalette[Math.floor(Math.random() * starPalette.length)];
+      col = Math.random() < 0.14 ? starPalette[4] : starPalette[Math.floor(Math.random() * 4)];
     } else {
-      // Stratum 3: Tilted 3D galactic dust band + deep field
-      if (Math.random() < 0.64) {
-        const sx = (Math.random() - 0.5) * 210;
-        const sy = (Math.random() + Math.random() - 1.0) * 18;
-        const sz = Z_MIN + Math.random() * Z_SPAN;
-        tmpV.set(sx, sy, sz).applyEuler(galacticTilt);
-        sPos[i3] = tmpV.x;
-        sPos[i3 + 1] = tmpV.y;
-        sPos[i3 + 2] = Z_MIN + (((tmpV.z - Z_MIN) % Z_SPAN + Z_SPAN) % Z_SPAN);
-        sSize[i] = 0.65 + Math.random() * 0.72;
-      } else {
-        const theta = Math.random() * Math.PI * 2;
-        const phi = Math.acos(2 * Math.random() - 1);
-        const rad = 55 + Math.random() * 95;
-        sPos[i3] = rad * Math.sin(phi) * Math.cos(theta);
-        sPos[i3 + 1] = rad * Math.sin(phi) * Math.sin(theta);
-        sPos[i3 + 2] = Z_MIN + Math.random() * Z_SPAN;
-        sSize[i] = 0.6 + Math.random() * 0.68;
-      }
+      // Stratum 3: Evenly distributed deep field
+      sPos[i3] = (Math.random() - 0.5) * 220;
+      sPos[i3 + 1] = (Math.random() - 0.5) * 145;
+      sPos[i3 + 2] = Z_MIN + Math.random() * Z_SPAN;
+      sSize[i] = 0.8 + Math.random() * 0.8;
       sBokeh[i] = 0.0;
       sSpeed[i] = 0.7 + Math.random() * 1.5;
-      col = Math.random() > 0.35 ? starPalette[1] : starPalette[2];
+      col = Math.random() < 0.1 ? starPalette[4] : (Math.random() > 0.35 ? starPalette[1] : starPalette[3]);
     }
 
     sPhase[i] = Math.random() * Math.PI * 2;
@@ -607,13 +629,14 @@ async function initUnifiedSpaceAndGlobe() {
       varying float vBokeh;
       varying float vStretch;
       varying vec2 vDir;
+      varying float vPointSize;
 
       void main() {
         vec3 pos = position;
         pos.z = mod(pos.z + uScrollZ - (${Z_MIN.toFixed(1)}), ${Z_SPAN.toFixed(1)}) + (${Z_MIN.toFixed(1)});
-        float nearFade = 1.0 - smoothstep(2.0, 10.0, pos.z);
-        float farFade = smoothstep(-160.0, -112.0, pos.z);
-        float twinkle = 0.74 + 0.26 * sin(uTime * aSpeed + aPhase);
+        float nearFade = 1.0 - smoothstep(0.0, 8.0, pos.z);
+        float farFade = smoothstep(-160.0, -108.0, pos.z);
+        float twinkle = 0.78 + 0.22 * sin(uTime * aSpeed + aPhase);
         vAlpha = nearFade * farFade * twinkle;
         vColor = aColor;
         vBokeh = aBokeh;
@@ -622,10 +645,12 @@ async function initUnifiedSpaceAndGlobe() {
         vec2 ndc = gl_Position.xy / max(0.0001, abs(gl_Position.w));
         float radialLen = length(ndc);
         vDir = radialLen > 0.001 ? normalize(ndc) : vec2(0.0, 1.0);
-        float velNorm = clamp(abs(uScrollVel) * 0.045 + abs(uWarpVelocity) * 0.065, 0.0, 1.0);
+        float velNorm = clamp(abs(uScrollVel) * 0.055 + abs(uWarpVelocity) * 0.075, 0.0, 1.0);
         vStretch = velNorm * (0.35 + 0.65 * clamp(radialLen, 0.0, 1.2)) * (1.0 - aBokeh * 0.5);
-        float depthScale = 90.0 / max(8.0, -mvPosition.z);
-        gl_PointSize = clamp(aSize * uPixelRatio * depthScale * (1.0 + vStretch * 2.2), 1.0, 36.0);
+        float depthScale = 96.0 / max(10.0, -mvPosition.z);
+        float ptSize = clamp(aSize * uPixelRatio * depthScale * (1.0 + vStretch * 2.4), 1.6 * uPixelRatio, 38.0);
+        vPointSize = ptSize;
+        gl_PointSize = ptSize;
       }
     `,
     fragmentShader: `
@@ -634,6 +659,7 @@ async function initUnifiedSpaceAndGlobe() {
       varying float vBokeh;
       varying float vStretch;
       varying vec2 vDir;
+      varying float vPointSize;
 
       void main() {
         if (vAlpha <= 0.002) discard;
@@ -641,13 +667,15 @@ async function initUnifiedSpaceAndGlobe() {
         uv.y = -uv.y;
         vec2 dir = vDir;
         vec2 perp = vec2(-dir.y, dir.x);
-        vec2 warped = vec2(dot(uv, dir) / (1.0 + vStretch * 2.6), dot(uv, perp));
-        float d = length(warped) * (1.0 + vStretch * 0.65);
+        vec2 warped = vec2(dot(uv, dir) / (1.0 + vStretch * 2.8), dot(uv, perp));
+        float d = length(warped) * (1.0 + vStretch * 0.6);
         if (d > 0.5) discard;
+        float smallBoost = 1.0 - smoothstep(1.8, 5.5, vPointSize);
+        float coreExp = mix(22.0, 9.0, smallBoost);
         float falloff = vBokeh > 0.5
-          ? (1.0 - smoothstep(0.06, 0.5, d)) * 0.28 + exp(-d * d * 12.0) * 0.3
-          : exp(-d * d * 42.0) + (1.0 - smoothstep(0.0, 0.5, d)) * 0.24;
-        gl_FragColor = vec4(vColor, vAlpha * falloff * 0.78 * (1.0 - vStretch * 0.15));
+          ? (1.0 - smoothstep(0.08, 0.5, d)) * 0.34 + exp(-d * d * 10.0) * 0.36
+          : exp(-d * d * coreExp) + (1.0 - smoothstep(0.0, 0.5, d)) * mix(0.32, 0.55, smallBoost);
+        gl_FragColor = vec4(vColor, min(1.0, vAlpha * falloff * 0.72 * (1.0 - vStretch * 0.12)));
       }
     `,
     transparent: true,
@@ -778,7 +806,11 @@ async function initUnifiedSpaceAndGlobe() {
 
   window.__anonSpaceBg = { triggerWarpBurst };
 
+  let contextLost = false;
+  let rafId = null;
+
   function onResize() {
+    if (contextLost) return;
     const w = Math.max(1, window.innerWidth);
     const h = Math.max(1, window.innerHeight);
     const pr = Math.min(window.devicePixelRatio || 1, 2);
@@ -790,14 +822,37 @@ async function initUnifiedSpaceAndGlobe() {
     if (landUniforms) landUniforms.uPixelRatio.value = pr;
   }
   window.addEventListener('resize', onResize, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', onResize, { passive: true });
+  }
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    contextLost = true;
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  });
+  canvas.addEventListener('webglcontextrestored', () => {
+    contextLost = false;
+    onResize();
+    if (!document.hidden && rafId === null) {
+      lastNow = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  });
 
   function tick(now) {
+    if (contextLost) {
+      rafId = null;
+      return;
+    }
     const dt = Math.min(0.05, Math.max(0.001, (now - lastNow) * 0.001));
     lastNow = now;
 
     if (!prefersReduced) {
       starUniforms.uTime.value += dt;
-      idleZ += dt * 0.42;
+      idleZ += dt * 1.45;
       if (globeReady) {
         if (cloudUniforms) cloudUniforms.uTime.value += dt;
         arcUniformsList.forEach((u) => {
@@ -982,10 +1037,10 @@ async function initUnifiedSpaceAndGlobe() {
     camera.lookAt(0, 0, 0);
 
     renderer.render(scene, camera);
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
   }
 
-  requestAnimationFrame(tick);
+  rafId = requestAnimationFrame(tick);
 
   // Yield until optical entrance settles (or 1 frame on direct load) so starfield warp stays at 60fps
   if (window.__anonWarpEntering) {

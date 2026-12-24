@@ -396,6 +396,8 @@ body::before {
 }
 
 .pill-btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -409,11 +411,46 @@ body::before {
   text-decoration: none;
   cursor: pointer;
   border: 1px solid transparent;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.22s var(--ease-cinematic);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.18s var(--ease-cinematic),
+    box-shadow 0.22s ease;
+}
+
+.pill-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    110px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(255, 255, 255, 0.22),
+    transparent 70%
+  );
+  transition: opacity 0.24s ease;
+}
+
+.pill-btn:hover::before {
+  opacity: 1;
 }
 
 .pill-btn:hover {
   transform: translateY(-2px);
+}
+
+.pill-btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.09s;
+}
+
+.pill-btn:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 3px;
 }
 
 .pill-btn--primary {
@@ -422,9 +459,17 @@ body::before {
   border-color: #f8fafc;
 }
 
+.pill-btn--primary::before {
+  background: radial-gradient(
+    120px circle at var(--bx, 50%) var(--by, 50%),
+    rgba(59, 130, 246, 0.22),
+    transparent 70%
+  );
+}
+
 .pill-btn--primary:hover {
-  background: var(--accent-color);
-  border-color: var(--accent-color);
+  background: #e2e8f0;
+  border-color: #e2e8f0;
   color: #050608;
 }
 
@@ -436,7 +481,7 @@ body::before {
 
 .pill-btn--secondary,
 .pill-btn--ghost {
-  background: rgba(12, 15, 22, 0.56);
+  background: rgba(12, 15, 22, 0.62);
   color: #e2e8f0;
   border-color: rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(12px);
@@ -445,8 +490,23 @@ body::before {
 
 .pill-btn--secondary:hover,
 .pill-btn--ghost:hover {
-  border-color: var(--accent-bright);
+  background: rgba(20, 26, 40, 0.78);
+  border-color: rgba(147, 197, 253, 0.52);
   color: #ffffff;
+}
+
+.pill-btn--focus.is-focused {
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.65);
+  color: #ffffff;
+}
+
+.pill-btn--focus.is-focused .ic-default {
+  animation: none;
+}
+
+.pill-btn--focus:hover .ic-default {
+  transform: rotate(45deg);
 }
 
 .pill-btn--ghost {
@@ -457,15 +517,94 @@ body::before {
 
 .pill-btn--ghost.is-copied {
   border-color: rgba(16, 185, 129, 0.65);
-  background: rgba(16, 185, 129, 0.14);
+  background: rgba(16, 185, 129, 0.16);
   color: #6ee7b7;
+}
+
+/* Fixed-Width Label Stack & Icon Morph (zero layout shift on copy/focus) */
+.btn-icon-swap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.btn-icon-swap > svg {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s ease, transform 0.26s var(--ease-cinematic);
+}
+
+.btn-icon-swap .ic-default {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.btn-icon-swap .ic-done {
+  opacity: 0;
+  transform: scale(0.5) rotate(-18deg);
+}
+
+.is-copied .btn-icon-swap .ic-default,
+.is-focused .btn-icon-swap .ic-default {
+  opacity: 0;
+  transform: scale(0.55) rotate(18deg);
+}
+
+.is-copied .btn-icon-swap .ic-done,
+.is-focused .btn-icon-swap .ic-done {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+.btn-label-stack {
+  display: inline-grid;
+  align-items: center;
+  justify-items: center;
+}
+
+.btn-label-stack > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transition: opacity 0.2s ease, transform 0.24s var(--ease-cinematic);
+}
+
+.btn-label-default {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.btn-label-done {
+  opacity: 0;
+  transform: translateY(6px);
+  pointer-events: none;
+}
+
+.is-copied .btn-label-default,
+.is-focused .btn-label-default {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.is-copied .btn-label-done,
+.is-focused .btn-label-done {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pill-arrow {
+  display: inline-block;
+  transition: transform 0.22s var(--ease-cinematic);
+}
+
+.pill-btn--maps:hover .pill-arrow {
+  transform: translate(2px, -2px);
 }
 
 .scroll-explore-btn {
   margin-top: 40px;
   background: transparent;
   border: none;
-  padding: 6px 0;
+  padding: 6px 2px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -474,12 +613,24 @@ body::before {
   letter-spacing: 0.02em;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: color 0.2s ease, transform 0.22s var(--ease-cinematic);
+  transition: color 0.2s ease;
+}
+
+.scroll-arrow {
+  display: inline-block;
+  transition: transform 0.24s var(--ease-cinematic);
 }
 
 .scroll-explore-btn:hover {
   color: #ffffff;
-  transform: translateY(2px);
+}
+
+.scroll-explore-btn:hover .scroll-arrow {
+  transform: translateY(4px);
+}
+
+.scroll-explore-btn:active {
+  transform: scale(0.97);
 }
 
 /* =========================================================================
@@ -616,6 +767,9 @@ body::before {
 
 .bento-copy-chip {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.14);
   color: #cbd5e1;
@@ -623,20 +777,25 @@ body::before {
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, transform 0.14s var(--ease-cinematic);
 }
 
 .bento-copy-chip:hover {
   border-color: var(--accent-bright);
+  background: rgba(59, 130, 246, 0.12);
   color: #ffffff;
+}
+
+.bento-copy-chip:active {
+  transform: scale(0.95);
 }
 
 .bento-copy-chip.is-copied {
   border-color: rgba(16, 185, 129, 0.65);
-  background: rgba(16, 185, 129, 0.16);
+  background: rgba(16, 185, 129, 0.18);
   color: #6ee7b7;
 }
 
@@ -667,8 +826,17 @@ body::before {
   transition: color 0.2s ease;
 }
 
+.action-arrow {
+  display: inline-block;
+  transition: transform 0.22s var(--ease-cinematic);
+}
+
 .bento-action-link:hover {
   color: var(--accent-bright);
+}
+
+.bento-action-link:hover .action-arrow {
+  transform: translate(2px, -2px);
 }
 
 /* Split Card: LinkedIn | Open Sessions */
@@ -811,6 +979,53 @@ body::before {
   border: none;
   padding: 0;
   cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s var(--ease-cinematic);
+}
+
+.footer-top-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* Tactile Confirmation Toast */
+.contact-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 2500;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(10, 14, 22, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #f8fafc;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 14px) scale(0.96);
+  transition: opacity 0.22s ease, transform 0.28s var(--ease-cinematic);
+}
+
+.contact-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+.contact-toast-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ok-emerald);
+  flex-shrink: 0;
+}
+
+.contact-toast.is-focus-toast .contact-toast-dot {
+  background: var(--accent-bright);
 }
 
 /* =========================================================================

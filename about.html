@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anonymous — About Us · SDMCET Dharwad</title>
+  <meta name="description" content="About Anonymous Cybersecurity Club at SDMCET Dharwad. Explore our story, core security tracks, Saturday open labs, photos, and club facts." />
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <!-- Typography: Plus Jakarta Sans, Space Grotesk & Share Tech Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link rel="preload" href="vendor/three.min.js" as="script" />
+  <link rel="stylesheet" href="about.css?v=20261223b" />
+  <style>html.anon-warp-prep body>header,html.anon-warp-prep body>main,html.anon-warp-prep body>nav{opacity:0;}</style>
+  <script>(function(){try{var r=sessionStorage.getItem('anon_warp_enter');if(r){var p=JSON.parse(r);if(p&&Date.now()-p.ts<5000){window.__anonWarpEntering=true;document.documentElement.classList.add('anon-warp-prep');}}}catch(_){}})();</script>
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div id="volumetric-fog" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header id="main-nav" class="editorial-header editorial-header--fixed">
+    <div class="brand-cluster">
+      <a href="index.html" class="brand-signature" aria-label="Anonymous Home">
+        <span class="brand-wordmark">ANONYMOUS</span>
+      </a>
+      <span id="badge-boot2kali">Boot2Kali</span>
+    </div>
+
+    <nav class="header-nav-links" aria-label="Primary Navigation">
+      <a href="index.html" class="header-link">Home</a>
+      <a href="events.html" class="header-link">Events</a>
+      <a href="agents.html" class="header-link">Team</a>
+      <a href="about.html" class="header-link active" aria-current="page">About</a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="contact.html" class="header-link header-link--cta">Contact Us</a>
+      <button id="audio-toggle" class="header-link header-link--utility" type="button" aria-label="Toggle Sound">
+        <span class="audio-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span id="audio-label">Sound: Off</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Open 3D Starfield Desktop Surface -->
+  <main id="desktop-surface" class="desktop-surface" aria-label="About Anonymous Desktop Workspace">
+    <!-- Top-Right Open-Air Typographic Desk Stamp & Workspace Status -->
+    <aside class="desk-stamp" aria-label="Club Identity and Workspace Status">
+      <p class="desk-stamp-title">Anonymous &middot; SDMCET</p>
+      <p class="desk-stamp-sub">Student Security Collective, Est. 2022</p>
+      <div class="desk-stamp-meta">
+        <span id="active-window-indicator" class="desk-stamp-status" aria-live="polite">Desktop</span>
+        <span class="desk-stamp-sep" aria-hidden="true">&middot;</span>
+        <span id="menubar-ist-clock" class="desk-stamp-clock">--:--:-- IST</span>
+      </div>
+      <button id="quick-search-btn" class="desk-search-btn" type="button" aria-label="Quick Search (Cmd or Ctrl + K)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+        <span>Quick Find</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+    </aside>
+
+    <!-- Draggable Desktop Icons (3-Column Touch Grid on <768px) -->
+    <section id="desktop-icons" class="desktop-icons" aria-label="Workspace Files"></section>
+
+    <!-- Window Layer -->
+    <section id="desktop-windows" class="desktop-windows" aria-label="Open Windows"></section>
+  </main>
+
+  <!-- Floating Bottom Glass Dock -->
+  <nav id="desktop-dock" class="desktop-dock" aria-label="Workspace Dock"></nav>
+
+  <!-- Right-Click Desktop Context Menu -->
+  <div id="desktop-context-menu" class="desktop-context-menu" role="menu" aria-hidden="true"></div>
+
+  <!-- Spotlight Quick Launcher (Cmd/Ctrl + K) -->
+  <div id="spotlight-backdrop" class="spotlight-backdrop" aria-hidden="true">
+    <div id="spotlight-modal" class="spotlight-modal" role="dialog" aria-modal="true" aria-label="Quick Search">
+      <div class="spotlight-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+        <input id="spotlight-input" type="text" autocomplete="off" spellcheck="false" placeholder="Search files, tracks, or workspace actions..." aria-label="Search files, tracks, and actions" />
+        <button id="spotlight-esc-btn" class="spotlight-esc" type="button">Esc</button>
+      </div>
+      <div id="spotlight-results" class="spotlight-results" role="listbox" aria-label="Search Results"></div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js" defer></script>
+  <script src="js/space-bg.js?v=20261218b" defer></script>
+  <script src="js/sound-fx.js?v=20261214f" defer></script>
+  <script src="js/page-transition.js?v=20261218b" defer></script>
+  <script src="js/about-games.js?v=20261223b" defer></script>
+  <script src="about.js?v=20261223b" defer></script>
+</body>
+</html>
